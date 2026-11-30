@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06090f"/>
+      <stop offset="100%" stop-color="#0a0f18"/>
+    </linearGradient>
+    <linearGradient id="core" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1a22"/>
+      <stop offset="100%" stop-color="#0a1520"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#121a26" stroke-width="1" stroke-opacity="0.7"/>
+    </pattern>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 0 0 L 7 4 L 0 8 Z" fill="#4b6478"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="520" fill="url(#bg)"/>
+  <rect width="960" height="520" fill="url(#grid)"/>
+
+  <text x="48" y="42" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="800" fill="#e2e8f0">网关不是转发器：四个职责</text>
+  <text x="48" y="66" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8ea3b8">业务应用只拿虚拟 Key；供应商密钥、配额、归因与审计都收敛到网关</text>
+
+  <!-- apps -->
+  <text x="50" y="140" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="700" fill="#6b8299" letter-spacing="1.5">应用侧</text>
+  <g font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#cbd5e1">
+    <rect x="50" y="160" width="120" height="44" rx="8" fill="#0b1320" stroke="#22314b"/>
+    <text x="110" y="187" text-anchor="middle">业务应用 A</text>
+    <rect x="50" y="220" width="120" height="44" rx="8" fill="#0b1320" stroke="#22314b"/>
+    <text x="110" y="247" text-anchor="middle">业务应用 B</text>
+    <rect x="50" y="280" width="120" height="44" rx="8" fill="#0b1320" stroke="#22314b"/>
+    <text x="110" y="307" text-anchor="middle">业务应用 C</text>
+  </g>
+
+  <!-- gateway core -->
+  <rect x="300" y="150" width="250" height="220" rx="16" fill="url(#core)" stroke="url(#edge)" stroke-width="2"/>
+  <text x="425" y="238" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="800" fill="#6ee7b7">AI 网关</text>
+  <text x="425" y="266" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#8ea3b8">统一入口 · 统一计量 · 统一策略</text>
+  <text x="425" y="316" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#5f7387">虚拟 Key → 真实 Key</text>
+
+  <!-- arrows -->
+  <line x1="170" y1="242" x2="294" y2="242" stroke="#4b6478" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="556" y1="242" x2="784" y2="242" stroke="#4b6478" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- providers -->
+  <text x="790" y="140" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="700" fill="#6b8299" letter-spacing="1.5">模型侧</text>
+  <g font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#cbd5e1">
+    <rect x="790" y="160" width="120" height="44" rx="8" fill="#0b1320" stroke="#22314b"/>
+    <text x="850" y="187" text-anchor="middle">百炼</text>
+    <rect x="790" y="220" width="120" height="44" rx="8" fill="#0b1320" stroke="#22314b"/>
+    <text x="850" y="247" text-anchor="middle">火山方舟</text>
+    <rect x="790" y="280" width="120" height="44" rx="8" fill="#0b1320" stroke="#22314b"/>
+    <text x="850" y="307" text-anchor="middle">Bedrock</text>
+  </g>
+
+  <!-- responsibility cards -->
+  <g font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <g transform="translate(180, 84)">
+      <rect x="0" y="0" width="180" height="60" rx="10" fill="#0a1220" stroke="#1e3a4d"/>
+      <circle cx="18" cy="20" r="4" fill="#6ee7b7"/>
+      <text x="30" y="24" font-size="12" font-weight="700" fill="#6ee7b7">密钥</text>
+      <text x="14" y="45" font-size="10.5" fill="#8ea3b8">应用不持有供应商 Key</text>
+    </g>
+    <g transform="translate(575, 84)">
+      <rect x="0" y="0" width="200" height="60" rx="10" fill="#0a1220" stroke="#1e3a4d"/>
+      <circle cx="18" cy="20" r="4" fill="#7dd3fc"/>
+      <text x="30" y="24" font-size="12" font-weight="700" fill="#7dd3fc">配额</text>
+      <text x="14" y="45" font-size="10.5" fill="#8ea3b8">超限 429，不调上游</text>
+    </g>
+    <g transform="translate(160, 392)">
+      <rect x="0" y="0" width="200" height="60" rx="10" fill="#0a1220" stroke="#1e3a4d"/>
+      <circle cx="18" cy="20" r="4" fill="#fbbf24"/>
+      <text x="30" y="24" font-size="12" font-weight="700" fill="#fbbf24">归因</text>
+      <text x="14" y="45" font-size="10.5" fill="#8ea3b8">业务线 / 项目 / Key / 模型</text>
+    </g>
+    <g transform="translate(600, 392)">
+      <rect x="0" y="0" width="200" height="60" rx="10" fill="#0a1220" stroke="#1e3a4d"/>
+      <circle cx="18" cy="20" r="4" fill="#c084fc"/>
+      <text x="30" y="24" font-size="12" font-weight="700" fill="#c084fc">审计</text>
+      <text x="14" y="45" font-size="10.5" fill="#8ea3b8">请求 ID → 模型 → tokens → 成本</text>
+    </g>
+  </g>
+
+  <!-- bottom banner -->
+  <rect x="120" y="474" width="720" height="30" rx="8" fill="#0b1520" stroke="#22314b"/>
+  <text x="480" y="494" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#9fb5c4">治理的最小单位不是「应用」，而是「消费者 / 业务线 / Key」</text>
+</svg>

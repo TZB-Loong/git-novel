@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06090f"/>
+      <stop offset="100%" stop-color="#0a0f18"/>
+    </linearGradient>
+    <linearGradient id="area" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.01"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#121a26" stroke-width="1" stroke-opacity="0.7"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="520" fill="url(#bg)"/>
+  <rect width="960" height="520" fill="url(#grid)"/>
+
+  <text x="48" y="42" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="800" fill="#e2e8f0">阶梯计费按单次请求整单跳档</text>
+  <text x="48" y="66" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8ea3b8">qwen3.5-flash · 北京 · 输入 0.2 / 0.8 / 1.2 元每百万 · 输出按 500 tokens 计</text>
+
+  <!-- axes -->
+  <line x1="92" y1="430" x2="900" y2="430" stroke="#334155" stroke-width="1.2"/>
+  <line x1="92" y1="100" x2="92" y2="430" stroke="#334155" stroke-width="1.2"/>
+
+  <!-- y grid -->
+  <g stroke="#1a2536" stroke-width="1">
+    <line x1="92" y1="350" x2="900" y2="350"/>
+    <line x1="92" y1="270" x2="900" y2="270"/>
+    <line x1="92" y1="190" x2="900" y2="190"/>
+    <line x1="92" y1="110" x2="900" y2="110"/>
+  </g>
+  <g font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#6b8299" text-anchor="end">
+    <text x="80" y="434">0</text>
+    <text x="80" y="354">0.10</text>
+    <text x="80" y="274">0.20</text>
+    <text x="80" y="194">0.30</text>
+    <text x="80" y="114">0.40</text>
+  </g>
+
+  <!-- x ticks -->
+  <g stroke="#334155" stroke-width="1">
+    <line x1="92" y1="430" x2="92" y2="436"/>
+    <line x1="264" y1="430" x2="264" y2="436"/>
+    <line x1="437" y1="430" x2="437" y2="436"/>
+    <line x1="609" y1="430" x2="609" y2="436"/>
+    <line x1="781" y1="430" x2="781" y2="436"/>
+    <line x1="900" y1="430" x2="900" y2="436"/>
+  </g>
+  <g font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#6b8299" text-anchor="middle">
+    <text x="92" y="452">0</text>
+    <text x="264" y="452">64K</text>
+    <text x="437" y="452">128K</text>
+    <text x="609" y="452">192K</text>
+    <text x="781" y="452">256K</text>
+    <text x="900" y="452">300K</text>
+  </g>
+
+  <!-- tier boundaries -->
+  <line x1="436.8" y1="100" x2="436.8" y2="430" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="5,5" stroke-opacity="0.55"/>
+  <line x1="781.5" y1="100" x2="781.5" y2="430" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="5,5" stroke-opacity="0.55"/>
+
+  <!-- area under step curve -->
+  <path d="M 92 430 L 436.8 409.5 L 436.8 348.1 L 781.5 266.2 L 781.5 184.2 L 900 142 L 900 430 Z" fill="url(#area)"/>
+
+  <!-- step curve -->
+  <path d="M 92 430 L 436.8 409.5 L 436.8 348.1 L 781.5 266.2 L 781.5 184.2 L 900 142" fill="none" stroke="#34d399" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- jump markers -->
+  <circle cx="436.8" cy="409.5" r="3.5" fill="#fbbf24"/>
+  <circle cx="436.8" cy="348.1" r="3.5" fill="#fbbf24"/>
+  <circle cx="781.5" cy="266.2" r="3.5" fill="#fbbf24"/>
+  <circle cx="781.5" cy="184.2" r="3.5" fill="#fbbf24"/>
+
+  <!-- callout for 128K -->
+  <rect x="116" y="112" width="292" height="96" rx="10" fill="#0b1520" stroke="#2a4a44" stroke-width="1.2"/>
+  <text x="132" y="138" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#6ee7b7" letter-spacing="1">差 1 个 token，整单跳档</text>
+  <text x="132" y="160" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#cbd5e1">128,000 tokens → ¥0.0266/次</text>
+  <text x="132" y="180" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#fbbf24">128,001 tokens → ¥0.1034/次</text>
+  <text x="132" y="199" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#8ea3b8">3.9×，两者都含 500 输出 tokens</text>
+  <path d="M 408 160 L 436.8 160 L 436.8 378" fill="none" stroke="#fbbf24" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.7"/>
+
+  <!-- annotation for 256K -->
+  <text x="770" y="216" text-anchor="end" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#fbbf24">256,001 tokens → ¥0.3082/次</text>
+  <text x="770" y="238" text-anchor="end" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="800" fill="#fbbf24">再跳 1.5×</text>
+
+  <!-- labels -->
+  <text x="92" y="88" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#6b8299">单次成本（元）</text>
+  <text x="900" y="472" text-anchor="end" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#6b8299">单次输入 tokens</text>
+
+  <!-- notes -->
+  <text x="92" y="496" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#5f7387">规则：单价取决于单次请求的输入 Token 总量；该请求的所有 Token 均按对应阶梯的单价结算。</text>
+  <text x="92" y="512" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#5f7387">来源：阿里云百炼模型调用价格页（更新 2026-11-27），北京地域原价。</text>
+</svg>

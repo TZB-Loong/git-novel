@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06090f"/>
+      <stop offset="100%" stop-color="#0a0f18"/>
+    </linearGradient>
+    <linearGradient id="flag" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#121a26" stroke-width="1" stroke-opacity="0.7"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="520" fill="url(#bg)"/>
+  <rect width="960" height="520" fill="url(#grid)"/>
+
+  <text x="48" y="42" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="800" fill="#e2e8f0">同样 100 万次调用，模型档位差 40 倍</text>
+  <text x="48" y="66" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8ea3b8">假设：输入 2,000 / 输出 500 tokens · 北京原价 · 未计缓存与 Batch</text>
+
+  <!-- legend -->
+  <g font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#8ea3b8">
+    <rect x="690" y="33" width="9" height="9" rx="2" fill="#34d399"/>
+    <text x="705" y="41">经济档</text>
+    <rect x="760" y="33" width="9" height="9" rx="2" fill="#38bdf8"/>
+    <text x="775" y="41">主力档</text>
+    <rect x="830" y="33" width="9" height="9" rx="2" fill="#fb923c"/>
+    <text x="845" y="41">旗舰档</text>
+  </g>
+
+  <!-- grid -->
+  <g stroke="#1a2536" stroke-width="1">
+    <line x1="402.4" y1="100" x2="402.4" y2="440"/>
+    <line x1="554.8" y1="100" x2="554.8" y2="440"/>
+    <line x1="707.1" y1="100" x2="707.1" y2="440"/>
+    <line x1="859.5" y1="100" x2="859.5" y2="440"/>
+  </g>
+  <line x1="250" y1="100" x2="250" y2="440" stroke="#334155" stroke-width="1.2"/>
+  <line x1="250" y1="440" x2="900" y2="440" stroke="#334155" stroke-width="1.2"/>
+
+  <!-- bars -->
+  <rect x="250" y="118" width="640" height="24" rx="4" fill="url(#flag)"/>
+  <rect x="250" y="174" width="533.3" height="24" rx="4" fill="#f59e0b" fill-opacity="0.85"/>
+  <rect x="250" y="230" width="146.3" height="24" rx="4" fill="#38bdf8" fill-opacity="0.9"/>
+  <rect x="250" y="286" width="121.9" height="24" rx="4" fill="#38bdf8" fill-opacity="0.65"/>
+  <rect x="250" y="342" width="21.3" height="24" rx="4" fill="#34d399"/>
+  <rect x="250" y="398" width="16" height="24" rx="4" fill="#34d399" fill-opacity="0.75"/>
+
+  <!-- row labels -->
+  <g font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#cbd5e1" text-anchor="end">
+    <text x="236" y="134">qwen3.8-max</text>
+    <text x="236" y="190">qwen4-max</text>
+    <text x="236" y="246">qwen-max</text>
+    <text x="236" y="302">qwen3.7-plus</text>
+    <text x="236" y="358">qwen3.5-flash</text>
+    <text x="236" y="414">qwen-flash</text>
+  </g>
+
+  <!-- values -->
+  <g font-family="'SF Mono', Menlo, monospace" font-size="12" font-weight="700">
+    <text x="878" y="134" text-anchor="end" fill="#1a1208">42,000 元</text>
+    <text x="771" y="190" text-anchor="end" fill="#1a1208">35,000 元</text>
+    <text x="406" y="246" fill="#cbd5e1">9,600 元</text>
+    <text x="382" y="302" fill="#cbd5e1">8,000 元</text>
+    <text x="282" y="358" fill="#6ee7b7">1,400 元</text>
+    <text x="277" y="414" fill="#6ee7b7">1,050 元</text>
+  </g>
+
+  <!-- x ticks -->
+  <g font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#6b8299" text-anchor="middle">
+    <text x="250" y="458">0</text>
+    <text x="402.4" y="458">10K</text>
+    <text x="554.8" y="458">20K</text>
+    <text x="707.1" y="458">30K</text>
+    <text x="859.5" y="458">40K</text>
+  </g>
+  <text x="48" y="458" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#6b8299">月成本（元）</text>
+
+  <!-- note -->
+  <text x="48" y="492" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#5f7387">最高 / 最低 = 42,000 / 1,050 ≈ 40×。这个差距比缓存、Batch、峰谷都大一个量级。</text>
+  <text x="48" y="510" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#5f7387">来源：阿里云百炼模型调用价格页（更新 2026-11-27），北京地域原价。</text>
+</svg>
