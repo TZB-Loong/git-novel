@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06090f"/>
+      <stop offset="100%" stop-color="#0a0f18"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#121a26" stroke-width="1" stroke-opacity="0.7"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="520" fill="url(#bg)"/>
+  <rect width="960" height="520" fill="url(#grid)"/>
+
+  <text x="48" y="42" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="800" fill="#e2e8f0">优化开关：省多少 vs 风险多大</text>
+  <text x="48" y="66" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8ea3b8">任何优化都要先过评测门禁；成本降了、通过率掉了就是回归</text>
+
+  <!-- quadrants -->
+  <rect x="160" y="110" width="330" height="140" fill="#1a0d0d" fill-opacity="0.45"/>
+  <rect x="490" y="110" width="330" height="140" fill="#1a1408" fill-opacity="0.45"/>
+  <rect x="160" y="250" width="330" height="140" fill="#0b1320" fill-opacity="0.45"/>
+  <rect x="490" y="250" width="330" height="140" fill="#08170f" fill-opacity="0.45"/>
+
+  <line x1="490" y1="110" x2="490" y2="390" stroke="#334155" stroke-width="1.2"/>
+  <line x1="160" y1="250" x2="820" y2="250" stroke="#334155" stroke-width="1.2"/>
+  <rect x="160" y="110" width="660" height="280" fill="none" stroke="#334155" stroke-width="1.2"/>
+
+  <!-- quadrant labels -->
+  <g font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="180" y="138" font-size="13" font-weight="700" fill="#f87171" fill-opacity="0.8">别碰</text>
+    <text x="180" y="156" font-size="10" fill="#8b6b6b">省得少、风险高</text>
+    <text x="800" y="138" text-anchor="end" font-size="13" font-weight="700" fill="#fbbf24" fill-opacity="0.9">要评测</text>
+    <text x="800" y="156" text-anchor="end" font-size="10" fill="#a8956b">省得多、风险中高</text>
+    <text x="180" y="378" font-size="13" font-weight="700" fill="#6b8299">顺手做</text>
+    <text x="180" y="396" font-size="10" fill="#5f7387">省得少、风险低</text>
+    <text x="800" y="378" text-anchor="end" font-size="13" font-weight="700" fill="#34d399">优先做</text>
+    <text x="800" y="396" text-anchor="end" font-size="10" fill="#6b9a83">省得多、风险低</text>
+  </g>
+
+  <!-- points -->
+  <g>
+    <circle cx="640" cy="305" r="6" fill="#34d399"/>
+    <text x="652" y="309" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#d1fae5">工具输出收窄</text>
+
+    <circle cx="560" cy="335" r="6" fill="#34d399" fill-opacity="0.8"/>
+    <text x="572" y="339" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#a7f3d0">缓存静态前缀</text>
+
+    <circle cx="480" cy="365" r="6" fill="#38bdf8" fill-opacity="0.8"/>
+    <text x="492" y="369" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#bae6fd">并行工具</text>
+
+    <circle cx="630" cy="220" r="6" fill="#fbbf24"/>
+    <text x="642" y="224" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#fde68a">上下文压缩</text>
+
+    <circle cx="700" cy="198" r="6" fill="#f87171"/>
+    <text x="712" y="202" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#fecaca">模型路由</text>
+
+    <circle cx="250" cy="355" r="6" fill="#6b8299"/>
+    <text x="262" y="359" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#9fb5c4">预算上限（安全阀）</text>
+  </g>
+
+  <!-- axes labels -->
+  <text x="820" y="424" text-anchor="end" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#6b8299">省成本幅度 →</text>
+  <text x="140" y="250" transform="rotate(-90 140 250)" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#6b8299">通过率风险 →</text>
+
+  <!-- note -->
+  <text x="160" y="452" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#8ea3b8">「预算上限」不省钱，但防失控，放在左下角；省成本幅度与风险为定性判断，不是实测。</text>
+  <text x="160" y="480" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#5f7387">顺序建议：先做低风险的收窄与缓存，再用评测集验证压缩与路由。</text>
+</svg>

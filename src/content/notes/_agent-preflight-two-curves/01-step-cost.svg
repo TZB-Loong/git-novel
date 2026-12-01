@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06090f"/>
+      <stop offset="100%" stop-color="#0a0f18"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#121a26" stroke-width="1" stroke-opacity="0.7"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="520" fill="url(#bg)"/>
+  <rect width="960" height="520" fill="url(#grid)"/>
+
+  <text x="48" y="42" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="800" fill="#e2e8f0">6 步工单任务：单步成本从 0.0044 涨到 0.0136</text>
+  <text x="48" y="66" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8ea3b8">qwen3.7-plus · 输入 2 / 输出 8 元每百万 · 算例，非实测</text>
+
+  <!-- axes -->
+  <line x1="110" y1="400" x2="880" y2="400" stroke="#334155" stroke-width="1.2"/>
+  <line x1="110" y1="110" x2="110" y2="400" stroke="#334155" stroke-width="1.2"/>
+
+  <!-- y grid -->
+  <g stroke="#1a2536" stroke-width="1">
+    <line x1="110" y1="327.5" x2="880" y2="327.5"/>
+    <line x1="110" y1="255" x2="880" y2="255"/>
+    <line x1="110" y1="182.5" x2="880" y2="182.5"/>
+    <line x1="110" y1="110" x2="880" y2="110"/>
+  </g>
+  <g font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#6b8299" text-anchor="end">
+    <text x="98" y="404">0</text>
+    <text x="98" y="331.5">0.004</text>
+    <text x="98" y="259">0.008</text>
+    <text x="98" y="186.5">0.012</text>
+    <text x="98" y="114">0.016</text>
+  </g>
+
+  <!-- Chat reference -->
+  <line x1="110" y1="255" x2="880" y2="255" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="5,4" stroke-opacity="0.7"/>
+  <text x="118" y="248" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#fbbf24">Chat 单次 0.008 元</text>
+
+  <!-- bars -->
+  <g fill="url(#bar)">
+    <rect x="140" y="319.5" width="80" height="80.5" rx="4"/>
+    <rect x="260" y="296.3" width="80" height="103.7" rx="4"/>
+    <rect x="380" y="238.3" width="80" height="161.7" rx="4"/>
+    <rect x="500" y="197.7" width="80" height="202.3" rx="4"/>
+    <rect x="620" y="176.7" width="80" height="223.3" rx="4"/>
+    <rect x="740" y="152.8" width="80" height="247.2" rx="4" fill="#34d399"/>
+  </g>
+
+  <!-- values -->
+  <g font-family="'SF Mono', Menlo, monospace" font-size="11" font-weight="700" fill="#cbd5e1" text-anchor="middle">
+    <text x="180" y="311">0.0044</text>
+    <text x="300" y="288">0.0057</text>
+    <text x="420" y="230">0.0089</text>
+    <text x="540" y="189">0.0112</text>
+    <text x="660" y="168">0.0123</text>
+    <text x="780" y="144">0.0136</text>
+  </g>
+
+  <!-- step labels -->
+  <g font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#8ea3b8" text-anchor="middle">
+    <text x="180" y="420">1</text>
+    <text x="300" y="420">2</text>
+    <text x="420" y="420">3</text>
+    <text x="540" y="420">4</text>
+    <text x="660" y="420">5</text>
+    <text x="780" y="420">6</text>
+  </g>
+  <text x="480" y="442" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#5f7387">1 get_order · 2 search_kb · 3 search_kb · 4 create_refund · 5 escalate · 6 回答</text>
+
+  <!-- annotation -->
+  <text x="780" y="472" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#6ee7b7">合计 0.0562 元 · 7.0×</text>
+  <text x="48" y="496" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#5f7387">输入 23,620 / 输出 1,120 tokens；输入成本占 84%。</text>
+</svg>
