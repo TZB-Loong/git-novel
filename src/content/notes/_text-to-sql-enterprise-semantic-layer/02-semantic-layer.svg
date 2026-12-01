@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06090f"/>
+      <stop offset="100%" stop-color="#0a0f18"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#121a26" stroke-width="1" stroke-opacity="0.7"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="520" fill="url(#bg)"/>
+  <rect width="960" height="520" fill="url(#grid)"/>
+
+  <text x="48" y="42" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="800" fill="#e2e8f0">语义层：四张表</text>
+  <text x="48" y="66" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8ea3b8">不是文档，是人和模型都能读的契约</text>
+
+  <!-- band 1 -->
+  <g transform="translate(100, 100)">
+    <rect x="0" y="0" width="760" height="64" rx="10" fill="#08170f" stroke="#1e4634"/>
+    <rect x="0" y="0" width="5" height="64" rx="2.5" fill="#34d399"/>
+    <text x="24" y="27" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#d3f5e6">表目录</text>
+    <text x="24" y="48" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#93bda9">表名、粒度、负责人、更新时间</text>
+    <text x="420" y="40" font-family="'SF Mono', Menlo, monospace" font-size="10" fill="#6ee7b7">orders：一行一个订单</text>
+  </g>
+
+  <!-- band 2 -->
+  <g transform="translate(100, 185)">
+    <rect x="0" y="0" width="760" height="64" rx="10" fill="#08131c" stroke="#1b3a4d"/>
+    <rect x="0" y="0" width="5" height="64" rx="2.5" fill="#38bdf8"/>
+    <text x="24" y="27" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#d6ecfb">字段字典</text>
+    <text x="24" y="48" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#93b2c7">字段、类型、含义、枚举、同义词、PII</text>
+    <text x="420" y="40" font-family="'SF Mono', Menlo, monospace" font-size="9.5" fill="#7dd3fc">status: paid / completed / refunded / cancelled</text>
+  </g>
+
+  <!-- band 3 -->
+  <g transform="translate(100, 270)">
+    <rect x="0" y="0" width="760" height="64" rx="10" fill="#1a1408" stroke="#3d2f12"/>
+    <rect x="0" y="0" width="5" height="64" rx="2.5" fill="#fbbf24"/>
+    <text x="24" y="27" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#f5e6c8">指标层</text>
+    <text x="24" y="48" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#c7b98f">指标名、公式、过滤、维度、时间粒度</text>
+    <text x="420" y="40" font-family="'SF Mono', Menlo, monospace" font-size="9.5" fill="#fbbf24">GMV = 已支付金额，含税，不扣退款</text>
+  </g>
+
+  <!-- band 4 -->
+  <g transform="translate(100, 355)">
+    <rect x="0" y="0" width="760" height="64" rx="10" fill="#150f1e" stroke="#3a2a4d"/>
+    <rect x="0" y="0" width="5" height="64" rx="2.5" fill="#c084fc"/>
+    <text x="24" y="27" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#e8d9f8">关系与同义词</text>
+    <text x="24" y="48" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#b9a6cf">join key、基数、业务术语</text>
+    <text x="420" y="40" font-family="'SF Mono', Menlo, monospace" font-size="9.5" fill="#c084fc">华东 = 上海 / 江苏 / 浙江 / 安徽 / 福建 / 江西 / 山东</text>
+  </g>
+
+  <!-- notes -->
+  <text x="100" y="450" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#8ea3b8">VLDB：schema 注解是最强单项增益；few-shot 与注解互补，validation 不能替代语义。</text>
+  <text x="100" y="474" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#8ea3b8">指标层是最值钱的一层：表名能猜，业务口径猜不出来。</text>
+  <text x="100" y="500" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#5f7387">示例 schema；四层是工程建议，不是标准。</text>
+</svg>
