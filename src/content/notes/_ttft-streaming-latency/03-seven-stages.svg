@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06090f"/>
+      <stop offset="100%" stop-color="#0a0f18"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#121a26" stroke-width="1" stroke-opacity="0.7"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="520" fill="url(#bg)"/>
+  <rect width="960" height="520" fill="url(#grid)"/>
+
+  <text x="48" y="42" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="800" fill="#e2e8f0">TTFT 七段：首 token 生成是最大头</text>
+  <text x="48" y="66" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8ea3b8">工程经验区间，不是基准；同一请求的各段叠加</text>
+
+  <!-- grid -->
+  <g stroke="#1a2536" stroke-width="1">
+    <line x1="395" y1="100" x2="395" y2="390"/>
+    <line x1="550" y1="100" x2="550" y2="390"/>
+    <line x1="705" y1="100" x2="705" y2="390"/>
+    <line x1="860" y1="100" x2="860" y2="390"/>
+  </g>
+  <line x1="240" y1="100" x2="240" y2="390" stroke="#334155" stroke-width="1.2"/>
+  <line x1="240" y1="390" x2="880" y2="390" stroke="#334155" stroke-width="1.2"/>
+
+  <!-- rows -->
+  <g font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#cbd5e1" text-anchor="end">
+    <text x="228" y="124">网络往返</text>
+    <text x="228" y="164">网关 / 鉴权</text>
+    <text x="228" y="204">排队</text>
+    <text x="228" y="244">检索（如有）</text>
+    <text x="228" y="284" font-weight="700" fill="#fbbf24">首 token 生成</text>
+    <text x="228" y="324">网络传输</text>
+    <text x="228" y="364">渲染</text>
+  </g>
+
+  <!-- bars -->
+  <g>
+    <rect x="246.2" y="109" width="18.6" height="22" rx="3" fill="#34d399"/>
+    <rect x="241.6" y="149" width="4.6" height="22" rx="2" fill="#34d399" fill-opacity="0.7"/>
+    <rect x="240" y="189" width="155" height="22" rx="3" fill="#38bdf8"/>
+    <rect x="255.5" y="229" width="77.5" height="22" rx="3" fill="#38bdf8" fill-opacity="0.7"/>
+    <rect x="302" y="269" width="558" height="22" rx="3" fill="#fbbf24"/>
+    <rect x="246.2" y="309" width="24.8" height="22" rx="3" fill="#34d399" fill-opacity="0.7"/>
+    <rect x="241.6" y="349" width="7.8" height="22" rx="2" fill="#34d399" fill-opacity="0.5"/>
+  </g>
+
+  <!-- values -->
+  <g font-family="'SF Mono', Menlo, monospace" font-size="10" fill="#cbd5e1">
+    <text x="274" y="124">20–80ms</text>
+    <text x="254" y="164">5–20ms</text>
+    <text x="405" y="204">0–500ms</text>
+    <text x="341" y="244">50–300ms</text>
+    <text x="848" y="284" text-anchor="end" fill="#1a1208" font-weight="700">200–2000ms</text>
+    <text x="279" y="324">20–100ms</text>
+    <text x="257" y="364">5–30ms</text>
+  </g>
+
+  <!-- annotation -->
+  <line x1="270" y1="119" x2="392" y2="119" stroke="#6ee7b7" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.6"/>
+  <text x="400" y="123" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#6ee7b7">网络约占 5%</text>
+
+  <!-- x ticks -->
+  <g font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#6b8299" text-anchor="middle">
+    <text x="240" y="412">0</text>
+    <text x="395" y="412">500ms</text>
+    <text x="550" y="412">1000ms</text>
+    <text x="705" y="412">1500ms</text>
+    <text x="860" y="412">2000ms</text>
+  </g>
+
+  <!-- notes -->
+  <text x="48" y="452" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#8ea3b8">优化顺序按「耗时 × 优化空间」排，不要凭直觉；先优化网络往往没有体感。</text>
+  <text x="48" y="476" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#5f7387">来源：CSDN / 阿里云社区流式输出系列文章；数值为作者经验区间，不是统一基准。</text>
+</svg>

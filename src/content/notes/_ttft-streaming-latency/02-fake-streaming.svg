@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06090f"/>
+      <stop offset="100%" stop-color="#0a0f18"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#121a26" stroke-width="1" stroke-opacity="0.7"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="520" fill="url(#bg)"/>
+  <rect width="960" height="520" fill="url(#grid)"/>
+
+  <text x="48" y="42" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="800" fill="#e2e8f0">假流式的四类根因</text>
+  <text x="48" y="66" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8ea3b8">流式开了，为什么用户还在等</text>
+
+  <!-- card 1 -->
+  <g transform="translate(50, 100)">
+    <rect x="0" y="0" width="410" height="155" rx="12" fill="#1a0d0d" stroke="#4d2424"/>
+    <text x="22" y="34" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#fca5a5">Nginx 缓冲</text>
+    <text x="22" y="64" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#c79a9a">症状：整段一次性吐出</text>
+    <text x="22" y="96" font-family="'SF Mono', Menlo, monospace" font-size="10" fill="#f87171">proxy_buffering off;</text>
+    <text x="22" y="118" font-family="'SF Mono', Menlo, monospace" font-size="10" fill="#f87171">X-Accel-Buffering: no</text>
+    <text x="22" y="142" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#5f7387">默认攒满 4–8KB 才发</text>
+  </g>
+
+  <!-- card 2 -->
+  <g transform="translate(500, 100)">
+    <rect x="0" y="0" width="410" height="155" rx="12" fill="#1a1408" stroke="#3d2f12"/>
+    <text x="22" y="34" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#fbbf24">中间件拦截</text>
+    <text x="22" y="64" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#c7b98f">症状：日志 / Gzip 把流截住</text>
+    <text x="22" y="96" font-family="'SF Mono', Menlo, monospace" font-size="10" fill="#fbbf24">gzip off（该路径）</text>
+    <text x="22" y="118" font-family="'SF Mono', Menlo, monospace" font-size="10" fill="#fbbf24">日志异步、不缓存响应体</text>
+    <text x="22" y="142" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#5f7387">ContentCachingResponseWrapper 是常见元凶</text>
+  </g>
+
+  <!-- card 3 -->
+  <g transform="translate(50, 275)">
+    <rect x="0" y="0" width="410" height="155" rx="12" fill="#08131c" stroke="#1b3a4d"/>
+    <text x="22" y="34" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#7dd3fc">同步工具调用</text>
+    <text x="22" y="64" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#93b2c7">症状：首字之前一直白屏</text>
+    <text x="22" y="96" font-family="'SF Mono', Menlo, monospace" font-size="10" fill="#38bdf8">并行工具 / 占位提示</text>
+    <text x="22" y="118" font-family="'SF Mono', Menlo, monospace" font-size="10" fill="#38bdf8">工具事件流式化</text>
+    <text x="22" y="142" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#5f7387">慢工具别放在第一个 token 之前</text>
+  </g>
+
+  <!-- card 4 -->
+  <g transform="translate(500, 275)">
+    <rect x="0" y="0" width="410" height="155" rx="12" fill="#150f1e" stroke="#3a2a4d"/>
+    <text x="22" y="34" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#e8d9f8">前端解码</text>
+    <text x="22" y="64" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#b9a6cf">症状：乱码 / 卡顿 / 全量重排</text>
+    <text x="22" y="96" font-family="'SF Mono', Menlo, monospace" font-size="10" fill="#c084fc">TextDecoder(stream: true)</text>
+    <text x="22" y="118" font-family="'SF Mono', Menlo, monospace" font-size="10" fill="#c084fc">增量追加，不每帧重渲染</text>
+    <text x="22" y="142" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#5f7387">字节块不是字符串</text>
+  </g>
+
+  <text x="48" y="462" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#8ea3b8">先测 TTFB 与帧间隔：TTFB 大 → 排队 / 缓冲；帧间隔大 → 渲染 / 网络抖动。</text>
+  <text x="48" y="486" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#5f7387">图示为工程经验；配置需按你的代理、框架和鉴权链路调整。</text>
+</svg>
