@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06090f"/>
+      <stop offset="100%" stop-color="#0a0f18"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#121a26" stroke-width="1" stroke-opacity="0.7"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="520" fill="url(#bg)"/>
+  <rect width="960" height="520" fill="url(#grid)"/>
+
+  <text x="48" y="42" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="800" fill="#e2e8f0">能力边界：定义可以，引用不行</text>
+  <text x="48" y="66" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8ea3b8">GNU Global 6.7 + universal-ctags，TS 项目实测</text>
+
+  <!-- header -->
+  <rect x="60" y="100" width="840" height="42" rx="6" fill="#0b1520" stroke="#22314b"/>
+  <g font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#8ea3b8">
+    <text x="84" y="126">能力</text>
+    <text x="360" y="126">结果</text>
+    <text x="450" y="126">说明</text>
+  </g>
+
+  <!-- rows -->
+  <g font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#cbd5e1">
+    <text x="84" y="170">定义 -x</text>
+    <text x="360" y="170" font-size="16" font-weight="800" fill="#6ee7b7">✓</text>
+    <text x="450" y="170" font-size="11.5">TS 补配置后可用</text>
+
+    <text x="84" y="215">文件 -g</text>
+    <text x="360" y="215" font-size="16" font-weight="800" fill="#6ee7b7">✓</text>
+    <text x="450" y="215" font-size="11.5">列出包含字符串的文件</text>
+
+    <text x="84" y="260">引用 -r（C）</text>
+    <text x="360" y="260" font-size="16" font-weight="800" fill="#6ee7b7">✓</text>
+    <text x="450" y="260" font-size="11.5">原生解析器，能查引用</text>
+
+    <text x="84" y="305">引用 -r（TS）</text>
+    <text x="360" y="305" font-size="16" font-weight="800" fill="#f87171">✗</text>
+    <text x="450" y="305" font-size="11.5">ctags 只产定义</text>
+
+    <text x="84" y="350">Astro</text>
+    <text x="360" y="350" font-size="16" font-weight="800" fill="#f87171">✗</text>
+    <text x="450" y="350" font-size="11.5">ctags 不认 .astro</text>
+
+    <text x="84" y="395">增量 -i</text>
+    <text x="360" y="395" font-size="16" font-weight="800" fill="#38bdf8">✓</text>
+    <text x="450" y="395" font-size="11.5">0.10s，新符号可查</text>
+  </g>
+
+  <!-- row lines -->
+  <g stroke="#1a2536" stroke-width="1">
+    <line x1="60" y1="142" x2="900" y2="142"/>
+    <line x1="60" y1="187" x2="900" y2="187"/>
+    <line x1="60" y1="232" x2="900" y2="232"/>
+    <line x1="60" y1="277" x2="900" y2="277"/>
+    <line x1="60" y1="322" x2="900" y2="322"/>
+    <line x1="60" y1="367" x2="900" y2="367"/>
+    <line x1="60" y1="412" x2="900" y2="412"/>
+  </g>
+
+  <!-- note -->
+  <rect x="60" y="436" width="840" height="34" rx="8" fill="#0b1520" stroke="#2a4a44"/>
+  <text x="76" y="458" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#6ee7b7">TS/JS 的引用交给 tsserver / LSP；GNU Global 的定位是定义入口，不是完整代码智能。</text>
+
+  <text x="60" y="496" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#5f7387">本机实测；C 的引用对照为独立小样例，不是 git-novel 仓库内容。</text>
+</svg>
