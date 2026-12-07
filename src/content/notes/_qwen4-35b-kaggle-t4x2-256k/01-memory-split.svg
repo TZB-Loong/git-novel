@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06090f"/>
+      <stop offset="100%" stop-color="#0a0f18"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#121a26" stroke-width="1" stroke-opacity="0.7"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="520" fill="url(#bg)"/>
+  <rect width="960" height="520" fill="url(#grid)"/>
+
+  <text x="48" y="42" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="800" fill="#e2e8f0">显存拆分：主模型上双卡，11.5GB 嵌入表留内存</text>
+  <text x="48" y="66" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8ea3b8">33.0 GiB 模型拆成三份；256K + q8_0 KV 下每卡只剩约 2 GiB</text>
+
+  <!-- GPU0 -->
+  <g transform="translate(55, 100)">
+    <rect x="0" y="0" width="270" height="210" rx="12" fill="#08131c" stroke="#1b3a4d" stroke-width="1.5"/>
+    <text x="20" y="32" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#7dd3fc">T4 #0 · 16 GiB</text>
+    <text x="20" y="64" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#cbd5e1">主模型约 10.75 GiB</text>
+    <text x="20" y="90" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#cbd5e1">KV 缓存 256K q8_0</text>
+    <text x="20" y="116" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#cbd5e1">嵌入表：不在卡上</text>
+    <rect x="20" y="140" width="230" height="34" rx="6" fill="#0b1520" stroke="#22314b"/>
+    <text x="34" y="162" font-family="'SF Mono', Menlo, monospace" font-size="11" fill="#6ee7b7">实测 13,285 / 15,360 MiB</text>
+    <text x="20" y="194" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#5f7387">16K 时约 10.5 GiB，余 4.5 GiB</text>
+  </g>
+
+  <!-- GPU1 -->
+  <g transform="translate(345, 100)">
+    <rect x="0" y="0" width="270" height="210" rx="12" fill="#08131c" stroke="#1b3a4d" stroke-width="1.5"/>
+    <text x="20" y="32" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#7dd3fc">T4 #1 · 16 GiB</text>
+    <text x="20" y="64" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#cbd5e1">主模型约 10.75 GiB</text>
+    <text x="20" y="90" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#cbd5e1">KV 缓存 256K q8_0</text>
+    <text x="20" y="116" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#cbd5e1">嵌入表：不在卡上</text>
+    <rect x="20" y="140" width="230" height="34" rx="6" fill="#0b1520" stroke="#22314b"/>
+    <text x="34" y="162" font-family="'SF Mono', Menlo, monospace" font-size="11" fill="#6ee7b7">实测 13,279 / 15,360 MiB</text>
+    <text x="20" y="194" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#5f7387">16K 时约 10.4 GiB，余 4.5 GiB</text>
+  </g>
+
+  <!-- CPU -->
+  <g transform="translate(635, 100)">
+    <rect x="0" y="0" width="270" height="210" rx="12" fill="#1a1408" stroke="#3d2f12" stroke-width="1.5"/>
+    <text x="20" y="32" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#fbbf24">系统内存 · 30 GiB</text>
+    <text x="20" y="64" font-family="'SF Mono', Menlo, monospace" font-size="10.5" fill="#f5e6c8">per_layer_token_embd</text>
+    <text x="20" y="90" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#cbd5e1">11.5 GB / 20.48B 参数</text>
+    <text x="20" y="116" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#cbd5e1">n-gram 词嵌入表</text>
+    <rect x="20" y="140" width="230" height="34" rx="6" fill="#0b1520" stroke="#3d2f12"/>
+    <text x="34" y="162" font-family="'SF Mono', Menlo, monospace" font-size="10.5" fill="#fbbf24">首次 mmap 冷读 101.6s</text>
+    <text x="20" y="194" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#5f7387">之后热态，不再重复读盘</text>
+  </g>
+
+  <!-- notes -->
+  <text x="48" y="350" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#8ea3b8">为什么只卸载嵌入表：按层卸载会把整层 transformer 放到 CPU，慢得多；只卸一个张量，主干仍全在 GPU。</text>
+  <text x="48" y="376" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#fbbf24">256K 配置下每卡只剩约 2 GiB；长 prompt + 并发叠加仍可能 OOM，脚本有三档降级兜底。</text>
+  <text x="48" y="420" font-family="'SF Mono', Menlo, monospace" font-size="10.5" fill="#5f7387">-ngl 99  -ot "per_layer_token_embd\.weight=CPU"  -sm layer  -ts 1,1</text>
+  <text x="48" y="488" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#5f7387">来源：Shared/kaggle-qwen4 实机台账；显存为 256K + q8_0 KV 下的实测值。</text>
+</svg>
