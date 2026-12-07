@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06090f"/>
+      <stop offset="100%" stop-color="#0a0f18"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#121a26" stroke-width="1" stroke-opacity="0.7"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="520" fill="url(#bg)"/>
+  <rect width="960" height="520" fill="url(#grid)"/>
+
+  <text x="48" y="42" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="800" fill="#e2e8f0">三个框架的实测状态：已测与待补</text>
+  <text x="48" y="66" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8ea3b8">同条件对照前，不做性能排名</text>
+
+  <!-- header -->
+  <rect x="50" y="100" width="860" height="40" rx="6" fill="#0b1520" stroke="#22314b"/>
+  <g font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#8ea3b8">
+    <text x="72" y="125">框架</text>
+    <text x="220" y="125">站内实测配置</text>
+    <text x="500" y="125">速度</text>
+    <text x="680" y="125">内存</text>
+    <text x="820" y="125">状态</text>
+  </g>
+
+  <!-- rows -->
+  <g font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#cbd5e1">
+    <text x="72" y="170" font-weight="700">llama.cpp</text>
+    <text x="220" y="170" font-size="11">Qwen3.8-27B baseline</text>
+    <text x="500" y="170" font-size="11" fill="#6ee7b7">9.98 tok/s</text>
+    <text x="680" y="170" font-size="11">未记录</text>
+    <text x="820" y="170" font-size="11" fill="#6ee7b7">已测</text>
+
+    <text x="72" y="230" font-weight="700">MLX</text>
+    <text x="220" y="230" font-size="11">MiniMax-H3 33B Q8</text>
+    <text x="500" y="230" font-size="11" fill="#6ee7b7">32m16s/条</text>
+    <text x="680" y="230" font-size="11">41.1GB 权重</text>
+    <text x="820" y="230" font-size="11" fill="#6ee7b7">已测</text>
+
+    <text x="72" y="290" font-weight="700">Ollama</text>
+    <text x="220" y="290" font-size="11">无同条件数据</text>
+    <text x="500" y="290" font-size="11" fill="#fbbf24">—</text>
+    <text x="680" y="290" font-size="11" fill="#fbbf24">—</text>
+    <text x="820" y="290" font-size="11" fill="#fbbf24">待补实测</text>
+
+    <text x="72" y="350" font-weight="700">vLLM-Metal</text>
+    <text x="220" y="350" font-size="11">无同条件数据</text>
+    <text x="500" y="350" font-size="11" fill="#fbbf24">—</text>
+    <text x="680" y="350" font-size="11" fill="#fbbf24">—</text>
+    <text x="820" y="350" font-size="11" fill="#fbbf24">待补实测</text>
+  </g>
+
+  <!-- row lines -->
+  <g stroke="#1a2536" stroke-width="1">
+    <line x1="50" y1="140" x2="910" y2="140"/>
+    <line x1="50" y1="200" x2="910" y2="200"/>
+    <line x1="50" y1="260" x2="910" y2="260"/>
+    <line x1="50" y1="320" x2="910" y2="320"/>
+    <line x1="50" y1="380" x2="910" y2="380"/>
+  </g>
+
+  <!-- note -->
+  <rect x="50" y="406" width="860" height="38" rx="8" fill="#1a1408" stroke="#3d2f12"/>
+  <text x="66" y="430" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#fbbf24">要补的是同一模型、同一量化、同一上下文下的 tok/s + 内存峰值；缺一项，比较就不成立。</text>
+
+  <text x="50" y="480" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#5f7387">数字来自站内 DFlash2、MiniMax-H3 实测；「未记录」表示原文未给该指标，不是 0。</text>
+</svg>

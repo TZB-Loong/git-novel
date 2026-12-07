@@ -31,10 +31,13 @@ const coverImages = import.meta.glob<{ default: import('astro/assets').ImageMeta
   { eager: true },
 );
 let coverHref: string | null = null;
+let ogImageHref: string | null = null;
 if (entry.data.cover) {
   const matched = coverImages[`/src/assets/${entry.data.cover}`];
   if (matched) {
     coverHref = matched.default.src;
+    const slug = entry.data.cover.split('/')[1];
+    ogImageHref = `/og/${slug}.png`;
   }
 }
 
@@ -43,7 +46,7 @@ const baseURL = import.meta.env.BASE_URL;
 <BaseLayout
   title={entry.data.title}
   description={entry.data.title}
-  image={coverHref ?? undefined}
+  image={ogImageHref ?? undefined}
   pubDate={entry.data.pubDate}
 >
   <div class="reading-progress" aria-hidden="true"><span></span></div>

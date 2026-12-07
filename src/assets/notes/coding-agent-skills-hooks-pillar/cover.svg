@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05070c"/>
+      <stop offset="50%" stop-color="#0b101a"/>
+      <stop offset="100%" stop-color="#04050a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="38%" r="46%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="55%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#141c2a" stroke-width="1" stroke-opacity="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="44" y="44" width="1112" height="542" rx="22" fill="none" stroke="#1d2a3d" stroke-width="2" stroke-dasharray="10,7"/>
+
+  <rect x="84" y="78" width="330" height="36" rx="8" fill="#0b1520" stroke="#2a4a44"/>
+  <circle cx="106" cy="96" r="6" fill="#34d399"/>
+  <text x="122" y="101" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#9fb5c4" letter-spacing="2">CODING AGENT · PILLAR</text>
+
+  <text x="84" y="188" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="54" font-weight="800" fill="#e2e8f0">技能与钩子</text>
+  <text x="84" y="262" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="72" font-weight="800" fill="url(#titleGrad)">六层导航</text>
+  <text x="84" y="306" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="600" fill="#cbd5e1">Claude Code / Coding Agent 的工程地图</text>
+  <text x="84" y="334" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#8ea3b8">串联站内六篇实测 · 不是新评测</text>
+
+  <!-- layer panel -->
+  <g transform="translate(760, 88)">
+    <rect x="0" y="0" width="356" height="300" rx="14" fill="#080f18" stroke="#22314b" stroke-width="1.5"/>
+    <text x="24" y="30" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="700" fill="#6b8299" letter-spacing="1.6">SIX LAYERS</text>
+
+    <g font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#cbd5e1">
+      <circle cx="32" cy="58" r="4" fill="#6ee7b7"/><text x="48" y="62">01 技能 · Skill</text>
+      <circle cx="32" cy="96" r="4" fill="#7dd3fc"/><text x="48" y="100">02 钩子 · Hook</text>
+      <circle cx="32" cy="134" r="4" fill="#fbbf24"/><text x="48" y="138">03 运行时 · Runtime</text>
+      <circle cx="32" cy="172" r="4" fill="#c084fc"/><text x="48" y="176">04 上下文 · Context</text>
+      <circle cx="32" cy="210" r="4" fill="#f87171"/><text x="48" y="214">05 工具 · Tool</text>
+      <circle cx="32" cy="248" r="4" fill="#38bdf8"/><text x="48" y="252">06 协同 · Multi-Bot</text>
+    </g>
+    <text x="24" y="282" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#5f7387">按顺序读，也可以按层查漏。</text>
+  </g>
+
+  <text x="84" y="580" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#5f7387">六篇原文均为站内实测/拆解；本页只做索引与阅读顺序，不重复数字。</text>
+</svg>

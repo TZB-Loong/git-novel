@@ -18,7 +18,7 @@ const baseURL = import.meta.env.BASE_URL.endsWith('/')
 
 const ogImage = image
   ? new URL(image, Astro.site)
-  : new URL(`${baseURL}favicon.svg`, Astro.site);
+  : new URL(`${baseURL}og-default.png`, Astro.site);
 ---
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />

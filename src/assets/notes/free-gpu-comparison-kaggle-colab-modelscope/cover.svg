@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05070c"/>
+      <stop offset="50%" stop-color="#0b101a"/>
+      <stop offset="100%" stop-color="#04050a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="38%" r="46%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="55%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#141c2a" stroke-width="1" stroke-opacity="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="44" y="44" width="1112" height="542" rx="22" fill="none" stroke="#1d2a3d" stroke-width="2" stroke-dasharray="10,7"/>
+
+  <rect x="84" y="78" width="330" height="36" rx="8" fill="#0b1520" stroke="#2a4a44"/>
+  <circle cx="106" cy="96" r="6" fill="#34d399"/>
+  <text x="122" y="101" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#9fb5c4" letter-spacing="2">FREE COMPUTE · COMPARISON</text>
+
+  <text x="84" y="188" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="54" font-weight="800" fill="#e2e8f0">免费 GPU</text>
+  <text x="84" y="262" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="72" font-weight="800" fill="url(#titleGrad)">横向对比</text>
+  <text x="84" y="306" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="600" fill="#cbd5e1">Kaggle · Colab · ModelScope · 免费额度条款</text>
+  <text x="84" y="334" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#8ea3b8">站内实测 + 官方条款 · 配额会变，使用前复核</text>
+
+  <!-- panel -->
+  <g transform="translate(760, 88)">
+    <rect x="0" y="0" width="356" height="280" rx="14" fill="#080f18" stroke="#22314b" stroke-width="1.5"/>
+    <text x="24" y="30" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="700" fill="#6b8299" letter-spacing="1.6">QUOTA AT A GLANCE</text>
+
+    <g font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+      <text x="24" y="66" font-size="13" font-weight="700" fill="#6ee7b7">Kaggle</text>
+      <text x="332" y="66" text-anchor="end" font-size="12" fill="#cbd5e1">30h GPU + 20h TPU / 周</text>
+      <text x="24" y="86" font-size="10" fill="#5f7387">2×T4 按 1 卡时计</text>
+
+      <text x="24" y="126" font-size="13" font-weight="700" fill="#7dd3fc">Colab</text>
+      <text x="332" y="126" text-anchor="end" font-size="12" fill="#cbd5e1">动态分配，无公开数字</text>
+      <text x="24" y="146" font-size="10" fill="#5f7387">T4 15GB · 90min / 12h</text>
+
+      <text x="24" y="186" font-size="13" font-weight="700" fill="#fbbf24">ModelScope</text>
+      <text x="332" y="186" text-anchor="end" font-size="12" fill="#cbd5e1">36h / 月</text>
+      <text x="24" y="206" font-size="10" fill="#5f7387">T4 / A10 · 4h 无交互休眠</text>
+
+      <text x="24" y="246" font-size="13" font-weight="700" fill="#c084fc">其他免费额度</text>
+      <text x="332" y="246" text-anchor="end" font-size="12" fill="#cbd5e1">先读条款</text>
+      <text x="24" y="266" font-size="10" fill="#5f7387">排队 / 过期 / 数据授权</text>
+    </g>
+  </g>
+
+  <!-- cards -->
+  <g font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <g transform="translate(84, 420)">
+      <rect x="0" y="0" width="330" height="120" rx="14" fill="#0a1220" stroke="#1e3a4d" stroke-width="1.5"/>
+      <text x="22" y="28" font-size="10" font-weight="700" fill="#6b8299" letter-spacing="1.5">01 · 计费口径</text>
+      <text x="22" y="68" font-size="30" font-weight="800" fill="#6ee7b7">挂钟时</text>
+      <text x="22" y="94" font-size="11" fill="#cbd5e1">双卡跑 1 小时只扣 1 卡时</text>
+    </g>
+    <g transform="translate(435, 420)">
+      <rect x="0" y="0" width="330" height="120" rx="14" fill="#0a1220" stroke="#1e3a4d" stroke-width="1.5"/>
+      <text x="22" y="28" font-size="10" font-weight="700" fill="#6b8299" letter-spacing="1.5">02 · 国内额度</text>
+      <text x="22" y="68" font-size="30" font-weight="800" fill="#fbbf24">36h / 月</text>
+      <text x="22" y="94" font-size="11" fill="#cbd5e1">ModelScope，按月重置</text>
+    </g>
+    <g transform="translate(786, 420)">
+      <rect x="0" y="0" width="330" height="120" rx="14" fill="#0a1220" stroke="#1e3a4d" stroke-width="1.5"/>
+      <text x="22" y="28" font-size="10" font-weight="700" fill="#6b8299" letter-spacing="1.5">03 · 动态额度</text>
+      <text x="22" y="68" font-size="30" font-weight="800" fill="#38bdf8">不公开</text>
+      <text x="22" y="94" font-size="11" fill="#cbd5e1">Colab，按信誉池分配</text>
+    </g>
+  </g>
+
+  <text x="84" y="580" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#5f7387">先看口径，再看小时数；不同平台的「小时」不是同一种小时。</text>
+</svg>
