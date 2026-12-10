@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06090f"/>
+      <stop offset="100%" stop-color="#0a0f18"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#121a26" stroke-width="1" stroke-opacity="0.7"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="520" fill="url(#bg)"/>
+  <rect width="960" height="520" fill="url(#grid)"/>
+
+  <g font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="48" y="42" font-size="21" font-weight="800" fill="#e2e8f0">免费额度按原价折算：跑满一个月也不到 5 美元</text>
+    <text x="48" y="66" font-size="12" fill="#8ea3b8">200 次/天 × 30 天 = 6,000 次 · 单价取落地页划掉的原价 · 算术结果，不是实际账单</text>
+
+    <!-- x axis: $0..$5 maps 260..860 (120px per $1) -->
+    <g stroke="#1a2536" stroke-width="1">
+      <line x1="380" y1="110" x2="380" y2="400"/>
+      <line x1="500" y1="110" x2="500" y2="400"/>
+      <line x1="620" y1="110" x2="620" y2="400"/>
+      <line x1="740" y1="110" x2="740" y2="400"/>
+      <line x1="860" y1="110" x2="860" y2="400"/>
+    </g>
+    <line x1="260" y1="110" x2="260" y2="400" stroke="#334155" stroke-width="1.2"/>
+    <line x1="260" y1="400" x2="860" y2="400" stroke="#334155" stroke-width="1.2"/>
+    <g font-size="12" fill="#8ea3b8" text-anchor="middle">
+      <text x="260" y="420">$0</text>
+      <text x="380" y="420">$1</text>
+      <text x="500" y="420">$2</text>
+      <text x="620" y="420">$3</text>
+      <text x="740" y="420">$4</text>
+      <text x="860" y="420">$5</text>
+    </g>
+
+    <!-- row 1: one day, cheapest 0.03 -> 3.6px -->
+    <text x="248" y="146" font-size="14" fill="#cbd5e1" text-anchor="end">1 天 · 最低单价</text>
+    <text x="248" y="164" font-size="11" fill="#64748b" text-anchor="end">200 × $0.00015</text>
+    <rect x="260" y="132" width="3.6" height="34" fill="#38bdf8"/>
+    <text x="274" y="155" font-size="13" font-weight="700" fill="#38bdf8">$0.03</text>
+
+    <!-- row 2: one day, max 0.158 -> 19px -->
+    <text x="248" y="210" font-size="14" fill="#cbd5e1" text-anchor="end">1 天 · 最高单价</text>
+    <text x="248" y="228" font-size="11" fill="#64748b" text-anchor="end">200 × $0.000792</text>
+    <rect x="260" y="196" width="19" height="34" fill="#38bdf8"/>
+    <text x="290" y="219" font-size="13" font-weight="700" fill="#38bdf8">约 $0.16</text>
+
+    <!-- row 3: 30 days, cheapest 0.90 -> 108px -->
+    <text x="248" y="274" font-size="14" fill="#cbd5e1" text-anchor="end">30 天 · 最低单价</text>
+    <text x="248" y="292" font-size="11" fill="#64748b" text-anchor="end">6,000 × $0.00015</text>
+    <rect x="260" y="260" width="108" height="34" fill="#fb923c"/>
+    <text x="378" y="283" font-size="13" font-weight="700" fill="#fb923c">$0.90</text>
+
+    <!-- row 4: 30 days, max 4.752 -> 570px -->
+    <text x="248" y="338" font-size="14" fill="#cbd5e1" text-anchor="end">30 天 · 最高单价</text>
+    <text x="248" y="356" font-size="11" fill="#64748b" text-anchor="end">6,000 × $0.000792</text>
+    <rect x="260" y="324" width="570" height="34" fill="#f43f5e"/>
+    <text x="820" y="347" font-size="13" font-weight="700" fill="#ffffff" text-anchor="end">约 $4.75</text>
+
+    <!-- takeaway -->
+    <rect x="48" y="444" width="864" height="52" rx="10" fill="#0b1018" stroke="#2a3446"/>
+    <text x="68" y="468" font-size="14" font-weight="700" fill="#e2e8f0">值钱的不是这几美元</text>
+    <text x="68" y="486" font-size="12" fill="#9fb0c2">而是省掉的反爬与代理 IP、三个平台的开发者密钥，以及 Agent 接入的工作量</text>
+  </g>
+</svg>

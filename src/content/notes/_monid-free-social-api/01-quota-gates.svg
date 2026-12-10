@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06090f"/>
+      <stop offset="100%" stop-color="#0a0f18"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#121a26" stroke-width="1" stroke-opacity="0.7"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="520" fill="url(#bg)"/>
+  <rect width="960" height="520" fill="url(#grid)"/>
+
+  <g font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="48" y="42" font-size="21" font-weight="800" fill="#e2e8f0">跑满每小时 50 次，第 4 小时就撞上每天 200 次</text>
+    <text x="48" y="66" font-size="12" fill="#8ea3b8">社媒免费接口累计调用次数 · 官方额度口径 · 每天 00:00 UTC（北京时间 08:00）重置</text>
+
+    <!-- axes: x 0..12h maps 110..890 (65px/h), y 0..350 maps 440..90 (1px per call) -->
+    <g stroke="#1a2536" stroke-width="1">
+      <line x1="110" y1="390" x2="890" y2="390"/>
+      <line x1="110" y1="340" x2="890" y2="340"/>
+      <line x1="110" y1="290" x2="890" y2="290"/>
+      <line x1="110" y1="190" x2="890" y2="190"/>
+      <line x1="110" y1="90" x2="890" y2="90"/>
+    </g>
+    <line x1="110" y1="90" x2="110" y2="440" stroke="#334155" stroke-width="1.2"/>
+    <line x1="110" y1="440" x2="890" y2="440" stroke="#334155" stroke-width="1.2"/>
+
+    <g font-size="12" fill="#8ea3b8" text-anchor="end">
+      <text x="100" y="444">0</text>
+      <text x="100" y="394">50</text>
+      <text x="100" y="344">100</text>
+      <text x="100" y="294">150</text>
+      <text x="100" y="244">200</text>
+      <text x="100" y="194">250</text>
+      <text x="100" y="144">300</text>
+      <text x="100" y="94">350</text>
+    </g>
+    <g font-size="12" fill="#8ea3b8" text-anchor="middle">
+      <text x="110" y="462">0</text>
+      <text x="240" y="462">2</text>
+      <text x="370" y="462">4</text>
+      <text x="500" y="462">6</text>
+      <text x="630" y="462">8</text>
+      <text x="760" y="462">10</text>
+      <text x="890" y="462">12</text>
+    </g>
+    <text x="500" y="488" font-size="12" fill="#8ea3b8" text-anchor="middle">从重置开始经过的小时数</text>
+
+    <!-- cap lines -->
+    <line x1="110" y1="240" x2="890" y2="240" stroke="#fb923c" stroke-width="1.6" stroke-dasharray="7,5"/>
+    <text x="884" y="232" font-size="13" font-weight="700" fill="#fb923c" text-anchor="end">每天 200 次：Reddit + TikTok + YouTube 合计</text>
+    <line x1="110" y1="140" x2="890" y2="140" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="7,5"/>
+    <text x="884" y="132" font-size="13" font-weight="700" fill="#38bdf8" text-anchor="end">每天 300 次：全部免费工具合计</text>
+
+    <!-- staircase: 50 per hour until 200 at hour 4 -->
+    <path d="M110,440 L175,440 L175,390 L240,390 L240,340 L305,340 L305,290 L370,290 L370,240 L890,240"
+          fill="none" stroke="#f43f5e" stroke-width="3"/>
+    <circle cx="370" cy="240" r="6" fill="#f43f5e"/>
+
+    <!-- callout -->
+    <rect x="400" y="282" width="300" height="104" rx="10" fill="#140b10" stroke="#5b2232"/>
+    <text x="418" y="310" font-size="14" font-weight="700" fill="#fda4af">每小时用满 50 次</text>
+    <text x="418" y="334" font-size="13" fill="#cbd5e1">第 4 小时末累计 200 次</text>
+    <text x="418" y="356" font-size="13" fill="#cbd5e1">之后当天的社媒免费额度归零</text>
+    <text x="418" y="376" font-size="12" fill="#8ea3b8">超限可改用付费接口</text>
+
+    <text x="120" y="110" font-size="12" fill="#64748b">累计调用次数</text>
+  </g>
+</svg>
