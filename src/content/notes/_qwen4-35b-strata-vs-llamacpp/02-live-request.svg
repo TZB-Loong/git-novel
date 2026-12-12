@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06090f"/>
+      <stop offset="100%" stop-color="#0a0f18"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#121a26" stroke-width="1" stroke-opacity="0.7"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="520" fill="url(#bg)"/>
+  <rect width="960" height="520" fill="url(#grid)"/>
+
+  <g font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="48" y="42" font-size="21" font-weight="800" fill="#e2e8f0">一次真实 Agent 请求：147 秒里 137.6 秒在读题</text>
+    <text x="48" y="66" font-size="12" fill="#8ea3b8">llama-server 200K 定版 · 输入 51,334 token · 输出 318 token · 数据来自服务日志</text>
+
+    <!-- timeline: total 147 s maps 50..910 (860 px) -->
+    <text x="50" y="112" font-size="13" font-weight="700" fill="#7dd3fc">读题 Prefill · 137.6 s · 373.06 tok/s</text>
+    <text x="910" y="112" font-size="13" font-weight="700" fill="#86efac" text-anchor="end">吐字 9.4 s</text>
+    <rect x="50" y="124" width="805" height="52" fill="#0ea5e9"/>
+    <rect x="855" y="124" width="55" height="52" fill="#34d399"/>
+    <text x="50" y="196" font-size="12" fill="#8ea3b8">0 s</text>
+    <text x="910" y="196" font-size="12" fill="#8ea3b8" text-anchor="end">147 s</text>
+
+    <g transform="translate(50, 226)">
+      <rect x="0" y="0" width="200" height="86" rx="10" fill="#0b1018" stroke="#2a3446"/>
+      <text x="18" y="34" font-size="24" font-weight="800" fill="#e2e8f0">51,334</text>
+      <text x="18" y="62" font-size="13" fill="#9fb0c2">输入 token</text>
+
+      <rect x="220" y="0" width="200" height="86" rx="10" fill="#0b1018" stroke="#2a3446"/>
+      <text x="238" y="34" font-size="24" font-weight="800" fill="#38bdf8">373.06</text>
+      <text x="238" y="62" font-size="13" fill="#9fb0c2">读题 tok/s</text>
+
+      <rect x="440" y="0" width="200" height="86" rx="10" fill="#0b1018" stroke="#2a3446"/>
+      <text x="458" y="34" font-size="24" font-weight="800" fill="#34d399">33.82</text>
+      <text x="458" y="62" font-size="13" fill="#9fb0c2">吐字 tok/s</text>
+
+      <rect x="660" y="0" width="200" height="86" rx="10" fill="#0b1018" stroke="#2a3446"/>
+      <text x="678" y="34" font-size="24" font-weight="800" fill="#fb923c">34.8%</text>
+      <text x="678" y="62" font-size="13" fill="#9fb0c2">草稿接受率 · 步长 2.05</text>
+    </g>
+
+    <rect x="50" y="344" width="860" height="104" rx="10" fill="#140b10" stroke="#5b2232"/>
+    <text x="70" y="374" font-size="14" font-weight="700" fill="#fda4af">同一台机器上的 Strata</text>
+    <text x="70" y="400" font-size="13" fill="#cbd5e1">读到 37.6K token 已耗时 283 秒，读题速度约 135 tok/s</text>
+    <text x="70" y="424" font-size="13" fill="#cbd5e1">这次 llama.cpp 读完 51.3K 并开始回答，只用了 147 秒</text>
+    <text x="70" y="440" font-size="11" fill="#8ea3b8">Strata 一行来自原始测试记录</text>
+  </g>
+</svg>

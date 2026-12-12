@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06090f"/>
+      <stop offset="100%" stop-color="#0a0f18"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#121a26" stroke-width="1" stroke-opacity="0.7"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="520" fill="url(#bg)"/>
+  <rect width="960" height="520" fill="url(#grid)"/>
+
+  <g font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="48" y="42" font-size="21" font-weight="800" fill="#e2e8f0">llama-server 调优：2 项有效，1 项反效果，1 项不生效</text>
+    <text x="48" y="66" font-size="12" fill="#8ea3b8">相对同口径基线的变化（%）· 0 为基线 · 数据来自原始测试记录</text>
+
+    <!-- zero axis at x=560, 13 px per 1% -->
+    <line x1="560" y1="96" x2="560" y2="412" stroke="#475569" stroke-width="1.4"/>
+    <g stroke="#1a2536" stroke-width="1">
+      <line x1="430" y1="96" x2="430" y2="412"/>
+      <line x1="690" y1="96" x2="690" y2="412"/>
+      <line x1="820" y1="96" x2="820" y2="412"/>
+    </g>
+    <g font-size="11" fill="#64748b" text-anchor="middle">
+      <text x="430" y="428">-10</text>
+      <text x="560" y="428">0</text>
+      <text x="690" y="428">+10</text>
+      <text x="820" y="428">+20%</text>
+    </g>
+
+    <!-- MTP section -->
+    <text x="48" y="116" font-size="13" font-weight="700" fill="#7dd3fc">开内置 MTP + ngram 投机解码</text>
+
+    <text x="416" y="146" font-size="13" fill="#cbd5e1" text-anchor="end">缓存续写 11.7K · 吐字</text>
+    <rect x="560" y="130" width="247" height="26" fill="#34d399"/>
+    <text x="815" y="149" font-size="13" font-weight="700" fill="#34d399">+19.0%</text>
+
+    <text x="416" y="186" font-size="13" fill="#cbd5e1" text-anchor="end">冷读 11.7K 后生成</text>
+    <rect x="560" y="170" width="133" height="26" fill="#34d399"/>
+    <text x="701" y="189" font-size="13" font-weight="700" fill="#34d399">+10.2%</text>
+
+    <text x="416" y="226" font-size="13" fill="#cbd5e1" text-anchor="end">短文本开放问答</text>
+    <rect x="509" y="210" width="51" height="26" fill="#f43f5e"/>
+    <text x="501" y="229" font-size="13" font-weight="700" fill="#fda4af" text-anchor="end">-3.9%</text>
+
+    <!-- batch section -->
+    <text x="48" y="284" font-size="13" font-weight="700" fill="#fdba74">拉大批处理 -b 4096 -ub 2048</text>
+
+    <text x="416" y="314" font-size="13" fill="#cbd5e1" text-anchor="end">冷读 11.7K · 读题</text>
+    <rect x="482" y="298" width="78" height="26" fill="#f43f5e"/>
+    <text x="474" y="317" font-size="13" font-weight="700" fill="#fda4af" text-anchor="end">-6.0%</text>
+
+    <text x="416" y="354" font-size="13" fill="#cbd5e1" text-anchor="end">冷读 23.4K · 读题</text>
+    <rect x="525" y="338" width="35" height="26" fill="#f43f5e"/>
+    <text x="517" y="357" font-size="13" font-weight="700" fill="#fda4af" text-anchor="end">-2.7%</text>
+
+    <text x="48" y="392" font-size="13" font-weight="700" fill="#94a3b8">另两项</text>
+    <text x="48" y="410" font-size="12" fill="#9fb0c2">思考预算 2048：改善体感</text>
+    <text x="250" y="410" font-size="12" fill="#9fb0c2">cache-reuse 256：多模态下不生效</text>
+
+    <rect x="48" y="448" width="864" height="52" rx="10" fill="#0b1018" stroke="#2a3446"/>
+    <text x="68" y="471" font-size="13" font-weight="700" fill="#e2e8f0">投机解码的收益跟着内容的可预测性走</text>
+    <text x="68" y="489" font-size="11" fill="#8ea3b8">接受率：缓存续写 57.1% · 冷读后 49.6% · 开放问答 39.6% · 批大小默认 2048/512 已是甜点</text>
+  </g>
+</svg>
