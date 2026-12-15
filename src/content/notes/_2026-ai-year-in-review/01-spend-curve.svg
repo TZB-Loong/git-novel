@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06090f"/>
+      <stop offset="100%" stop-color="#0a0f18"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#121a26" stroke-width="1" stroke-opacity="0.7"/>
+    </pattern>
+    <linearGradient id="areaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg)"/>
+  <rect width="960" height="540" fill="url(#grid)"/>
+
+  <g font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="48" y="42" font-size="21" font-weight="800" fill="#e2e8f0">企业 AI 部署支出：三年 100 倍，最近一年 5.4 倍</text>
+    <text x="48" y="66" font-size="12" fill="#8ea3b8">单位：十亿美元 · 2026 年为 9 月节点 · 来源：Menlo Ventures 2026 企业 AI 报告（估算值，非审计）</text>
+
+    <!-- y axis: 0 at 430, 180 at 110 => 1.7778 px per $1B -->
+    <g stroke="#1a2536" stroke-width="1">
+      <line x1="120" y1="430" x2="900" y2="430"/>
+      <line x1="120" y1="358" x2="900" y2="358"/>
+      <line x1="120" y1="286" x2="900" y2="286"/>
+      <line x1="120" y1="214" x2="900" y2="214"/>
+      <line x1="120" y1="142" x2="900" y2="142"/>
+      <line x1="120" y1="110" x2="900" y2="110"/>
+    </g>
+    <g font-size="12" fill="#8ea3b8" text-anchor="end">
+      <text x="106" y="434">0</text>
+      <text x="106" y="362">40</text>
+      <text x="106" y="290">80</text>
+      <text x="106" y="218">120</text>
+      <text x="106" y="146">160</text>
+      <text x="106" y="114">180</text>
+    </g>
+
+    <!-- bars: 1.7, 8.5, 33, 176.8 -> heights 3, 15, 59, 314 -->
+    <g>
+      <rect x="180" y="427" width="86" height="3" fill="#1e3a5f"/>
+      <rect x="346" y="415" width="86" height="15" fill="#1e4d7a"/>
+      <rect x="512" y="371" width="86" height="59" fill="#2563a8"/>
+      <rect x="678" y="116" width="86" height="314" fill="#38bdf8"/>
+    </g>
+
+    <g font-size="13" fill="#cbd5e1" text-anchor="middle">
+      <text x="223" y="456">2023</text>
+      <text x="389" y="456">2024</text>
+      <text x="555" y="456">2025</text>
+      <text x="721" y="456">2026</text>
+    </g>
+
+    <g font-size="15" font-weight="800" text-anchor="middle">
+      <text x="223" y="410" fill="#7d96ad">$1.7B</text>
+      <text x="389" y="398" fill="#8fb3d0">$8.5B</text>
+      <text x="555" y="354" fill="#a8cbe8">$33B</text>
+      <text x="721" y="100" fill="#38bdf8" font-size="20">$176.8B</text>
+    </g>
+
+    <!-- growth labels -->
+    <g font-size="12" font-weight="700" fill="#34d399" text-anchor="middle">
+      <text x="389" y="380">5.0x</text>
+      <text x="555" y="336">3.9x</text>
+      <text x="721" y="82">5.4x</text>
+    </g>
+
+    <rect x="48" y="482" width="864" height="42" rx="10" fill="#0b1018" stroke="#2a3446"/>
+    <text x="68" y="508" font-size="13" font-weight="700" fill="#e2e8f0">同一时期企业采用率只从 55% 涨到 65%：增量几乎全来自已用 AI 的公司花得更多</text>
+  </g>
+</svg>

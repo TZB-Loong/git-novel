@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06090f"/>
+      <stop offset="100%" stop-color="#0a0f18"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#121a26" stroke-width="1" stroke-opacity="0.7"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="560" fill="url(#bg)"/>
+  <rect width="960" height="560" fill="url(#grid)"/>
+
+  <g font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="48" y="42" font-size="21" font-weight="800" fill="#e2e8f0">单价跌 84%，七成来自企业自己能改的三件事</text>
+    <text x="48" y="66" font-size="12" fill="#8ea3b8">混合单价从 $0.88 跌到 $0.14 / 百万 token 的归因分解 · 来源：OpenRouter State of AI 2026（Shapley 分解）</text>
+
+    <!--
+      Scale: 0..84 maps x 260..820  (6.667 px per point)
+      Bar heights 34, gap 12.
+      Cumulative: start 0
+        cache 33      -> 0..33
+        open 28       -> 33..61
+        input 16      -> 61..77
+        new model 3   -> 77..80
+        other 4       -> 80..84
+    -->
+    <line x1="260" y1="104" x2="260" y2="410" stroke="#334155" stroke-width="1.2"/>
+    <line x1="820" y1="104" x2="820" y2="410" stroke="#334155" stroke-width="1.2" stroke-dasharray="4,4"/>
+
+    <!-- baseline labels -->
+    <g font-size="11" fill="#8ea3b8">
+      <text x="260" y="100" text-anchor="middle">0</text>
+      <text x="820" y="100" text-anchor="middle">-84 pp</text>
+    </g>
+
+    <!-- cache: 0..33 => 260..480 -->
+    <text x="248" y="136" font-size="13" fill="#cbd5e1" text-anchor="end">缓存命中率上升</text>
+    <rect x="260" y="118" width="220" height="34" fill="#34d399"/>
+    <text x="272" y="140" font-size="14" font-weight="800" fill="#06251c">33 pp</text>
+    <text x="492" y="140" font-size="11" fill="#5eead4">工程 · 企业可控</text>
+
+    <!-- open source: 33..61 => 480..667 -->
+    <text x="248" y="182" font-size="13" fill="#cbd5e1" text-anchor="end">流量迁向开源模型</text>
+    <rect x="480" y="164" width="187" height="34" fill="#38bdf8"/>
+    <text x="492" y="186" font-size="14" font-weight="800" fill="#06202e">28 pp</text>
+    <text x="679" y="186" font-size="11" fill="#7dd3fc">采购 · 企业可控</text>
+
+    <!-- input heavy: 61..77 => 667..773 -->
+    <text x="248" y="228" font-size="13" fill="#cbd5e1" text-anchor="end">输入变重（输入/输出比升高）</text>
+    <rect x="667" y="210" width="107" height="34" fill="#a78bfa"/>
+    <text x="679" y="232" font-size="14" font-weight="800" fill="#1e1033">16 pp</text>
+    <text x="786" y="232" font-size="11" fill="#c4b5fd">负载结构</text>
+
+    <!-- new model: 77..80 => 773..793 -->
+    <text x="248" y="274" font-size="13" fill="#cbd5e1" text-anchor="end">新模型定价更低</text>
+    <rect x="773" y="256" width="20" height="34" fill="#fb923c"/>
+    <text x="803" y="278" font-size="13" font-weight="800" fill="#fb923c">3 pp</text>
+
+    <!-- other: 80..84 => 793..820 -->
+    <text x="248" y="320" font-size="13" fill="#cbd5e1" text-anchor="end">其余（计费、折扣、费用）</text>
+    <rect x="793" y="302" width="27" height="34" fill="#64748b"/>
+    <text x="830" y="324" font-size="13" font-weight="800" fill="#94a3b8">4 pp</text>
+
+    <!-- summary box -->
+    <rect x="48" y="362" width="864" height="76" rx="12" fill="#0b1018" stroke="#2a3446"/>
+    <text x="68" y="390" font-size="14" font-weight="800" fill="#e2e8f0">厂商降价只贡献 3 个百分点；缓存加开源迁移合计 61 个百分点</text>
+    <text x="68" y="414" font-size="12" fill="#8ea3b8">Agent 输入 token 的缓存命中率从 55% 升到 91%；人类请求只从 20% 升到 27%</text>
+    <text x="68" y="430" font-size="12" fill="#8ea3b8">全平台输入/输出比从 11.5 涨到 45.7，Agent 请求从 61 涨到 94</text>
+
+    <text x="48" y="470" font-size="11" fill="#64748b">Shapley 分解：每个驱动因素的影响在所有施加顺序上取平均，再折算成对 1 月 5 日价格对数变化的贡献占比。</text>
+    <text x="48" y="488" font-size="11" fill="#64748b">覆盖有标价的文本模型，约占 token 的 99%。</text>
+  </g>
+</svg>

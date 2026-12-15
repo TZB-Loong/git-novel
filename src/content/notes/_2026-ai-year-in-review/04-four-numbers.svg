@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06090f"/>
+      <stop offset="100%" stop-color="#0a0f18"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#121a26" stroke-width="1" stroke-opacity="0.7"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="500" fill="url(#bg)"/>
+  <rect width="960" height="500" fill="url(#grid)"/>
+
+  <g font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="48" y="42" font-size="21" font-weight="800" fill="#e2e8f0">四个数字，四种分母，拼不成一条进度条</text>
+    <text x="48" y="66" font-size="12" fill="#8ea3b8">从左到右：平台 token 份额 → 企业规模化 → 企业利润贡献 → 利润贡献显著者</text>
+
+    <!-- four cards -->
+    <g>
+      <rect x="48" y="96" width="200" height="200" rx="14" fill="#0b1018" stroke="#1d4ed8"/>
+      <text x="68" y="132" font-size="11" font-weight="700" fill="#60a5fa" letter-spacing="1">OPENROUTER · 11 月</text>
+      <text x="68" y="196" font-size="52" font-weight="800" fill="#38bdf8">79%</text>
+      <text x="68" y="226" font-size="13" fill="#cbd5e1">Agent 占平台 token</text>
+      <text x="68" y="250" font-size="11" fill="#8ea3b8">分母：全部 token 体积</text>
+      <text x="68" y="272" font-size="11" fill="#8ea3b8">是人类的 8.3 倍</text>
+    </g>
+
+    <g>
+      <rect x="264" y="96" width="200" height="200" rx="14" fill="#0b1018" stroke="#4c3d78"/>
+      <text x="284" y="132" font-size="11" font-weight="700" fill="#a78bfa" letter-spacing="1">MCKINSEY · 1,719 人</text>
+      <text x="284" y="196" font-size="52" font-weight="800" fill="#a78bfa">44%</text>
+      <text x="284" y="226" font-size="13" fill="#cbd5e1">称 AI 已全公司规模化</text>
+      <text x="284" y="250" font-size="11" fill="#8ea3b8">分母：全部受访者</text>
+      <text x="284" y="272" font-size="11" fill="#8ea3b8">去年 38%，+6pp</text>
+    </g>
+
+    <g>
+      <rect x="480" y="96" width="200" height="200" rx="14" fill="#0b1018" stroke="#7c4a1e"/>
+      <text x="500" y="132" font-size="11" font-weight="700" fill="#fb923c" letter-spacing="1">MCKINSEY · 同一批人</text>
+      <text x="500" y="196" font-size="52" font-weight="800" fill="#fb923c">37%</text>
+      <text x="500" y="226" font-size="13" fill="#cbd5e1">称 AI 对 EBIT 有正贡献</text>
+      <text x="500" y="250" font-size="11" fill="#8ea3b8">分母：全部受访者</text>
+      <text x="500" y="272" font-size="11" fill="#f87171">与 2025 年完全持平</text>
+    </g>
+
+    <g>
+      <rect x="696" y="96" width="216" height="200" rx="14" fill="#0b1018" stroke="#7f1d1d"/>
+      <text x="716" y="132" font-size="11" font-weight="700" fill="#f87171" letter-spacing="1">MCKINSEY · n=92</text>
+      <text x="716" y="196" font-size="52" font-weight="800" fill="#f87171">6%</text>
+      <text x="716" y="226" font-size="13" fill="#cbd5e1">高绩效者</text>
+      <text x="716" y="250" font-size="11" fill="#8ea3b8">AI 贡献 ≥5% EBIT</text>
+      <text x="716" y="272" font-size="11" fill="#8ea3b8">且价值「显著」</text>
+    </g>
+
+    <!-- gap annotation: spans from card 3 centre to card 4 centre -->
+    <g>
+      <line x1="580" y1="310" x2="580" y2="330" stroke="#f87171" stroke-width="1.5"/>
+      <line x1="804" y1="310" x2="804" y2="330" stroke="#f87171" stroke-width="1.5"/>
+      <line x1="580" y1="330" x2="804" y2="330" stroke="#f87171" stroke-width="1.5"/>
+      <text x="692" y="352" font-size="12" font-weight="700" fill="#f87171" text-anchor="middle">37% → 6%，31 个百分点</text>
+    </g>
+
+    <rect x="48" y="392" width="864" height="76" rx="12" fill="#0b1018" stroke="#2a3446"/>
+    <text x="68" y="420" font-size="14" font-weight="800" fill="#e2e8f0">80% 的人说自己生产力提升了，但只有 37% 的企业能说清利润贡献</text>
+    <text x="68" y="444" font-size="12" fill="#8ea3b8">中间那 43 个百分点卡在：流程没重设、角色没调整、指标没定义</text>
+    <text x="68" y="460" font-size="11" fill="#64748b">「规模化的 44%」与「EBIT 正向的 37%」是两个独立问题，不能相减当作转化率</text>
+  </g>
+</svg>

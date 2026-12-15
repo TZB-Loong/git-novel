@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06090f"/>
+      <stop offset="100%" stop-color="#0a0f18"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#121a26" stroke-width="1" stroke-opacity="0.7"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg)"/>
+  <rect width="960" height="540" fill="url(#grid)"/>
+
+  <g font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="48" y="42" font-size="21" font-weight="800" fill="#e2e8f0">token 正快速流向更新的模型</text>
+    <text x="48" y="66" font-size="12" fill="#8ea3b8">按模型年龄切分的 token 份额 · 来源：OpenRouter State of AI 2026</text>
+
+    <!-- x: 0..100 maps 250..850 (6 px per %) -->
+    <g font-size="12" fill="#8ea3b8" text-anchor="middle">
+      <text x="250" y="100">0</text>
+      <text x="370" y="100">20</text>
+      <text x="490" y="100">40</text>
+      <text x="610" y="100">60</text>
+      <text x="730" y="100">80</text>
+      <text x="850" y="100">100%</text>
+    </g>
+    <g stroke="#1a2536" stroke-width="1">
+      <line x1="250" y1="110" x2="250" y2="330"/>
+      <line x1="370" y1="110" x2="370" y2="330"/>
+      <line x1="490" y1="110" x2="490" y2="330"/>
+      <line x1="610" y1="110" x2="610" y2="330"/>
+      <line x1="730" y1="110" x2="730" y2="330"/>
+      <line x1="850" y1="110" x2="850" y2="330"/>
+    </g>
+
+    <!-- Group 1: < 3 months -->
+    <text x="238" y="132" font-size="13" font-weight="700" fill="#e2e8f0" text-anchor="end">发布 &lt; 3 个月</text>
+    <text x="238" y="150" font-size="11" fill="#8ea3b8" text-anchor="end">两个时点都有</text>
+    <text x="238" y="182" font-size="11" fill="#8ea3b8" text-anchor="end">2025-11</text>
+    <rect x="250" y="164" width="312" height="24" fill="#1e4d7a"/>
+    <text x="572" y="182" font-size="13" font-weight="800" fill="#8fb3d0">52%</text>
+    <text x="238" y="220" font-size="11" fill="#8ea3b8" text-anchor="end">2026-10</text>
+    <rect x="250" y="202" width="492" height="24" fill="#38bdf8"/>
+    <text x="752" y="220" font-size="13" font-weight="800" fill="#38bdf8">82%</text>
+
+    <!-- Group 2: < 1 month -->
+    <text x="238" y="278" font-size="13" font-weight="700" fill="#e2e8f0" text-anchor="end">发布 &lt; 1 个月</text>
+    <text x="238" y="296" font-size="11" fill="#8ea3b8" text-anchor="end">原文只给 2026</text>
+    <text x="238" y="322" font-size="11" fill="#8ea3b8" text-anchor="end">2026-10</text>
+    <rect x="250" y="304" width="258" height="24" fill="#2563a8"/>
+    <text x="518" y="322" font-size="13" font-weight="800" fill="#7dd3fc">43%</text>
+
+    <!-- Group 3: > 6 months -->
+    <text x="238" y="372" font-size="13" font-weight="700" fill="#e2e8f0" text-anchor="end">发布 &gt; 6 个月</text>
+    <text x="238" y="390" font-size="11" fill="#8ea3b8" text-anchor="end">两个时点都有</text>
+    <text x="238" y="422" font-size="11" fill="#8ea3b8" text-anchor="end">2025-11</text>
+    <rect x="250" y="404" width="114" height="24" fill="#4c3d78"/>
+    <text x="374" y="422" font-size="13" font-weight="800" fill="#a78bfa">19%</text>
+    <text x="238" y="460" font-size="11" fill="#8ea3b8" text-anchor="end">2026-10</text>
+    <rect x="250" y="442" width="36" height="24" fill="#7c3aed"/>
+    <text x="296" y="460" font-size="13" font-weight="800" fill="#c4b5fd">6%</text>
+
+    <!-- right side callout -->
+    <g transform="translate(600, 236)">
+      <rect x="0" y="0" width="300" height="86" rx="10" fill="#0b1018" stroke="#2a3446"/>
+      <text x="18" y="26" font-size="12" fill="#8ea3b8">一年里，老模型的份额</text>
+      <text x="18" y="58" font-size="20" font-weight="800" fill="#f87171">19% → 6%</text>
+      <text x="18" y="76" font-size="11" fill="#8ea3b8">缩了三分之二</text>
+    </g>
+
+    <!-- footer -->
+    <rect x="48" y="486" width="864" height="42" rx="10" fill="#0b1018" stroke="#2a3446"/>
+    <text x="68" y="512" font-size="11" fill="#8ea3b8">同期：日均 1.8 个新模型上线；编程 token 周榜第一一年换了 14 个模型；月付 $10k+ 账户平均同时用 44 个模型</text>
+  </g>
+</svg>
