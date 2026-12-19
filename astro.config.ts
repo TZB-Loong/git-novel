@@ -14,7 +14,7 @@ export default defineConfig({
     sitemap({
       filter: (page) => !page.includes('/draft/') && !page.includes('/resume/'),
       serialize(item) {
-        item.lastmod = new Date();
+        item.lastmod = new Date().toISOString();
         return item;
       },
     }),

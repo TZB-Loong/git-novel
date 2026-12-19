@@ -17,7 +17,7 @@ const configured = isGiscusConfigured(giscus);
     theme={giscus.theme}
   />
 ) : (
-  <p style="color:var(--color-muted);padding:1rem;border:1px dashed var(--color-border);border-radius:6px;">
+  <p style="color:var(--ink-muted);padding:1rem;border:1px dashed var(--rule);">
     Giscus 未配置。请在 <code>src/lib/config.ts</code> 填入 repo / repoId / categoryId 后重新部署。
   </p>
 )}

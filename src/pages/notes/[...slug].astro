@@ -1,9 +1,10 @@
 ---
-// src/pages/notes/[...slug].astro
+// src/pages/notes/[...slug].astro — paper-journal reading page
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NoteCoverImage from '../../components/NoteCoverImage.astro';
 import { formatDate, prevNextByDate, sortByDateDesc } from '../../lib/date';
+import { estimateReadingMinutes } from '../../lib/reading';
 
 export async function getStaticPaths() {
   const notes = await getCollection('notes');
@@ -23,7 +24,10 @@ const toc = headings.filter((heading) => heading.depth >= 2 && heading.depth <= 
 
 const notes = await getCollection('notes');
 const visible = notes.filter((n) => !n.data.draft || import.meta.env.DEV);
-const { prev, next } = prevNextByDate(sortByDateDesc(visible), entry.id);
+const sorted = sortByDateDesc(visible);
+const { prev, next } = prevNextByDate(sorted, entry.id);
+const noteNumber = sorted.findIndex((note) => note.id === entry.id) + 1;
+const readingMinutes = estimateReadingMinutes(entry.body ?? '');
 
 // Keep a raw module reference for the GLightbox target URL.
 const coverImages = import.meta.glob<{ default: import('astro/assets').ImageMetadata }>(
@@ -51,17 +55,23 @@ const baseURL = import.meta.env.BASE_URL;
 >
   <div class="reading-progress" aria-hidden="true"><span></span></div>
   <article class="reading-page">
-    <a class="back-link" href={`${baseURL}notes/`}>&larr; 返回笔记</a>
+    <div class="reading-topbar">
+      <a class="back-link" href={`${baseURL}notes/`}>&larr; 返回目次</a>
+    </div>
 
     <header class="reading-header">
-      <span class="eyebrow">Field note</span>
+      <span class="reading-kicker">
+        Field note · No. {String(noteNumber).padStart(3, '0')}
+      </span>
       <h1 class="reading-title">{entry.data.title}</h1>
       <div class="reading-meta">
-        <span>{formatDate(entry.data.pubDate)}</span>
+        <time datetime={entry.data.pubDate.toISOString()}>{formatDate(entry.data.pubDate)}</time>
         <span class="meta-dot">/</span>
-        <span>{entry.data.tags?.length ? `${entry.data.tags.length} 个主题` : '图文记录'}</span>
+        <span>{readingMinutes} 分钟阅读</span>
+        <span class="meta-dot">/</span>
+        <span>{entry.data.tags?.length ?? 0} 个主题</span>
       </div>
-      {entry.data.tags && (
+      {entry.data.tags && entry.data.tags.length > 0 && (
         <div class="tag-list">
           {entry.data.tags.map((tag) => (
             <span>#{tag}</span>
@@ -77,18 +87,25 @@ const baseURL = import.meta.env.BASE_URL;
             entry={entry}
             className="cover-image"
             width={1200}
-            height={675}
+            height={630}
             sizes="(max-width: 720px) 100vw, 1100px"
           />
         </a>
+        <figcaption class="cover-caption">
+          <span>封面 / Cover</span>
+          <span>{formatDate(entry.data.pubDate)} · {readingMinutes} min</span>
+        </figcaption>
       </figure>
     )}
 
     <div class="reading-shell">
       <aside class="reading-toc" aria-label="本页目录">
-        {toc.length > 0 ? (
-          <>
-            <h2>本页目录</h2>
+        <details class="toc-details" open>
+          <summary>
+            <span>本页目录</span>
+            <span class="toc-count">{toc.length} 节</span>
+          </summary>
+          {toc.length > 0 ? (
             <ol>
               {toc.map((heading) => (
                 <li>
@@ -98,10 +115,10 @@ const baseURL = import.meta.env.BASE_URL;
                 </li>
               ))}
             </ol>
-          </>
-        ) : (
-          <h2>图文记录</h2>
-        )}
+          ) : (
+            <p class="toc-empty">这篇没有分节</p>
+          )}
+        </details>
       </aside>
       <div class="prose reading-prose" id="note-content">
         <Content />
@@ -111,7 +128,7 @@ const baseURL = import.meta.env.BASE_URL;
     <nav class="post-pager" aria-label="上一篇和下一篇">
       {prev ? (
         <a class="post-pager-prev" href={`${baseURL}notes/${prev.id}/`}>
-          <small>上一篇</small>
+          <small>上一篇 · 更早</small>
           <strong>{prev.data.title}</strong>
         </a>
       ) : (
@@ -119,7 +136,7 @@ const baseURL = import.meta.env.BASE_URL;
       )}
       {next ? (
         <a class="post-pager-next" href={`${baseURL}notes/${next.id}/`}>
-          <small>下一篇</small>
+          <small>下一篇 · 更新</small>
           <strong>{next.data.title}</strong>
         </a>
       ) : (
@@ -130,6 +147,11 @@ const baseURL = import.meta.env.BASE_URL;
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css" />
   <script>
+    const tocDetails = document.querySelector<HTMLDetailsElement>('.toc-details');
+    if (tocDetails && window.matchMedia('(max-width: 960px)').matches) {
+      tocDetails.open = false;
+    }
+
     const progress = document.querySelector('.reading-progress span');
     const updateProgress = () => {
       if (!progress) return;

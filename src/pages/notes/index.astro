@@ -1,86 +1,217 @@
 ---
-// src/pages/notes/index.astro
-import { getCollection, type CollectionEntry } from 'astro:content';
+// src/pages/notes/index.astro — archive / table of contents
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import NoteCard from '../../components/NoteCard.astro';
+import NoteCoverImage from '../../components/NoteCoverImage.astro';
 import { formatDate, sortByDateDesc } from '../../lib/date';
+import { collectTagCounts, groupByYear } from '../../lib/archive';
 
 const notes = await getCollection('notes');
 const visible = notes.filter((n) => !n.data.draft || import.meta.env.DEV);
 const sorted = sortByDateDesc(visible.filter((n) => Boolean(n.data.cover)));
 const latest = sorted[0] ?? null;
 
-const tagCounts = new Map<string, number>();
-for (const note of sorted) {
-  for (const tag of note.data.tags ?? []) {
-    tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
-  }
-}
-const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]);
+const groups = groupByYear(sorted);
+const allTags = collectTagCounts(sorted);
+const numbered = new Map(sorted.map((entry, index) => [entry.id, index + 1]));
+const earliestYear = groups.length > 0 ? groups[groups.length - 1].year : null;
+
+const monthDay = (date: Date) =>
+  `${String(date.getUTCMonth() + 1).padStart(2, '0')}.${String(date.getUTCDate()).padStart(2, '0')}`;
 ---
-<BaseLayout title="图文笔记" description="图片笔记卡片流 — 用图像保存灵感，用短文整理观察。">
-  <div class="listing-header">
-    <div>
-      <span class="eyebrow">Archive / {sorted.length}</span>
-      <h1 class="page-title">图文笔记</h1>
-      <p>用图像保存灵感，用短文整理那些突然变得清晰的瞬间。这里没有分类，只有按时间展开的记录。</p>
+<BaseLayout
+  title="目次"
+  description="全部图文笔记的目次 — 按年份排列，可按主题与关键词检索。"
+>
+  <header class="archive-header">
+    <div class="archive-header-main">
+      <span class="eyebrow">Archive / 目次</span>
+      <h1 class="archive-title">全部记录</h1>
+      <p class="archive-intro">
+        从最近一篇往前翻，像翻一本按时间装订的帐。{earliestYear ? `${earliestYear} 年至今，` : ''}每一篇都留着当时的封面与标签。
+      </p>
     </div>
-    <div class="listing-meta">
-      <span>最近更新</span>
-      <strong>{latest ? formatDate(latest.data.pubDate) : '—'}</strong>
-    </div>
-  </div>
-
-  <div class="filter-bar" role="group" aria-label="按主题筛选笔记">
-    <button class="filter-btn is-active" type="button" data-filter="all">
-      全部 <span>{sorted.length}</span>
-    </button>
-    {tags.map((item) => (
-      <button class="filter-btn" type="button" data-filter={item[0]}>
-        {item[0]} <span>{item[1]}</span>
-      </button>
-    ))}
-  </div>
-
-  <div class="content-grid note-grid" id="note-grid">
-    {sorted.map((entry: CollectionEntry<'notes'>) => (
-      <div class="note-card-wrapper" data-tags={entry.data.tags?.join(' ') ?? ''}>
-        <NoteCard entry={entry} />
+    <dl class="archive-stats">
+      <div>
+        <dt>{sorted.length}</dt>
+        <dd>篇记录</dd>
       </div>
+      <div>
+        <dt>{groups.length}</dt>
+        <dd>个年份</dd>
+      </div>
+      <div>
+        <dt>{allTags.length}</dt>
+        <dd>个主题</dd>
+      </div>
+      <div>
+        <dt>{latest ? monthDay(latest.data.pubDate) : '—'}</dt>
+        <dd>最近更新</dd>
+      </div>
+    </dl>
+  </header>
+
+  <div class="archive-controls">
+    <span class="archive-filter-label">Filter / 筛选</span>
+    {groups.length > 1 && (
+      <div class="year-nav" role="group" aria-label="按年份筛选">
+        <button class="year-btn is-active" type="button" data-year="all" aria-pressed="true">
+          全部 <span>{sorted.length}</span>
+        </button>
+        {groups.map((group) => (
+          <button class="year-btn" type="button" data-year={String(group.year)} aria-pressed="false">
+            {group.year} <span>{group.entries.length}</span>
+          </button>
+        ))}
+      </div>
+    )}
+    <div class="archive-filters">
+      <label class="filter-field">
+        <span>主题</span>
+        <select data-tag-filter>
+          <option value="all">全部主题</option>
+          {allTags.map(([tag, count]) => (
+            <option value={tag}>{tag}（{count}）</option>
+          ))}
+        </select>
+      </label>
+      <label class="filter-field filter-search">
+        <span>搜索</span>
+        <input type="search" data-query placeholder="标题或标签…" autocomplete="off" />
+      </label>
+    </div>
+    <p class="archive-result" data-result aria-live="polite">
+      显示 {sorted.length} / {sorted.length} 篇
+    </p>
+  </div>
+
+  <div class="archive-list">
+    {groups.map((group) => (
+      <section class="year-block" data-year-block={String(group.year)}>
+        <header class="year-heading">
+          <h2>{group.year}</h2>
+          <span>{group.entries.length} 篇</span>
+        </header>
+        <ol class="entry-list">
+          {group.entries.map((entry) => (
+            <li
+              class="entry-row"
+              data-year={String(group.year)}
+              data-tags={entry.data.tags?.join('|') ?? ''}
+              data-title={entry.data.title}
+            >
+              <a class="entry-link" href={`${import.meta.env.BASE_URL}notes/${entry.id}/`}>
+                <span class="entry-number">{String(numbered.get(entry.id)).padStart(2, '0')}</span>
+                <time class="entry-date" datetime={entry.data.pubDate.toISOString()}>
+                  {monthDay(entry.data.pubDate)}
+                </time>
+                <span class="entry-content">
+                  <span class="entry-title">{entry.data.title}</span>
+                  {entry.data.tags && entry.data.tags.length > 0 && (
+                    <span class="entry-tags">{entry.data.tags.slice(0, 5).join(' · ')}</span>
+                  )}
+                </span>
+                <span class="entry-cover" aria-hidden="true">
+                  <NoteCoverImage
+                    entry={entry}
+                    className="entry-cover-image"
+                    width={160}
+                    height={84}
+                  />
+                </span>
+                <span class="entry-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
     ))}
   </div>
-  {sorted.length === 0 && (
-    <p class="meta">还没有带封面的笔记。</p>
+
+  <p class="archive-empty" data-empty hidden>没有匹配的笔记，换个年份、主题或关键词试试。</p>
+
+  {latest && (
+    <p class="archive-colophon">
+      最近更新于 {formatDate(latest.data.pubDate)} · 共 {sorted.length} 篇记录
+    </p>
   )}
 </BaseLayout>
 
 <script>
-  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-btn'));
-  const wrappers = Array.from(document.querySelectorAll<HTMLElement>('.note-card-wrapper'));
+  const yearButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.year-btn'));
+  const tagSelect = document.querySelector<HTMLSelectElement>('[data-tag-filter]');
+  const queryInput = document.querySelector<HTMLInputElement>('[data-query]');
+  const rows = Array.from(document.querySelectorAll<HTMLElement>('.entry-row'));
+  const yearBlocks = Array.from(document.querySelectorAll<HTMLElement>('.year-block'));
+  const result = document.querySelector<HTMLElement>('[data-result]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
 
-  const update = (tag: string) => {
-    buttons.forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.filter === tag);
+  let activeYear = 'all';
+
+  const applyFilters = (updateUrl = true) => {
+    const tag = tagSelect?.value ?? 'all';
+    const query = (queryInput?.value ?? '').trim().toLowerCase();
+    let visible = 0;
+
+    rows.forEach((row) => {
+      const tags = (row.dataset.tags ?? '').split('|').filter(Boolean);
+      const matchesYear = activeYear === 'all' || row.dataset.year === activeYear;
+      const matchesTag = tag === 'all' || tags.includes(tag);
+      const haystack = `${row.dataset.title ?? ''} ${tags.join(' ')}`.toLowerCase();
+      const matchesQuery = !query || haystack.includes(query);
+      const show = matchesYear && matchesTag && matchesQuery;
+      row.hidden = !show;
+      if (show) visible += 1;
     });
-    wrappers.forEach((wrapper) => {
-      const tags = (wrapper.dataset.tags ?? '').split(/\s+/).filter(Boolean);
-      wrapper.hidden = tag !== 'all' && !tags.includes(tag);
+
+    yearBlocks.forEach((block) => {
+      block.hidden = !block.querySelector('.entry-row:not([hidden])');
     });
+
+    yearButtons.forEach((button) => {
+      const selected = button.dataset.year === activeYear;
+      button.classList.toggle('is-active', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
+
+    if (result) result.textContent = `显示 ${visible} / ${rows.length} 篇`;
+    if (empty) empty.hidden = visible !== 0;
+
+    if (!updateUrl) return;
     const url = new URL(window.location.href);
-    if (tag === 'all') {
-      url.searchParams.delete('tag');
-    } else {
-      url.searchParams.set('tag', tag);
-    }
+    if (tag === 'all') url.searchParams.delete('tag');
+    else url.searchParams.set('tag', tag);
+    if (activeYear === 'all') url.searchParams.delete('year');
+    else url.searchParams.set('year', activeYear);
+    if (query) url.searchParams.set('q', queryInput?.value.trim() ?? '');
+    else url.searchParams.delete('q');
     window.history.replaceState(null, '', url);
   };
 
-  const initial = new URLSearchParams(window.location.search).get('tag');
-  if (initial && buttons.some((btn) => btn.dataset.filter === initial)) {
-    update(initial);
+  const params = new URLSearchParams(window.location.search);
+  const initialTag = params.get('tag');
+  if (
+    initialTag &&
+    tagSelect &&
+    Array.from(tagSelect.options).some((option) => option.value === initialTag)
+  ) {
+    tagSelect.value = initialTag;
   }
+  const initialYear = params.get('year');
+  if (initialYear && yearButtons.some((button) => button.dataset.year === initialYear)) {
+    activeYear = initialYear;
+  }
+  const initialQuery = params.get('q');
+  if (initialQuery && queryInput) queryInput.value = initialQuery;
 
-  buttons.forEach((btn) => {
-    btn.addEventListener('click', () => update(btn.dataset.filter ?? 'all'));
+  yearButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      activeYear = button.dataset.year ?? 'all';
+      applyFilters();
+    });
   });
+  tagSelect?.addEventListener('change', () => applyFilters());
+  queryInput?.addEventListener('input', () => applyFilters());
+
+  applyFilters(false);
 </script>

@@ -1,34 +1,46 @@
 # Components and Pages
 
-> 组件与页面规范，基于 `src/components/` 与 `src/pages/` 的真实实现。
+> 组件与页面规范，基于 `src/components/` 与 `src/pages/` 的真实实现（2026-12 纸本杂志改版后）。
 
 ## 组件清单
 
 | 组件 | 职责 |
 |------|------|
-| `BaseHead.astro` | SEO 元信息：canonical、`og:*`、`twitter:card`、favicon |
-| `Header.astro` | 站点导航 |
-| `Footer.astro` | 页脚 |
-| `NoteCard.astro` | 图片笔记卡片（封面、标题、日期） |
-| `Lightbox.astro` | GLightbox 全屏看图，键盘左右切换、ESC 关闭 |
-| `Giscus.tsx` / `Giscus.astro` | GitHub Discussions 评论，`mapping=pathname` |
+| `BaseHead.astro` | SEO 元信息：canonical、`og:*`、`twitter:card`、favicon、主题色 |
+| `Header.astro` | 站点导航（品牌印章、首页/目次、明暗主题切换） |
+| `Footer.astro` | 页脚 colophon（品牌、目录、版本信息） |
+| `NoteCard.astro` | 可复用的纸本卡片（封面、标题、日期、标签）；当前首页/归档不渲染 |
+| `NoteCoverImage.astro` | `astro:assets` 封面图封装，缺封面时回退占位 |
+| `Lightbox.astro` | 预留的 GLightbox 组件；阅读页目前内联初始化 GLightbox |
+| `Giscus.tsx` / `Giscus.astro` | GitHub Discussions 评论，`mapping=pathname`（未在页面启用） |
 
 ## 页面结构
 
-- `src/pages/index.astro`：首页，含最近 6 条带 cover 的 notes 卡片区块。
-- `src/pages/notes/index.astro`：笔记卡片流，按 pubDate 倒序，只显示 `cover`
-  非空的笔记。
-- `src/pages/notes/[...slug].astro`：笔记详情，TOC（h2/h3）+ 上一篇/下一篇导航
-  （`src/lib/date.ts` 的 `prevNextByDate`）。
+- `src/pages/index.astro`：纸本杂志首页 — `.masthead` 刊头、`.cover-story` 封面故事、
+  `.issue-index` 本期要目（4 条编号目录）、`.topic-section` 主题索引。
+- `src/pages/notes/index.astro`：目次归档 — `groupByYear` 按年分组；`.archive-controls`
+  使用主题 `<select>` + 标题/标签搜索 + 多年度时才出现的年份按钮；`.entry-row` 为紧凑目次行。
+- `src/pages/notes/[...slug].astro`：阅读页 — `.reading-header`、`.cover-figure`、
+  `.reading-shell`（桌面粘性目录 / 移动端 `<details>` 折叠）、`.reading-prose` 衬线正文、
+  `.post-pager` 上一篇/下一篇。
+
+## 数据与工具
+
+- `src/lib/archive.ts`：`groupByYear`（年份倒序、组内保持输入顺序）、`collectTagCounts`
+  （按次数倒序、同次数按 locale 排序）。
+- `src/lib/reading.ts`：`estimateReadingMinutes`（中文 400 字/分钟 + 英文 220 词/分钟，
+  忽略代码块与图片语法，最少 1 分钟）。
+- `src/lib/date.ts`：日期格式化、按日期排序、上一篇/下一篇。
 
 ## 约定
 
-- React island 只有 `Giscus.tsx` 一个，通过 `client:idle` 懒加载，避免阻塞首屏。
-- Giscus 配置集中放 `src/lib/config.ts`，含 `data-repo`、`data-category` 等；
-  配置为空占位时不阻断构建。
-- 图片经 `astro:assets` 构建期生成 WebP/AVIF 响应式缩略图，`<img>` 使用
-  `srcset`。
-- 暗色模式：Giscus 主题与站点 `data-theme` 联动。
+- React island 只有 `Giscus.tsx` 一个，通过 `client:idle` 懒加载；当前页面未挂载。
+- Giscus 配置集中放 `src/lib/config.ts`；配置为空占位时不阻断构建。
+- 图片经 `astro:assets` 构建期生成响应式缩略图，`<img>` 使用 `srcset`。
+- 主题 token 全部集中在 `src/styles/global.css` 的 `:root` / `:root[data-theme="dark"]`，
+  新组件禁止写死旧绿色主题变量。
+- 暗色模式：`data-theme` 由 `BaseHead.astro` 内联脚本在首屏前设置，Header 的
+  `[data-theme-toggle]` 负责切换并写入 `localStorage.theme`。
 
 ## 未实现目标
 

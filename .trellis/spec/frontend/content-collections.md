@@ -4,9 +4,9 @@
 
 ## 当前状态
 
-`src/content/config.ts` 当前只注册 `notes` 集合。`src/content/articles/` 与
-`src/content/albums/` 目录已存在，但对应集合与路由尚未接线（目标状态见
-`.trellis/legacy/specs/`）。
+`src/content/config.ts` 当前注册 `notes` 与 `resume` 两个集合。`resume` 页面未公开路由，
+前台展示只使用 `notes`。`src/content/articles/` 与 `src/content/albums/` 目录已存在，但对应
+集合与路由尚未接线（目标状态见 `.trellis/legacy/specs/`）。
 
 ## notes 集合
 
