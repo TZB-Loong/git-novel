@@ -30,35 +30,35 @@ const baseURL = import.meta.env.BASE_URL;
 <BaseLayout title={SITE_CONFIG.title} description={SITE_CONFIG.description}>
   <section class="masthead">
     <div class="masthead-meta">
-      <span>VOL. {issueNumber}</span>
-      <span class="masthead-meta-center">私人知识日志 · Field Notes</span>
-      <span>{yearLabel}</span>
+      <span>GIT-NOVEL / FIELD NOTES</span>
+      <span class="masthead-meta-center">PERSONAL KNOWLEDGE INDEX</span>
+      <span>INDEX {issueNumber} · {yearLabel}</span>
     </div>
     <div class="masthead-grid">
       <div class="masthead-lead">
-        <span class="eyebrow">Personal knowledge journal</span>
-        <h1 class="masthead-title">把想法，<br /><em>留在时间里。</em></h1>
+        <span class="eyebrow">Personal knowledge index</span>
+        <h1 class="masthead-title">关于 AI、系统<br />与实践的<em>笔记</em>。</h1>
       </div>
       <div class="masthead-aside">
         <p>
-          用图片保存灵感，用文字整理那些还在慢慢成形的观察。这里是关于 AI、工程与持续思考的图文记录。
+          用可查证的数据和一手实测，记录 AI、工程系统与正在成形的实践。每一篇都保留封面、标签与出处，按时间排成可检索的索引。
         </p>
         <dl class="masthead-stats">
           <div>
             <dt>{sortedNotes.length}</dt>
-            <dd>篇记录</dd>
+            <dd>Entries</dd>
           </div>
           <div>
             <dt>{allTagCounts.length}</dt>
-            <dd>个主题</dd>
+            <dd>Tags</dd>
           </div>
           <div>
             <dt>{yearLabel}</dt>
-            <dd>时间跨度</dd>
+            <dd>Range</dd>
           </div>
         </dl>
         <a class="button" href={`${baseURL}notes/`}>
-          翻阅目次 <span aria-hidden="true">→</span>
+          打开索引 <span aria-hidden="true">→</span>
         </a>
       </div>
     </div>
@@ -79,7 +79,7 @@ const baseURL = import.meta.env.BASE_URL;
         </a>
         <div class="cover-story-body">
           <div class="story-meta">
-            <span>No. 01 · 最新一篇</span>
+            <span>LATEST / 01</span>
             <time datetime={latest.data.pubDate.toISOString()}>
               {monthDay(latest.data.pubDate)} / {latest.data.pubDate.getUTCFullYear()}
             </time>
@@ -101,8 +101,8 @@ const baseURL = import.meta.env.BASE_URL;
       <aside class="issue-index" aria-label="本期要目">
         <div class="section-heading">
           <div>
-            <span class="eyebrow">In this issue</span>
-            <h2>本期要目</h2>
+            <span class="eyebrow">Recent entries</span>
+            <h2>最新条目</h2>
           </div>
           <span class="section-count">{issueEntries.length + 1} 篇</span>
         </div>
@@ -130,7 +130,7 @@ const baseURL = import.meta.env.BASE_URL;
           )}
         </ol>
         <a class="section-link" href={`${baseURL}notes/`}>
-          查看全部 {sortedNotes.length} 篇 <span aria-hidden="true">→</span>
+          全部索引 · {sortedNotes.length} 条 <span aria-hidden="true">→</span>
         </a>
       </aside>
     </section>
@@ -141,7 +141,7 @@ const baseURL = import.meta.env.BASE_URL;
       <div class="section-heading">
         <div>
           <span class="eyebrow">Index of themes</span>
-          <h2>常写主题</h2>
+          <h2>主题索引</h2>
         </div>
         <span class="section-note">按篇数排列</span>
       </div>
@@ -159,11 +159,11 @@ const baseURL = import.meta.env.BASE_URL;
   )}
 
   <section class="issue-note">
-    <span class="eyebrow">Colophon</span>
+    <span class="eyebrow">Index notes</span>
     <p>
       {startYear === endYear
-        ? `这本帐从 ${startYear} 年记起，共 ${sortedNotes.length} 篇。`
-        : `这本帐从 ${startYear} 年记到 ${endYear} 年，共 ${sortedNotes.length} 篇。`}最近更新于
+        ? `索引从 ${startYear} 年开始，共 ${sortedNotes.length} 条。`
+        : `索引覆盖 ${startYear}—${endYear} 年，共 ${sortedNotes.length} 条。`}最近更新于
       {latest ? ` ${formatDate(latest.data.pubDate)}` : ' —'}。
     </p>
   </section>

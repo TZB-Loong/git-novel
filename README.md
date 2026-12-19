@@ -1,7 +1,7 @@
 # git-novel
 
-基于 Astro 5 的个人图文笔记博客，部署在 GitHub Pages。站点采用纸本杂志式布局：首页刊头、
-封面故事与本期要目，`/notes/` 目次归档，以及衬线排版的图文阅读页。
+基于 Astro 5 的个人图文笔记博客，部署在 GitHub Pages。站点采用白底、无衬线、严格网格的
+索引式布局：首页刊头、封面故事与最新条目，`/notes/` 索引归档，以及单栏阅读页。
 
 ## 本地开发
 
@@ -18,7 +18,7 @@ npm run test:coverage
 
 ### 图文笔记
 
-在 `src/content/notes/` 新建 `.md` 文件。带 `cover` 字段的笔记会出现在首页与 `/notes/` 卡片流：
+在 `src/content/notes/` 新建 `.md` 文件。带 `cover` 字段的笔记会出现在首页与 `/notes/` 索引：
 
 ```yaml
 ---

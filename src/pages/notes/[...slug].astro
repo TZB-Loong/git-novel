@@ -56,12 +56,12 @@ const baseURL = import.meta.env.BASE_URL;
   <div class="reading-progress" aria-hidden="true"><span></span></div>
   <article class="reading-page">
     <div class="reading-topbar">
-      <a class="back-link" href={`${baseURL}notes/`}>&larr; 返回目次</a>
+      <a class="back-link" href={`${baseURL}notes/`}>&larr; 返回索引</a>
     </div>
 
     <header class="reading-header">
       <span class="reading-kicker">
-        Field note · No. {String(noteNumber).padStart(3, '0')}
+        Field note / No. {String(noteNumber).padStart(3, '0')}
       </span>
       <h1 class="reading-title">{entry.data.title}</h1>
       <div class="reading-meta">
@@ -102,7 +102,7 @@ const baseURL = import.meta.env.BASE_URL;
       <aside class="reading-toc" aria-label="本页目录">
         <details class="toc-details" open>
           <summary>
-            <span>本页目录</span>
+            <span>目录 / Contents</span>
             <span class="toc-count">{toc.length} 节</span>
           </summary>
           {toc.length > 0 ? (

@@ -6,7 +6,7 @@ const baseURL = import.meta.env.BASE_URL;
 const path = Astro.url.pathname.replace(baseURL, '/');
 const navItems = [
   { href: '/', label: '首页' },
-  { href: '/notes/', label: '目次' },
+  { href: '/notes/', label: '索引' },
   // 简历已隐藏（不对公开展示）
   // { href: '/resume/', label: '简历' },
 ];
@@ -19,7 +19,7 @@ const isActive = (href: string) =>
       <span class="brand-mark" aria-hidden="true">夏</span>
       <span class="brand-copy">
         <strong>{SITE_CONFIG.title}</strong>
-        <small>Field notes · 私人知识日志</small>
+        <small>Field notes / Index</small>
       </span>
     </a>
     <div class="site-nav-links">

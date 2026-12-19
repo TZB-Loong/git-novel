@@ -1,18 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#f4efe5"/>
-  <rect x="34" y="34" width="1132" height="562" fill="none" stroke="#d8cebd" stroke-width="1"/>
-  <rect x="48" y="48" width="1104" height="534" fill="none" stroke="#1c1916" stroke-width="2"/>
-  <g font-family="'SF Mono', Menlo, monospace" fill="#7d7466" letter-spacing="3">
-    <text x="86" y="105" font-size="16">FIELD NOTES · GIT-NOVEL</text>
-    <text x="1114" y="105" font-size="16" text-anchor="end">VOL. 073 · 2026</text>
+  <rect width="1200" height="630" fill="#fbfbf9"/>
+  <rect x="48" y="48" width="1104" height="534" fill="none" stroke="#111111" stroke-width="2"/>
+  <rect x="80" y="80" width="46" height="46" fill="#111111"/>
+  <text x="103" y="114" font-family="Helvetica Neue, PingFang SC, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#ffffff">夏</text>
+  <g font-family="'SF Mono', Menlo, monospace" fill="#767676" letter-spacing="3">
+    <text x="148" y="104" font-size="16">GIT-NOVEL / FIELD NOTES</text>
+    <text x="1112" y="104" font-size="16" text-anchor="end">INDEX / 2026</text>
   </g>
-  <line x1="86" y1="128" x2="1114" y2="128" stroke="#b8ab95" stroke-width="1"/>
-  <text x="86" y="300" font-family="'Songti SC', 'STSong', Georgia, serif" font-size="92" font-weight="700" fill="#1c1916" letter-spacing="-3">把想法，</text>
-  <text x="86" y="412" font-family="'Songti SC', 'STSong', Georgia, serif" font-size="92" font-weight="700" fill="#1c1916" letter-spacing="-3">留在时间里。</text>
-  <line x1="86" y1="442" x2="640" y2="442" stroke="#a73927" stroke-width="4"/>
-  <text x="86" y="506" font-family="'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="25" fill="#4a4338">记录正在发生的事，也记录正在成形的想法。</text>
-  <text x="86" y="548" font-family="'SF Mono', Menlo, monospace" font-size="17" fill="#7d7466" letter-spacing="2">AI 应用 · Agent 工程 · 本地推理 · 免费算力</text>
-  <text x="1114" y="548" font-family="'SF Mono', Menlo, monospace" font-size="17" fill="#a73927" text-anchor="end">git-novel.loc.cc</text>
-  <rect x="1018" y="160" width="96" height="96" fill="none" stroke="#a73927" stroke-width="3"/>
-  <text x="1066" y="226" font-family="'Songti SC', 'STSong', serif" font-size="48" font-weight="700" fill="#a73927" text-anchor="middle">夏</text>
+  <line x1="80" y1="150" x2="1120" y2="150" stroke="#111111" stroke-width="2"/>
+  <text x="80" y="306" font-family="'Helvetica Neue', 'PingFang SC', sans-serif" font-size="84" font-weight="700" fill="#111111" letter-spacing="-3">关于 AI、系统</text>
+  <text x="80" y="408" font-family="'Helvetica Neue', 'PingFang SC', sans-serif" font-size="84" font-weight="700" fill="#111111" letter-spacing="-3">与实践的<tspan fill="#e84e1b">笔记</tspan>。</text>
+  <line x1="80" y1="448" x2="600" y2="448" stroke="#e84e1b" stroke-width="6"/>
+  <text x="80" y="510" font-family="'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="24" fill="#3d3d3d">用可查证的数据和一手实测，记录 AI、工程系统与实践。</text>
+  <text x="80" y="552" font-family="'SF Mono', Menlo, monospace" font-size="16" fill="#767676" letter-spacing="2">ENTRIES / TAGS / RANGE</text>
+  <text x="1120" y="552" font-family="'SF Mono', Menlo, monospace" font-size="16" fill="#e84e1b" text-anchor="end">git-novel.loc.cc</text>
 </svg>

@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#f4efe5"/>
-  <rect x="9" y="9" width="46" height="46" fill="none" stroke="#a73927" stroke-width="3"/>
-  <text x="32" y="45" font-family="Songti SC, STSong, serif" font-size="34" font-weight="700" text-anchor="middle" fill="#a73927">夏</text>
+  <rect width="64" height="64" fill="#fbfbf9"/>
+  <rect x="8" y="8" width="48" height="48" fill="#111111"/>
+  <text x="32" y="46" font-family="Helvetica Neue, PingFang SC, sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="#ffffff">夏</text>
+  <rect x="48" y="48" width="8" height="8" fill="#e84e1b"/>
 </svg>

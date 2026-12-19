@@ -2,7 +2,6 @@
 // src/pages/notes/index.astro — archive / table of contents
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import NoteCoverImage from '../../components/NoteCoverImage.astro';
 import { formatDate, sortByDateDesc } from '../../lib/date';
 import { collectTagCounts, groupByYear } from '../../lib/archive';
 
@@ -20,33 +19,33 @@ const monthDay = (date: Date) =>
   `${String(date.getUTCMonth() + 1).padStart(2, '0')}.${String(date.getUTCDate()).padStart(2, '0')}`;
 ---
 <BaseLayout
-  title="目次"
-  description="全部图文笔记的目次 — 按年份排列，可按主题与关键词检索。"
+  title="索引"
+  description="全部图文笔记的索引 — 按年份排列，可按主题与关键词检索。"
 >
   <header class="archive-header">
     <div class="archive-header-main">
-      <span class="eyebrow">Archive / 目次</span>
-      <h1 class="archive-title">全部记录</h1>
+      <span class="eyebrow">Index / 归档</span>
+      <h1 class="archive-title">索引</h1>
       <p class="archive-intro">
-        从最近一篇往前翻，像翻一本按时间装订的帐。{earliestYear ? `${earliestYear} 年至今，` : ''}每一篇都留着当时的封面与标签。
+        按时间排列的所有条目。没有分类，只有编号、日期与主题。{earliestYear ? `从 ${earliestYear} 年开始，` : ''}可直接检索标题或标签。
       </p>
     </div>
     <dl class="archive-stats">
       <div>
         <dt>{sorted.length}</dt>
-        <dd>篇记录</dd>
+        <dd>Entries</dd>
       </div>
       <div>
         <dt>{groups.length}</dt>
-        <dd>个年份</dd>
+        <dd>{groups.length === 1 ? 'Year' : 'Years'}</dd>
       </div>
       <div>
         <dt>{allTags.length}</dt>
-        <dd>个主题</dd>
+        <dd>Tags</dd>
       </div>
       <div>
         <dt>{latest ? monthDay(latest.data.pubDate) : '—'}</dt>
-        <dd>最近更新</dd>
+        <dd>Updated</dd>
       </div>
     </dl>
   </header>
@@ -110,14 +109,6 @@ const monthDay = (date: Date) =>
                   {entry.data.tags && entry.data.tags.length > 0 && (
                     <span class="entry-tags">{entry.data.tags.slice(0, 5).join(' · ')}</span>
                   )}
-                </span>
-                <span class="entry-cover" aria-hidden="true">
-                  <NoteCoverImage
-                    entry={entry}
-                    className="entry-cover-image"
-                    width={160}
-                    height={84}
-                  />
                 </span>
                 <span class="entry-arrow" aria-hidden="true">→</span>
               </a>
