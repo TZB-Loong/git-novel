@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <rect width="1200" height="760" fill="#080d10"/>
+  <text x="48" y="56" font-family="SF Mono, Menlo, monospace" font-size="17" fill="#63f0c0" letter-spacing="3">VRAM BUDGET / DISK WEIGHT STREAMING</text>
+  <text x="48" y="92" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="28" font-weight="700" fill="#eaf2ee">不同分辨率 / 帧数的显存预算（项目文档规划值）</text>
+  <text x="48" y="122" font-family="PingFang SC, sans-serif" font-size="16" fill="#83958e">单位 MiB；橙色虚线为 6GB 显卡的 6144 MiB 上限</text>
+  <!-- axis -->
+  <line x1="360" y1="160" x2="360" y2="650" stroke="#34454a" stroke-width="1"/>
+  <g font-family="SF Mono, Menlo, monospace" font-size="15" fill="#8fa29b">
+    <text x="360" y="672" text-anchor="middle">0</text>
+    <text x="500" y="672" text-anchor="middle">2048</text>
+    <text x="640" y="672" text-anchor="middle">4096</text>
+    <text x="780" y="672" text-anchor="middle">6144</text>
+    <text x="920" y="672" text-anchor="middle">8192</text>
+    <text x="1060" y="672" text-anchor="middle">10240</text>
+    <text x="1140" y="672" text-anchor="middle">12288</text>
+  </g>
+  <!-- 6GB line: x=360 + 6144/128? choose scale 1 MiB = 0.065 px? 6144*0.065=399 -> x=759. Let's use 0.065 -->
+  <line x1="759" y1="150" x2="759" y2="650" stroke="#e8843c" stroke-width="2.5" stroke-dasharray="10 8"/>
+  <text x="769" y="170" font-family="SF Mono, Menlo, monospace" font-size="15" fill="#e8843c">6GB / 6144 MiB</text>
+  <!-- bars: x = 360 + value*0.065 ; width = value*0.065 -->
+  <!-- helper labels left -->
+  <g font-family="PingFang SC, sans-serif" font-size="17" fill="#b9c8c2">
+    <text x="48" y="196">640×352 · 56f</text>
+    <text x="48" y="246">640×352 · 124f</text>
+    <text x="48" y="296">640×352 · 243f</text>
+    <text x="48" y="346">832×480 · 56f</text>
+    <text x="48" y="396">832×480 · 124f</text>
+    <text x="48" y="446">832×480 · 243f</text>
+    <text x="48" y="496">1280×736 · 56f</text>
+    <text x="48" y="546">1280×736 · 124f</text>
+    <text x="48" y="596">1920×1088 · 56f</text>
+    <text x="48" y="646">1024×1024 · 124f</text>
+  </g>
+  <g>
+    <rect x="360" y="178" width="92" height="24" fill="#3e8f78"/><text x="462" y="196" font-family="SF Mono, monospace" font-size="14" fill="#9fe6cd">1408</text>
+    <rect x="360" y="228" width="150" height="24" fill="#3e8f78"/><text x="520" y="246" font-family="SF Mono, monospace" font-size="14" fill="#9fe6cd">2304</text>
+    <rect x="360" y="278" width="241" height="24" fill="#3e8f78"/><text x="611" y="296" font-family="SF Mono, monospace" font-size="14" fill="#9fe6cd">3712</text>
+    <rect x="360" y="328" width="133" height="24" fill="#3e8f78"/><text x="503" y="346" font-family="SF Mono, monospace" font-size="14" fill="#9fe6cd">2048</text>
+    <rect x="360" y="378" width="233" height="24" fill="#3e8f78"/><text x="603" y="396" font-family="SF Mono, monospace" font-size="14" fill="#9fe6cd">3584</text>
+    <rect x="360" y="428" width="374" height="24" fill="#3e8f78"/><text x="744" y="446" font-family="SF Mono, monospace" font-size="14" fill="#9fe6cd">5760</text>
+    <rect x="360" y="478" width="233" height="24" fill="#3e8f78"/><text x="603" y="496" font-family="SF Mono, monospace" font-size="14" fill="#9fe6cd">3584</text>
+    <rect x="360" y="528" width="441" height="24" fill="#b45d37"/><text x="811" y="546" font-family="SF Mono, monospace" font-size="14" fill="#f0b38f">6784</text>
+    <rect x="360" y="578" width="441" height="24" fill="#b45d37"/><text x="811" y="596" font-family="SF Mono, monospace" font-size="14" fill="#f0b38f">6784</text>
+    <rect x="360" y="628" width="483" height="24" fill="#b45d37"/><text x="853" y="646" font-family="SF Mono, monospace" font-size="14" fill="#f0b38f">7424</text>
+  </g>
+  <text x="48" y="724" font-family="PingFang SC, sans-serif" font-size="15" fill="#83958e">绿色：可落在 6144 MiB 以内；橙色：需要更高显存。系统与 Vulkan 驱动还需额外容量。</text>
+</svg>

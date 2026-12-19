@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640">
+  <defs>
+    <linearGradient id="bgg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080d10"/><stop offset="100%" stop-color="#0c1519"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#63f0c0"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="640" fill="url(#bgg)"/>
+  <text x="52" y="58" font-family="SF Mono, Menlo, monospace" font-size="18" fill="#63f0c0" letter-spacing="3">H3-NCNN-VULKAN / INFERENCE PIPELINE</text>
+  <text x="52" y="94" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="30" font-weight="700" fill="#eaf2ee">输入 → 编码 → DiT 去噪 → 双 VAE 解码 → 成片</text>
+  <!-- input -->
+  <g>
+    <rect x="52" y="160" width="240" height="118" rx="12" fill="#101b20" stroke="#2a4644" stroke-width="2"/>
+    <text x="72" y="192" font-family="SF Mono, Menlo, monospace" font-size="14" fill="#6d8790">INPUT</text>
+    <text x="72" y="222" font-family="PingFang SC, sans-serif" font-size="20" fill="#eaf2ee">Prompt / 首尾帧</text>
+    <text x="72" y="250" font-family="PingFang SC, sans-serif" font-size="20" fill="#eaf2ee">图片 / 视频 / 音频参考</text>
+  </g>
+  <!-- encoders -->
+  <g>
+    <rect x="360" y="160" width="250" height="118" rx="12" fill="#101b20" stroke="#2a4644" stroke-width="2"/>
+    <text x="380" y="192" font-family="SF Mono, Menlo, monospace" font-size="14" fill="#6d8790">ENCODERS</text>
+    <text x="380" y="222" font-family="PingFang SC, sans-serif" font-size="19" fill="#eaf2ee">Text encoder · BF16</text>
+    <text x="380" y="248" font-family="PingFang SC, sans-serif" font-size="19" fill="#eaf2ee">Vision encoder · FP32</text>
+  </g>
+  <!-- dit -->
+  <g>
+    <rect x="678" y="160" width="300" height="118" rx="12" fill="#0d1a19" stroke="#4a8f79" stroke-width="2"/>
+    <text x="698" y="192" font-family="SF Mono, Menlo, monospace" font-size="14" fill="#63f0c0">CORE</text>
+    <text x="698" y="222" font-family="PingFang SC, sans-serif" font-size="20" fill="#eaf2ee">DiT transformer · BF16</text>
+    <text x="698" y="248" font-family="PingFang SC, sans-serif" font-size="18" fill="#a8c2b9">分块计算 + 权重按需加载</text>
+  </g>
+  <!-- decoders -->
+  <g>
+    <rect x="360" y="370" width="250" height="130" rx="12" fill="#101b20" stroke="#2a4644" stroke-width="2"/>
+    <text x="380" y="402" font-family="SF Mono, Menlo, monospace" font-size="14" fill="#6d8790">DECODE</text>
+    <text x="380" y="432" font-family="PingFang SC, sans-serif" font-size="19" fill="#eaf2ee">Video VAE · FP32</text>
+    <text x="380" y="458" font-family="PingFang SC, sans-serif" font-size="19" fill="#eaf2ee">Audio VAE · FP32</text>
+    <text x="380" y="484" font-family="PingFang SC, sans-serif" font-size="16" fill="#a8c2b9">分块处理，降低峰值显存</text>
+  </g>
+  <!-- output -->
+  <g>
+    <rect x="678" y="370" width="300" height="130" rx="12" fill="#101b20" stroke="#2a4644" stroke-width="2"/>
+    <text x="698" y="402" font-family="SF Mono, Menlo, monospace" font-size="14" fill="#6d8790">OUTPUT</text>
+    <text x="698" y="432" font-family="PingFang SC, sans-serif" font-size="20" fill="#eaf2ee">WebM / Matroska</text>
+    <text x="698" y="458" font-family="PingFang SC, sans-serif" font-size="18" fill="#a8c2b9">视频 + 立体声音频</text>
+  </g>
+  <!-- disk -->
+  <g>
+    <rect x="52" y="370" width="240" height="130" rx="12" fill="#14100b" stroke="#7a5a32" stroke-width="2"/>
+    <text x="72" y="402" font-family="SF Mono, Menlo, monospace" font-size="14" fill="#d59a52">DISK STREAMING</text>
+    <text x="72" y="432" font-family="PingFang SC, sans-serif" font-size="18" fill="#f1e4d0">权重不常驻显存</text>
+    <text x="72" y="458" font-family="PingFang SC, sans-serif" font-size="18" fill="#f1e4d0">按层从磁盘读入</text>
+    <text x="72" y="484" font-family="SF Mono, Menlo, monospace" font-size="13" fill="#a9865a">H3_WEIGHT_TMPDIR</text>
+  </g>
+  <!-- arrows -->
+  <g stroke="#63f0c0" stroke-width="2.5" marker-end="url(#arrow)">
+    <line x1="292" y1="219" x2="352" y2="219"/>
+    <line x1="610" y1="219" x2="670" y2="219"/>
+    <line x1="828" y1="278" x2="828" y2="362"/>
+    <line x1="610" y1="435" x2="670" y2="435"/>
+    <line x1="292" y1="435" x2="352" y2="435"/>
+  </g>
+  <text x="52" y="596" font-family="SF Mono, Menlo, monospace" font-size="14" fill="#6d8790">图 1 · 权重流式加载把显存压力转到磁盘 I/O；VAE 分块把单帧峰值压到可预测范围。</text>
+</svg>

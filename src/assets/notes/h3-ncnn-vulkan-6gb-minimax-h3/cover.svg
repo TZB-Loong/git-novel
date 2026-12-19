@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070b0e"/>
+      <stop offset="55%" stop-color="#0a1216"/>
+      <stop offset="100%" stop-color="#05080a"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#63f0c0"/>
+      <stop offset="100%" stop-color="#3cc8ff"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#16232a" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity=".9"/>
+  <rect x="42" y="42" width="1116" height="546" rx="16" fill="none" stroke="#24343c" stroke-width="2"/>
+  <rect x="42" y="42" width="1116" height="546" rx="16" fill="none" stroke="#2d7f68" stroke-width="1" stroke-dasharray="12 10" opacity=".55"/>
+  <text x="84" y="108" font-family="SF Mono, Menlo, monospace" font-size="16" font-weight="700" fill="#6d8790" letter-spacing="4">LOCAL AI · OPEN-SOURCE NOTES</text>
+  <text x="84" y="145" font-family="SF Mono, Menlo, monospace" font-size="14" fill="#3f8b77" letter-spacing="2">H3-NCNN-VULKAN / 2026.12</text>
+  <text x="82" y="286" font-family="Helvetica Neue, PingFang SC, sans-serif" font-size="122" font-weight="800" fill="#f2f7f4" letter-spacing="-6">6GB 显存</text>
+  <text x="82" y="404" font-family="Helvetica Neue, PingFang SC, sans-serif" font-size="94" font-weight="800" fill="url(#title)" letter-spacing="-4">跑 MiniMax-H3</text>
+  <line x1="84" y1="440" x2="720" y2="440" stroke="#e8843c" stroke-width="5"/>
+  <text x="84" y="500" font-family="PingFang SC, Hiragino Sans GB, sans-serif" font-size="26" fill="#b9c8c2">128GB 模型 · 磁盘流式加载 · Vulkan / BF16</text>
+  <text x="84" y="540" font-family="SF Mono, Menlo, monospace" font-size="18" fill="#6d8790" letter-spacing="2">ncnn · no CUDA · no PyTorch · no Python</text>
+  <g transform="translate(930 190)">
+    <rect x="0" y="0" width="180" height="180" rx="14" fill="#0d171b" stroke="#2b4c47" stroke-width="2"/>
+    <circle cx="90" cy="80" r="48" fill="none" stroke="#63f0c0" stroke-width="4"/>
+    <text x="90" y="74" font-family="SF Mono, Menlo, monospace" font-size="17" fill="#8ee8c7" text-anchor="middle">VRAM</text>
+    <text x="90" y="105" font-family="SF Mono, Menlo, monospace" font-size="26" font-weight="700" fill="#f2f7f4" text-anchor="middle">6144 MiB</text>
+    <text x="90" y="146" font-family="SF Mono, Menlo, monospace" font-size="14" fill="#6d8790" text-anchor="middle">TARGET</text>
+  </g>
+  <text x="1116" y="540" font-family="SF Mono, Menlo, monospace" font-size="16" fill="#e8843c" text-anchor="end">OPEN SOURCE · APACHE-2.0</text>
+</svg>

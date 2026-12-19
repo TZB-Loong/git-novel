@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <rect width="1200" height="700" fill="#080d10"/>
+  <text x="48" y="56" font-family="SF Mono, Menlo, monospace" font-size="17" fill="#63f0c0" letter-spacing="3">ROUGH MODE / LESS IS BETTER</text>
+  <text x="48" y="94" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="28" font-weight="700" fill="#eaf2ee">832×480 · 56 帧 FL2VA：每步耗时（s/it）</text>
+  <text x="48" y="124" font-family="PingFang SC, sans-serif" font-size="16" fill="#83958e">测试卡 RX 9060 XT，50 步调度，14GiB RAM 预算，数值越低越好</text>
+  <line x1="300" y1="180" x2="300" y2="590" stroke="#34454a" stroke-width="1"/>
+  <g font-family="PingFang SC, sans-serif" font-size="16" fill="#b9c8c2">
+    <text x="48" y="220">stable-diffusion.cpp</text>
+    <text x="48" y="300">h3 rough-mode 0</text>
+    <text x="48" y="380">h3 rough-mode 1</text>
+    <text x="48" y="460">h3 rough-mode 2</text>
+    <text x="48" y="540">h3 rough-mode 3</text>
+  </g>
+  <!-- scale: 46.19 max, width 760 => 16.45 px per s/it -->
+  <g>
+    <rect x="300" y="196" width="760" height="36" fill="#6d8790"/><text x="1070" y="221" font-family="SF Mono, monospace" font-size="16" fill="#c2d0ca">46.19</text>
+    <rect x="300" y="276" width="301" height="36" fill="#3e8f78"/><text x="611" y="301" font-family="SF Mono, monospace" font-size="16" fill="#9fe6cd">18.31</text>
+    <rect x="300" y="356" width="293" height="36" fill="#3e8f78"/><text x="603" y="381" font-family="SF Mono, monospace" font-size="16" fill="#9fe6cd">17.79</text>
+    <rect x="300" y="436" width="275" height="36" fill="#3e8f78"/><text x="585" y="461" font-family="SF Mono, monospace" font-size="16" fill="#9fe6cd">16.73</text>
+    <rect x="300" y="516" width="236" height="36" fill="#e8843c"/><text x="546" y="541" font-family="SF Mono, monospace" font-size="16" fill="#f0b38f">14.37</text>
+  </g>
+  <text x="48" y="650" font-family="PingFang SC, sans-serif" font-size="16" fill="#83958e">从 rough-mode 0 到 3，每步耗时下降约 21.5%；代价是画面细节与稳定度的取舍。</text>
+</svg>
