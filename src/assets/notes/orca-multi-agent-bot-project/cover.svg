@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080b10"/>
+      <stop offset="55%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#06080c"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#63f0c0"/>
+      <stop offset="100%" stop-color="#5aa8ff"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#162132" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity=".8"/>
+  <rect x="42" y="42" width="1116" height="546" rx="18" fill="none" stroke="#243247" stroke-width="2"/>
+  <text x="84" y="108" font-family="SF Mono, Menlo, monospace" font-size="16" font-weight="700" fill="#6f879d" letter-spacing="4">ORCA / MULTI-AGENT WORKBENCH</text>
+  <text x="84" y="148" font-family="SF Mono, Menlo, monospace" font-size="14" fill="#3f7f95" letter-spacing="2">BOT / PROJECT / CONTEXT / TOKEN</text>
+  <text x="80" y="300" font-family="Helvetica Neue, PingFang SC, sans-serif" font-size="94" font-weight="800" fill="#f2f7f4" letter-spacing="-5">Bot 开会</text>
+  <text x="80" y="416" font-family="Helvetica Neue, PingFang SC, sans-serif" font-size="94" font-weight="800" fill="url(#accent)" letter-spacing="-5">Project 干活</text>
+  <line x1="84" y1="452" x2="760" y2="452" stroke="#f0a04b" stroke-width="5"/>
+  <text x="84" y="512" font-family="PingFang SC, Hiragino Sans GB, sans-serif" font-size="25" fill="#b9c8c2">多 Agent 的瓶颈不是模型数量，是上下文治理</text>
+  <text x="84" y="550" font-family="SF Mono, Menlo, monospace" font-size="17" fill="#6f879d" letter-spacing="2">CONTEXT ISOLATION · SHARED RULES · COST GATES</text>
+  <g transform="translate(920 180)">
+    <rect x="0" y="0" width="200" height="190" rx="14" fill="#0d1826" stroke="#2b4c6b" stroke-width="2"/>
+    <text x="100" y="34" font-family="SF Mono, Menlo, monospace" font-size="14" fill="#6f879d" text-anchor="middle">TEAM</text>
+    <circle cx="100" cy="78" r="18" fill="#63f0c0"/>
+    <circle cx="58" cy="132" r="13" fill="#5aa8ff"/>
+    <circle cx="100" cy="146" r="13" fill="#5aa8ff"/>
+    <circle cx="142" cy="132" r="13" fill="#5aa8ff"/>
+    <line x1="100" y1="96" x2="58" y2="119" stroke="#3d6a8c" stroke-width="2"/>
+    <line x1="100" y1="96" x2="100" y2="133" stroke="#3d6a8c" stroke-width="2"/>
+    <line x1="100" y1="96" x2="142" y2="119" stroke="#3d6a8c" stroke-width="2"/>
+    <text x="100" y="178" font-family="SF Mono, Menlo, monospace" font-size="11" fill="#6f879d" text-anchor="middle">1 ORCHESTRATOR + N WORKERS</text>
+  </g>
+  <text x="1116" y="550" font-family="SF Mono, Menlo, monospace" font-size="16" fill="#f0a04b" text-anchor="end">FIELD NOTE / 2026</text>
+</svg>

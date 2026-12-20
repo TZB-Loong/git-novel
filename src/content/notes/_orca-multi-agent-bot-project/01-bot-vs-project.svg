@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#63f0c0"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="680" fill="#080b10"/>
+  <text x="48" y="54" font-family="SF Mono, Menlo, monospace" font-size="16" fill="#63f0c0" letter-spacing="3">ORCA / BOT VS PROJECT</text>
+  <text x="48" y="92" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="30" font-weight="700" fill="#eaf2ee">会议室负责想清楚，工位负责做出来</text>
+  <!-- Bot panel -->
+  <rect x="48" y="130" width="510" height="430" rx="16" fill="#0e1a26" stroke="#2b4c6b" stroke-width="2"/>
+  <text x="80" y="176" font-family="SF Mono, Menlo, monospace" font-size="15" fill="#5aa8ff">BOT / 会议室</text>
+  <text x="80" y="220" font-family="PingFang SC, sans-serif" font-size="24" font-weight="700" fill="#f2f7f4">长期上下文 · 讨论 · 决策</text>
+  <g font-family="PingFang SC, sans-serif" font-size="18" fill="#b9c8c2">
+    <text x="80" y="270">• 记住业务、偏好、历史讨论</text>
+    <text x="80" y="306">• 拆任务、定方向、做取舍</text>
+    <text x="80" y="342">• 轻量问答、澄清需求</text>
+    <text x="80" y="378">• 不直接承担长链路执行</text>
+  </g>
+  <rect x="80" y="412" width="446" height="108" rx="10" fill="#0a131c" stroke="#243247" stroke-width="1.5"/>
+  <text x="100" y="444" font-family="SF Mono, Menlo, monospace" font-size="13" fill="#6f879d">WHY NOT EXECUTE HERE</text>
+  <text x="100" y="474" font-family="PingFang SC, sans-serif" font-size="16" fill="#d5e2dc">上下文越堆越大 → 变慢、变贵、互相污染</text>
+  <text x="100" y="500" font-family="PingFang SC, sans-serif" font-size="16" fill="#d5e2dc">开会时顺手干重活，等于让所有人等一个人</text>
+  <!-- Project panel -->
+  <rect x="642" y="130" width="510" height="430" rx="16" fill="#0f1a18" stroke="#2f6b5a" stroke-width="2"/>
+  <text x="674" y="176" font-family="SF Mono, Menlo, monospace" font-size="15" fill="#63f0c0">PROJECT / 工位</text>
+  <text x="674" y="220" font-family="PingFang SC, sans-serif" font-size="24" font-weight="700" fill="#f2f7f4">隔离上下文 · 执行 · 产物</text>
+  <g font-family="PingFang SC, sans-serif" font-size="18" fill="#b9c8c2">
+    <text x="674" y="270">• 一个项目 = 一条工作流</text>
+    <text x="674" y="306">• 独立上下文，不串任务</text>
+    <text x="674" y="342">• 子 Agent 执行，主 Agent 验收</text>
+    <text x="674" y="378">• 产物可回溯、可对比</text>
+  </g>
+  <rect x="674" y="412" width="446" height="108" rx="10" fill="#0a131c" stroke="#243247" stroke-width="1.5"/>
+  <text x="694" y="444" font-family="SF Mono, Menlo, monospace" font-size="13" fill="#6f879d">WHY SEPARATE</text>
+  <text x="694" y="474" font-family="PingFang SC, sans-serif" font-size="16" fill="#d5e2dc">A 任务和 B 任务风格不同，混在一起会互相干扰</text>
+  <text x="694" y="500" font-family="PingFang SC, sans-serif" font-size="16" fill="#d5e2dc">项目结束即可归档，主 Bot 只保留结论</text>
+  <!-- arrows -->
+  <line x1="558" y1="300" x2="636" y2="300" stroke="#63f0c0" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="597" y="282" font-family="SF Mono, Menlo, monospace" font-size="12" fill="#63f0c0" text-anchor="middle">派活</text>
+  <line x1="642" y1="380" x2="564" y2="380" stroke="#f0a04b" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="603" y="362" font-family="SF Mono, Menlo, monospace" font-size="12" fill="#f0a04b" text-anchor="middle">回传结论</text>
+  <text x="48" y="612" font-family="PingFang SC, sans-serif" font-size="16" fill="#8fa29b">图 1 · Bot 负责「想清楚」，Project 负责「做出来」。两者分开，上下文和成本才可控。</text>
+</svg>

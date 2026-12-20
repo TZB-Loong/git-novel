@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <rect width="1200" height="720" fill="#080b10"/>
+  <text x="48" y="54" font-family="SF Mono, Menlo, monospace" font-size="16" fill="#63f0c0" letter-spacing="3">TEAM TOPOLOGY / ONE ORCHESTRATOR + N WORKERS</text>
+  <text x="48" y="92" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="30" font-weight="700" fill="#eaf2ee">总控 Bot 只做三件事：分活、验收、记住结论</text>
+  <!-- orchestrator -->
+  <rect x="430" y="130" width="340" height="100" rx="14" fill="#12211f" stroke="#4a8f79" stroke-width="2"/>
+  <text x="600" y="168" font-family="SF Mono, Menlo, monospace" font-size="14" fill="#63f0c0" text-anchor="middle">ORCHESTRATOR BOT</text>
+  <text x="600" y="200" font-family="PingFang SC, sans-serif" font-size="22" font-weight="700" fill="#f2f7f4" text-anchor="middle">总控 / 大管家</text>
+  <text x="600" y="222" font-family="PingFang SC, sans-serif" font-size="13" fill="#9ab0a8" text-anchor="middle">业务理解 · 任务拆解 · 结果验收</text>
+  <!-- worker cards -->
+  <g>
+    <rect x="60" y="300" width="250" height="120" rx="12" fill="#0e1a26" stroke="#2b4c6b" stroke-width="2"/>
+    <text x="185" y="338" font-family="SF Mono, Menlo, monospace" font-size="13" fill="#5aa8ff" text-anchor="middle">WORKER 01</text>
+    <text x="185" y="368" font-family="PingFang SC, sans-serif" font-size="20" font-weight="700" fill="#f2f7f4" text-anchor="middle">写文章</text>
+    <text x="185" y="394" font-family="PingFang SC, sans-serif" font-size="14" fill="#9ab0a8" text-anchor="middle">选题 → 初稿 → 配图</text>
+  </g>
+  <g>
+    <rect x="340" y="300" width="250" height="120" rx="12" fill="#0e1a26" stroke="#2b4c6b" stroke-width="2"/>
+    <text x="465" y="338" font-family="SF Mono, Menlo, monospace" font-size="13" fill="#5aa8ff" text-anchor="middle">WORKER 02</text>
+    <text x="465" y="368" font-family="PingFang SC, sans-serif" font-size="20" font-weight="700" fill="#f2f7f4" text-anchor="middle">做短视频</text>
+    <text x="465" y="394" font-family="PingFang SC, sans-serif" font-size="14" fill="#9ab0a8" text-anchor="middle">脚本 → 素材 → 剪辑</text>
+  </g>
+  <g>
+    <rect x="620" y="300" width="250" height="120" rx="12" fill="#0e1a26" stroke="#2b4c6b" stroke-width="2"/>
+    <text x="745" y="338" font-family="SF Mono, Menlo, monospace" font-size="13" fill="#5aa8ff" text-anchor="middle">WORKER 03</text>
+    <text x="745" y="368" font-family="PingFang SC, sans-serif" font-size="20" font-weight="700" fill="#f2f7f4" text-anchor="middle">整理客户资料</text>
+    <text x="745" y="394" font-family="PingFang SC, sans-serif" font-size="14" fill="#9ab0a8" text-anchor="middle">收集 → 结构化 → 跟进</text>
+  </g>
+  <g>
+    <rect x="900" y="300" width="250" height="120" rx="12" fill="#0e1a26" stroke="#2b4c6b" stroke-width="2"/>
+    <text x="1025" y="338" font-family="SF Mono, Menlo, monospace" font-size="13" fill="#5aa8ff" text-anchor="middle">WORKER 04</text>
+    <text x="1025" y="368" font-family="PingFang SC, sans-serif" font-size="20" font-weight="700" fill="#f2f7f4" text-anchor="middle">写脚本</text>
+    <text x="1025" y="394" font-family="PingFang SC, sans-serif" font-size="14" fill="#9ab0a8" text-anchor="middle">固定流程 → 批处理</text>
+  </g>
+  <!-- lines -->
+  <g stroke="#3d6a8c" stroke-width="2">
+    <line x1="600" y1="230" x2="185" y2="300"/>
+    <line x1="600" y1="230" x2="465" y2="300"/>
+    <line x1="600" y1="230" x2="745" y2="300"/>
+    <line x1="600" y1="230" x2="1025" y2="300"/>
+  </g>
+  <!-- projects row -->
+  <g font-family="PingFang SC, sans-serif" font-size="14" fill="#d5e2dc">
+    <rect x="60" y="470" width="250" height="72" rx="10" fill="#0a131c" stroke="#243247" stroke-width="1.5"/>
+    <text x="185" y="500" text-anchor="middle">Project: 本周文章</text>
+    <text x="185" y="524" text-anchor="middle" fill="#6f879d">独立上下文</text>
+    <rect x="340" y="470" width="250" height="72" rx="10" fill="#0a131c" stroke="#243247" stroke-width="1.5"/>
+    <text x="465" y="500" text-anchor="middle">Project: 短视频矩阵</text>
+    <text x="465" y="524" text-anchor="middle" fill="#6f879d">独立上下文</text>
+    <rect x="620" y="470" width="250" height="72" rx="10" fill="#0a131c" stroke="#243247" stroke-width="1.5"/>
+    <text x="745" y="500" text-anchor="middle">Project: 客户跟进</text>
+    <text x="745" y="524" text-anchor="middle" fill="#6f879d">独立上下文</text>
+    <rect x="900" y="470" width="250" height="72" rx="10" fill="#0a131c" stroke="#243247" stroke-width="1.5"/>
+    <text x="1025" y="500" text-anchor="middle">Project: 固定脚本</text>
+    <text x="1025" y="524" text-anchor="middle" fill="#6f879d">独立上下文</text>
+  </g>
+  <text x="48" y="640" font-family="PingFang SC, sans-serif" font-size="16" fill="#8fa29b">图 2 · 总控 Bot 只维护决策上下文；每个 Worker 在自己的 Project 里干活，产物回传给总控验收。</text>
+</svg>

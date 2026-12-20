@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <rect width="1200" height="760" fill="#080b10"/>
+  <text x="48" y="54" font-family="SF Mono, Menlo, monospace" font-size="16" fill="#63f0c0" letter-spacing="3">TOKEN COST GATES / BEFORE THE MODEL RUNS</text>
+  <text x="48" y="94" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="30" font-weight="700" fill="#eaf2ee">四道闸门，把 Token 花在真正需要判断的地方</text>
+  <!-- funnel -->
+  <g>
+    <rect x="70" y="150" width="1040" height="88" rx="12" fill="#0e1a26" stroke="#2b4c6b" stroke-width="2"/>
+    <text x="100" y="184" font-family="SF Mono, Menlo, monospace" font-size="13" fill="#5aa8ff">GATE 01</text>
+    <text x="100" y="216" font-family="PingFang SC, sans-serif" font-size="21" font-weight="700" fill="#f2f7f4">脚本优先：能确定性执行，就不让模型猜</text>
+    <text x="1000" y="205" font-family="SF Mono, Menlo, monospace" font-size="13" fill="#6f879d" text-anchor="end">查文件 / 转写 / 批处理</text>
+  </g>
+  <g>
+    <rect x="120" y="270" width="940" height="88" rx="12" fill="#0e1a26" stroke="#2b4c6b" stroke-width="2"/>
+    <text x="150" y="304" font-family="SF Mono, Menlo, monospace" font-size="13" fill="#5aa8ff">GATE 02</text>
+    <text x="150" y="336" font-family="PingFang SC, sans-serif" font-size="21" font-weight="700" fill="#f2f7f4">单模型：Bot 内不做「主模型 + 子模型」编排</text>
+    <text x="900" y="325" font-family="SF Mono, Menlo, monospace" font-size="13" fill="#6f879d" text-anchor="end">避免上下文读两遍</text>
+  </g>
+  <g>
+    <rect x="170" y="390" width="840" height="88" rx="12" fill="#0e1a26" stroke="#2b4c6b" stroke-width="2"/>
+    <text x="200" y="424" font-family="SF Mono, Menlo, monospace" font-size="13" fill="#5aa8ff">GATE 03</text>
+    <text x="200" y="456" font-family="PingFang SC, sans-serif" font-size="21" font-weight="700" fill="#f2f7f4">轮数上限：同一问题失败 3 次就停</text>
+    <text x="800" y="445" font-family="SF Mono, Menlo, monospace" font-size="13" fill="#6f879d" text-anchor="end">防死循环 / 防通宵烧钱</text>
+  </g>
+  <g>
+    <rect x="220" y="510" width="740" height="88" rx="12" fill="#0e1a26" stroke="#2b4c6b" stroke-width="2"/>
+    <text x="250" y="544" font-family="SF Mono, Menlo, monospace" font-size="13" fill="#5aa8ff">GATE 04</text>
+    <text x="250" y="558" font-family="PingFang SC, sans-serif" font-size="21" font-weight="700" fill="#f2f7f4">记忆清理：关闭自动记忆，每周人工清理一次</text>
+    <text x="940" y="588" font-family="SF Mono, Menlo, monospace" font-size="13" fill="#6f879d" text-anchor="end">只留有长期价值的结论</text>
+  </g>
+  <!-- output -->
+  <rect x="360" y="650" width="480" height="58" rx="12" fill="#12211f" stroke="#4a8f79" stroke-width="2"/>
+  <text x="600" y="686" font-family="PingFang SC, sans-serif" font-size="18" font-weight="700" fill="#63f0c0" text-anchor="middle">留下的：高价值判断 · 实测 · 决策 · 可复用脚本</text>
+  <text x="48" y="730" font-family="PingFang SC, sans-serif" font-size="15" fill="#8fa29b">图 3 · 四道闸门放在模型调用之前，而不是事后看账单。</text>
+</svg>
