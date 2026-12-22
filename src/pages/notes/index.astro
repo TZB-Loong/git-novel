@@ -1,10 +1,13 @@
 ---
-// src/pages/notes/index.astro — archive / table of contents
+// src/pages/notes/index.astro — dual-view archive with searchable 310-tag combobox & hover peek
 import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import TagCombobox from '../../components/TagCombobox';
 import { formatDate, sortByDateDesc } from '../../lib/date';
 import { collectTagCounts, groupByYear } from '../../lib/archive';
 import { estimateReadingMinutes } from '../../lib/reading';
+import { buildPinyinBlob, type SearchTagItem } from '../../lib/search';
 
 const notes = await getCollection('notes');
 const visible = notes.filter((n) => !n.data.draft || import.meta.env.DEV);
@@ -13,79 +16,131 @@ const latest = sorted[0] ?? null;
 
 const groups = groupByYear(sorted);
 const allTags = collectTagCounts(sorted);
-const numbered = new Map(sorted.map((entry, index) => [entry.id, index + 1]));
-const earliestYear = groups.length > 0 ? groups[groups.length - 1].year : null;
+const topChips = allTags.slice(0, 5);
+const tagItems: SearchTagItem[] = allTags.map(([name, count]) => ({
+  name,
+  count,
+  py: buildPinyinBlob(name),
+}));
+
+const coverModules = import.meta.glob<{ default: import('astro/assets').ImageMetadata }>(
+  '/src/assets/**/*.{svg,png,jpg,jpeg,gif,webp}',
+  { eager: true },
+);
+
+const coverUrlMap = new Map<string, string>();
+await Promise.all(
+  sorted.map(async (entry) => {
+    const key = entry.data.cover ? `/src/assets/${entry.data.cover}` : '';
+    const mod = coverModules[key]?.default;
+    if (!mod) return;
+    if (mod.format === 'svg') {
+      coverUrlMap.set(entry.id, mod.src);
+    } else {
+      const optimized = await getImage({ src: mod, width: 520, format: 'webp' });
+      coverUrlMap.set(entry.id, optimized.src);
+    }
+  }),
+);
 
 const monthDay = (date: Date) =>
   `${String(date.getUTCMonth() + 1).padStart(2, '0')}.${String(date.getUTCDate()).padStart(2, '0')}`;
+const baseURL = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
 ---
 <BaseLayout
   title="索引"
-  description="全部图文笔记的索引 — 按年份排列，可按主题与关键词检索。"
+  description="全部图文笔记的索引 — 按年份排列，支持拼音标签搜索、列表/画廊双视图与本地收藏。"
 >
   <header class="archive-header">
-    <div class="archive-header-main">
-      <span class="eyebrow">Index / 归档</span>
+    <div>
       <h1 class="archive-title">索引</h1>
       <p class="archive-intro">
-        按时间排列的所有条目。没有分类，只有编号、日期与主题。{earliestYear ? `从 ${earliestYear} 年开始，` : ''}可直接检索标题或标签。
+        按时间排列的全部笔记。支持关键词与拼音筛选标签、悬停预览封面，以及列表 / 画廊双视图。
       </p>
     </div>
-    <dl class="archive-stats">
-      <div>
-        <dt>{sorted.length}</dt>
-        <dd>Entries</dd>
-      </div>
-      <div>
-        <dt>{groups.length}</dt>
-        <dd>{groups.length === 1 ? 'Year' : 'Years'}</dd>
-      </div>
-      <div>
-        <dt>{allTags.length}</dt>
-        <dd>Tags</dd>
-      </div>
-      <div>
-        <dt>{latest ? monthDay(latest.data.pubDate) : '—'}</dt>
-        <dd>Updated</dd>
-      </div>
+
+    <dl class="archive-stats" aria-label="归档统计">
+      <div class="stat-pill"><dt class="sr-only">篇数</dt><dd style="margin:0"><b>{sorted.length}</b> 篇</dd></div>
+      <div class="stat-pill"><dt class="sr-only">标签数</dt><dd style="margin:0"><b>{allTags.length}</b> 标签</dd></div>
+      <div class="stat-pill"><dt class="sr-only">年份跨度</dt><dd style="margin:0"><b>{groups.length}</b> 年</dd></div>
+      {latest && (
+        <div class="stat-pill"><dt class="sr-only">最近更新</dt><dd style="margin:0"><b>{monthDay(latest.data.pubDate)}</b> 更新</dd></div>
+      )}
     </dl>
   </header>
 
-  <div class="archive-controls">
-    <span class="archive-filter-label">Filter / 筛选</span>
-    {groups.length > 1 && (
-      <div class="year-nav" role="group" aria-label="按年份筛选">
-        <button class="year-btn is-active" type="button" data-year="all" aria-pressed="true">
-          全部 <span>{sorted.length}</span>
+  <div class="archive-toolbar">
+    <div class="archive-toolbar-left">
+      <button type="button" class="chip is-active" data-quick-tag="all" aria-pressed="true">
+        全部
+      </button>
+      {topChips.map(([tag, count]) => (
+        <button type="button" class="chip" data-quick-tag={tag} aria-pressed="false">
+          {tag}
+          <small>{count}</small>
         </button>
-        {groups.map((group) => (
-          <button class="year-btn" type="button" data-year={String(group.year)} aria-pressed="false">
-            {group.year} <span>{group.entries.length}</span>
+      ))}
+      <TagCombobox client:idle tags={tagItems} />
+      <button type="button" class="chip" data-saved-toggle aria-pressed="false">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" />
+        </svg>
+        仅看收藏
+        <small data-bookmark-count>0</small>
+      </button>
+      {groups.length > 1 &&
+        groups.map((group) => (
+          <button type="button" class="chip" data-year={String(group.year)} aria-pressed="false">
+            {group.year}
           </button>
         ))}
-      </div>
-    )}
-    <div class="archive-filters">
-      <label class="filter-field">
-        <span>主题</span>
-        <select data-tag-filter>
-          <option value="all">全部主题</option>
-          {allTags.map(([tag, count]) => (
-            <option value={tag}>{tag}（{count}）</option>
-          ))}
-        </select>
-      </label>
-      <label class="filter-field filter-search">
-        <span>搜索</span>
-        <input type="search" data-query placeholder="标题或标签…" autocomplete="off" />
-      </label>
     </div>
-    <p class="archive-result" data-result aria-live="polite">
-      显示 {sorted.length} / {sorted.length} 篇
-    </p>
+
+    <div class="archive-toolbar-right">
+      <label class="archive-search-wrap">
+        <span class="sr-only">筛选标题或标签</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input
+          type="search"
+          class="archive-search-input"
+          data-query
+          placeholder="筛选标题、标签或拼音…"
+          autocomplete="off"
+        />
+      </label>
+
+      <div class="archive-toolbar-meta">
+        <p class="archive-result" data-result aria-live="polite">
+          {sorted.length} / {sorted.length}
+        </p>
+
+        <div class="view-switch" role="group" aria-label="切换视图">
+          <button type="button" class="is-active" data-view-btn="list" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+            </svg>
+            列表
+          </button>
+          <button type="button" data-view-btn="grid" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+            画廊
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <div class="archive-list">
+  <div class="archive-list" data-archive-list data-view="list">
     {groups.map((group) => (
       <section class="year-block" data-year-block={String(group.year)}>
         <header class="year-heading">
@@ -93,120 +148,330 @@ const monthDay = (date: Date) =>
           <span>{group.entries.length} 篇</span>
         </header>
         <ol class="entry-list">
-          {group.entries.map((entry) => (
-            <li
-              class="entry-row"
-              data-year={String(group.year)}
-              data-tags={entry.data.tags?.join('|') ?? ''}
-              data-title={entry.data.title}
-            >
-              <a class="entry-link" href={`${import.meta.env.BASE_URL}notes/${entry.id}/`}>
-                <span class="entry-number">{String(numbered.get(entry.id)).padStart(2, '0')}</span>
-                <span class="entry-date-col">
-                  <time class="entry-date" datetime={entry.data.pubDate.toISOString()}>
-                    {monthDay(entry.data.pubDate)}
-                  </time>
-                  <span class="entry-minutes">{estimateReadingMinutes(entry.body ?? '')} min</span>
-                </span>
-                <span class="entry-content">
+          {group.entries.map((entry) => {
+            const tags = entry.data.tags ?? [];
+            const mins = estimateReadingMinutes(entry.body ?? '');
+            const coverSrc = coverUrlMap.get(entry.id) ?? '';
+            const py = buildPinyinBlob(`${entry.data.title} ${tags.join(' ')}`);
+            return (
+              <li
+                class="entry-row"
+                data-note-id={entry.id}
+                data-year={String(group.year)}
+                data-tags={tags.join('|')}
+                data-title={entry.data.title}
+                data-py={py}
+                data-cover={coverSrc}
+                data-mins={`${mins} min`}
+                data-primary-tag={tags[0] ?? ''}
+              >
+                <a class="entry-link" href={`${baseURL}notes/${entry.id}/`}>
+                  <div class="entry-grid-card-thumb">
+                    {coverSrc && (
+                      <img src={coverSrc} alt={entry.data.title} loading="lazy" width="520" height="273" />
+                    )}
+                  </div>
+                  <div class="entry-row-meta">
+                    <time class="entry-date" datetime={entry.data.pubDate.toISOString()}>
+                      {monthDay(entry.data.pubDate)}
+                    </time>
+                    <span class="entry-minutes">{mins} min</span>
+                  </div>
                   <span class="entry-title">{entry.data.title}</span>
-                  {entry.data.tags && entry.data.tags.length > 0 && (
-                    <span class="entry-tags">{entry.data.tags.slice(0, 5).join(' · ')}</span>
+                  {tags.length > 0 ? (
+                    <span class="entry-tags">{tags.slice(0, 3).join(' · ')}</span>
+                  ) : (
+                    <span class="entry-tags" />
                   )}
-                </span>
-                <span class="entry-arrow" aria-hidden="true">→</span>
-              </a>
-            </li>
-          ))}
+                </a>
+                <button
+                  type="button"
+                  class="bookmark-btn"
+                  data-bookmark-btn={entry.id}
+                  aria-label={`收藏「${entry.data.title}」`}
+                  aria-pressed="false"
+                  title="加入稍后再读"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" />
+                  </svg>
+                </button>
+              </li>
+            );
+          })}
         </ol>
       </section>
     ))}
   </div>
 
-  <p class="archive-empty" data-empty hidden>没有匹配的笔记，换个年份、主题或关键词试试。</p>
+  <p class="archive-empty" data-empty hidden>
+    没有匹配的笔记，换个关键词、标签或取消「仅看收藏」试试。
+  </p>
 
   {latest && (
     <p class="archive-colophon">
       最近更新于 {formatDate(latest.data.pubDate)} · 共 {sorted.length} 篇记录
     </p>
   )}
+
+  <div class="hover-peek" id="archiveHoverPeek" aria-hidden="true">
+    <img src="" alt="" />
+    <div class="hover-peek-cap">
+      <span data-peek-tag></span>
+      <span data-peek-mins></span>
+    </div>
+  </div>
 </BaseLayout>
 
 <script>
-  const yearButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.year-btn'));
-  const tagSelect = document.querySelector<HTMLSelectElement>('[data-tag-filter]');
-  const queryInput = document.querySelector<HTMLInputElement>('[data-query]');
-  const rows = Array.from(document.querySelectorAll<HTMLElement>('.entry-row'));
-  const yearBlocks = Array.from(document.querySelectorAll<HTMLElement>('.year-block'));
-  const result = document.querySelector<HTMLElement>('[data-result]');
-  const empty = document.querySelector<HTMLElement>('[data-empty]');
+  import { readBookmarks } from '../../scripts/site';
 
-  let activeYear = 'all';
+  const VIEW_KEY = 'git-novel:archive-view:v1';
 
-  const applyFilters = (updateUrl = true) => {
-    const tag = tagSelect?.value ?? 'all';
-    const query = (queryInput?.value ?? '').trim().toLowerCase();
-    let visible = 0;
+  const initArchive = () => {
+    const listRoot = document.querySelector<HTMLElement>('[data-archive-list]');
+    if (!listRoot || listRoot.dataset.bound === '1') return;
+    listRoot.dataset.bound = '1';
 
-    rows.forEach((row) => {
-      const tags = (row.dataset.tags ?? '').split('|').filter(Boolean);
-      const matchesYear = activeYear === 'all' || row.dataset.year === activeYear;
-      const matchesTag = tag === 'all' || tags.includes(tag);
-      const haystack = `${row.dataset.title ?? ''} ${tags.join(' ')}`.toLowerCase();
-      const matchesQuery = !query || haystack.includes(query);
-      const show = matchesYear && matchesTag && matchesQuery;
-      row.hidden = !show;
-      if (show) visible += 1;
+    const quickTagButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-quick-tag]'));
+    const yearButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-year]'));
+    const savedToggle = document.querySelector<HTMLButtonElement>('[data-saved-toggle]');
+    const queryInput = document.querySelector<HTMLInputElement>('[data-query]');
+    const viewButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-view-btn]'));
+    const rows = Array.from(document.querySelectorAll<HTMLElement>('.entry-row'));
+    const yearBlocks = Array.from(document.querySelectorAll<HTMLElement>('.year-block'));
+    const result = document.querySelector<HTMLElement>('[data-result]');
+    const empty = document.querySelector<HTMLElement>('[data-empty]');
+    const peek = document.getElementById('archiveHoverPeek');
+    const peekImg = peek?.querySelector<HTMLImageElement>('img');
+    const peekTag = peek?.querySelector<HTMLElement>('[data-peek-tag]');
+    const peekMins = peek?.querySelector<HTMLElement>('[data-peek-mins]');
+
+    let activeTag = 'all';
+    let activeYear = 'all';
+    let savedOnly = false;
+    let activeView: 'list' | 'grid' = 'list';
+    let kbdIndex = -1;
+
+    try {
+      const storedView = localStorage.getItem(VIEW_KEY);
+      if (storedView === 'grid' || storedView === 'list') activeView = storedView;
+    } catch {
+      // Ignore storage errors.
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('tag')) activeTag = params.get('tag') ?? 'all';
+    if (params.get('year')) activeYear = params.get('year') ?? 'all';
+    if (params.get('saved') === '1') savedOnly = true;
+    if (params.get('view') === 'grid' || params.get('view') === 'list') {
+      activeView = params.get('view') as 'list' | 'grid';
+    }
+    if (params.get('q') && queryInput) queryInput.value = params.get('q') ?? '';
+
+    const hidePeek = () => peek?.classList.remove('is-visible');
+
+    const syncView = () => {
+      listRoot.dataset.view = activeView;
+      viewButtons.forEach((btn) => {
+        const selected = btn.dataset.viewBtn === activeView;
+        btn.classList.toggle('is-active', selected);
+        btn.setAttribute('aria-pressed', String(selected));
+      });
+      if (activeView === 'grid') hidePeek();
+    };
+
+    const getVisibleRows = () => rows.filter((row) => !row.hidden);
+
+    const clearKbdFocus = () => {
+      rows.forEach((r) => r.classList.remove('is-kbd-focus'));
+    };
+
+    const applyFilters = (updateUrl = true) => {
+      const query = (queryInput?.value ?? '').trim().toLowerCase();
+      const tokens = query ? query.split(/\s+/).filter(Boolean) : [];
+      const bookmarks = readBookmarks();
+      let visible = 0;
+
+      rows.forEach((row) => {
+        const tags = (row.dataset.tags ?? '').split('|').filter(Boolean);
+        const id = row.dataset.noteId ?? '';
+        const matchesYear = activeYear === 'all' || row.dataset.year === activeYear;
+        const matchesTag = activeTag === 'all' || tags.includes(activeTag);
+        const matchesSaved = !savedOnly || bookmarks.has(id);
+        const haystack = `${row.dataset.title ?? ''} ${tags.join(' ')} ${row.dataset.py ?? ''}`.toLowerCase();
+        const matchesQuery = tokens.every((tok) => haystack.includes(tok));
+        const show = matchesYear && matchesTag && matchesSaved && matchesQuery;
+        row.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      yearBlocks.forEach((block) => {
+        block.hidden = !block.querySelector('.entry-row:not([hidden])');
+      });
+
+      quickTagButtons.forEach((btn) => {
+        const selected = btn.dataset.quickTag === activeTag;
+        btn.classList.toggle('is-active', selected);
+        btn.setAttribute('aria-pressed', String(selected));
+      });
+
+      yearButtons.forEach((btn) => {
+        const selected = btn.dataset.year === activeYear;
+        btn.classList.toggle('is-active', selected);
+        btn.setAttribute('aria-pressed', String(selected));
+      });
+
+      if (savedToggle) {
+        savedToggle.classList.toggle('is-active', savedOnly);
+        savedToggle.setAttribute('aria-pressed', String(savedOnly));
+      }
+
+      window.dispatchEvent(new CustomEvent('archive-tag-sync', { detail: { tag: activeTag } }));
+
+      if (result) result.textContent = `${visible} / ${rows.length}`;
+      if (empty) empty.hidden = visible !== 0;
+      kbdIndex = -1;
+      clearKbdFocus();
+
+      if (!updateUrl) return;
+      const url = new URL(window.location.href);
+      if (activeTag === 'all') url.searchParams.delete('tag');
+      else url.searchParams.set('tag', activeTag);
+      if (activeYear === 'all') url.searchParams.delete('year');
+      else url.searchParams.set('year', activeYear);
+      if (savedOnly) url.searchParams.set('saved', '1');
+      else url.searchParams.delete('saved');
+      const rawQ = queryInput?.value.trim() ?? '';
+      if (rawQ) url.searchParams.set('q', rawQ);
+      else url.searchParams.delete('q');
+      url.searchParams.set('view', activeView);
+      window.history.replaceState(null, '', url);
+    };
+
+    quickTagButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTag = btn.dataset.quickTag ?? 'all';
+        applyFilters();
+      });
     });
 
-    yearBlocks.forEach((block) => {
-      block.hidden = !block.querySelector('.entry-row:not([hidden])');
+    yearButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetYear = btn.dataset.year ?? 'all';
+        activeYear = activeYear === targetYear ? 'all' : targetYear;
+        applyFilters();
+      });
     });
 
-    yearButtons.forEach((button) => {
-      const selected = button.dataset.year === activeYear;
-      button.classList.toggle('is-active', selected);
-      button.setAttribute('aria-pressed', String(selected));
-    });
-
-    if (result) result.textContent = `显示 ${visible} / ${rows.length} 篇`;
-    if (empty) empty.hidden = visible !== 0;
-
-    if (!updateUrl) return;
-    const url = new URL(window.location.href);
-    if (tag === 'all') url.searchParams.delete('tag');
-    else url.searchParams.set('tag', tag);
-    if (activeYear === 'all') url.searchParams.delete('year');
-    else url.searchParams.set('year', activeYear);
-    if (query) url.searchParams.set('q', queryInput?.value.trim() ?? '');
-    else url.searchParams.delete('q');
-    window.history.replaceState(null, '', url);
-  };
-
-  const params = new URLSearchParams(window.location.search);
-  const initialTag = params.get('tag');
-  if (
-    initialTag &&
-    tagSelect &&
-    Array.from(tagSelect.options).some((option) => option.value === initialTag)
-  ) {
-    tagSelect.value = initialTag;
-  }
-  const initialYear = params.get('year');
-  if (initialYear && yearButtons.some((button) => button.dataset.year === initialYear)) {
-    activeYear = initialYear;
-  }
-  const initialQuery = params.get('q');
-  if (initialQuery && queryInput) queryInput.value = initialQuery;
-
-  yearButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      activeYear = button.dataset.year ?? 'all';
+    savedToggle?.addEventListener('click', () => {
+      savedOnly = !savedOnly;
       applyFilters();
     });
-  });
-  tagSelect?.addEventListener('change', () => applyFilters());
-  queryInput?.addEventListener('input', () => applyFilters());
 
-  applyFilters(false);
+    queryInput?.addEventListener('input', () => applyFilters());
+
+    viewButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeView = btn.dataset.viewBtn === 'grid' ? 'grid' : 'list';
+        try {
+          localStorage.setItem(VIEW_KEY, activeView);
+        } catch {
+          // Ignore storage errors.
+        }
+        syncView();
+        applyFilters();
+      });
+    });
+
+    const onSelectTag = (e: Event) => {
+      const detail = (e as CustomEvent<{ tag?: string }>).detail;
+      if (detail && typeof detail.tag === 'string') {
+        activeTag = detail.tag;
+        applyFilters();
+      }
+    };
+    const onBookmarksChange = () => {
+      if (savedOnly) applyFilters(false);
+    };
+
+    window.addEventListener('archive-select-tag', onSelectTag);
+    window.addEventListener('bookmarkschange', onBookmarksChange);
+
+    // Desktop Hover Cover Peek in list mode
+    if (peek && peekImg && window.matchMedia('(pointer: fine)').matches) {
+      const positionPeek = (e: MouseEvent) => {
+        const x = Math.min(window.innerWidth - 300, e.clientX + 20);
+        const y = Math.min(window.innerHeight - 190, Math.max(16, e.clientY - 72));
+        peek.style.left = `${x}px`;
+        peek.style.top = `${y}px`;
+      };
+
+      rows.forEach((row) => {
+        row.addEventListener('mouseenter', (e) => {
+          if (activeView !== 'list') return;
+          const cover = row.dataset.cover;
+          if (!cover) return;
+          peekImg.src = cover;
+          if (peekTag) peekTag.textContent = row.dataset.primaryTag || '笔记';
+          if (peekMins) peekMins.textContent = row.dataset.mins || '';
+          positionPeek(e);
+          peek.classList.add('is-visible');
+        });
+        row.addEventListener('mousemove', positionPeek);
+        row.addEventListener('mouseleave', hidePeek);
+      });
+    }
+
+    // Keyboard navigation: j / k move row focus, Enter opens, Esc clears query
+    const onArchiveKey = (e: KeyboardEvent) => {
+      if (!document.body.contains(listRoot)) {
+        window.removeEventListener('keydown', onArchiveKey);
+        window.removeEventListener('archive-select-tag', onSelectTag);
+        window.removeEventListener('bookmarkschange', onBookmarksChange);
+        return;
+      }
+      const target = e.target as HTMLElement | null;
+      const inInput =
+        target &&
+        (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT');
+      if (inInput || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (document.querySelector('.cmd-backdrop') || document.querySelector('.tag-popover')) return;
+
+      const visibleRows = getVisibleRows();
+      if (e.key === 'j' && visibleRows.length > 0) {
+        e.preventDefault();
+        kbdIndex = Math.min(visibleRows.length - 1, kbdIndex + 1);
+        clearKbdFocus();
+        visibleRows[kbdIndex].classList.add('is-kbd-focus');
+        visibleRows[kbdIndex].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'k' && visibleRows.length > 0) {
+        e.preventDefault();
+        kbdIndex = kbdIndex <= 0 ? 0 : kbdIndex - 1;
+        clearKbdFocus();
+        visibleRows[kbdIndex].classList.add('is-kbd-focus');
+        visibleRows[kbdIndex].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter' && kbdIndex >= 0 && visibleRows[kbdIndex]) {
+        const link = visibleRows[kbdIndex].querySelector<HTMLAnchorElement>('a.entry-link');
+        if (link) {
+          e.preventDefault();
+          link.click();
+        }
+      } else if (e.key === 'Escape') {
+        clearKbdFocus();
+        kbdIndex = -1;
+        if (queryInput && queryInput.value) {
+          queryInput.value = '';
+          applyFilters();
+        }
+      }
+    };
+    window.addEventListener('keydown', onArchiveKey);
+
+    syncView();
+    applyFilters(false);
+  };
+
+  document.addEventListener('astro:page-load', initArchive);
+  if (document.readyState !== 'loading') initArchive();
 </script>

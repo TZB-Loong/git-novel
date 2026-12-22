@@ -1,11 +1,12 @@
 ---
-// src/components/NoteCard.astro
-import { formatDate } from '../lib/date';
+// src/components/NoteCard.astro — modern poster card with bookmark & view-transition morph
 import NoteCoverImage from './NoteCoverImage.astro';
+import { estimateReadingMinutes } from '../lib/reading';
 
 interface Props {
   entry: {
     id: string;
+    body?: string;
     data: {
       title: string;
       pubDate: Date;
@@ -13,32 +14,91 @@ interface Props {
       tags?: string[];
     };
   };
+  lead?: boolean;
+  excerpt?: string;
+  showTags?: boolean;
+  useTransition?: boolean;
 }
 
-const { entry } = Astro.props;
-const baseURL = import.meta.env.BASE_URL;
+const {
+  entry,
+  lead = false,
+  excerpt = '',
+  showTags = false,
+  useTransition = true,
+} = Astro.props;
+
+const baseURL = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
 const tags = entry.data.tags ?? [];
+const mins = estimateReadingMinutes(entry.body ?? '');
+const monthDay = `${String(entry.data.pubDate.getUTCMonth() + 1).padStart(2, '0')}.${String(
+  entry.data.pubDate.getUTCDate(),
+).padStart(2, '0')}`;
 ---
-<a href={`${baseURL}notes/${entry.id}/`} class="note-card-link">
-  <article class="note-card">
-    <div class="note-card-media">
-      <NoteCoverImage entry={entry} className="note-card-image" width={640} height={400} />
+<article
+  class={`poster-card${lead ? ' is-lead' : ''}`}
+  data-note-id={entry.id}
+  data-tags={tags.join('|')}
+>
+  <button
+    type="button"
+    class="bookmark-btn"
+    data-bookmark-btn={entry.id}
+    aria-label={`收藏「${entry.data.title}」`}
+    aria-pressed="false"
+    title="加入稍后再读"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" />
+    </svg>
+  </button>
+
+  <a class="poster-card-link" href={`${baseURL}notes/${entry.id}/`}>
+    <div
+      class="poster-cover"
+      transition:name={useTransition ? `cover-${entry.id}` : undefined}
+    >
+      <NoteCoverImage
+        entry={entry}
+        className="poster-cover-img"
+        width={lead ? 1200 : 720}
+        height={lead ? 630 : 378}
+        sizes={lead ? '(max-width: 980px) 100vw, 62vw' : '(max-width: 720px) 100vw, 33vw'}
+      />
     </div>
-    <div class="note-card-body">
-      <div class="note-card-top">
-        <span class="eyebrow">Field note</span>
-        <time class="note-card-date" datetime={entry.data.pubDate.toISOString()}>
-          {formatDate(entry.data.pubDate)}
-        </time>
+
+    <div class="poster-body">
+      <div class="poster-meta">
+        {lead && (
+          <>
+            <span class="is-lead-badge">最新精选</span>
+            <span class="sep">·</span>
+          </>
+        )}
+        <time datetime={entry.data.pubDate.toISOString()}>{monthDay}</time>
+        <span class="sep">·</span>
+        <span>{mins} min</span>
+        {tags[0] && (
+          <>
+            <span class="sep">·</span>
+            <span>{tags[0]}</span>
+          </>
+        )}
       </div>
-      <h3>{entry.data.title}</h3>
-      {tags.length > 0 && (
-        <div class="note-card-tags">
+
+      <h3 class="poster-title">{entry.data.title}</h3>
+
+      {lead && excerpt && <p class="poster-excerpt">{excerpt}</p>}
+
+      {showTags && tags.length > 0 && (
+        <div class="poster-tags">
           {tags.slice(0, 3).map((tag) => (
-            <span class="note-tag">{tag}</span>
+            <span class="mini-tag">{tag}</span>
           ))}
         </div>
       )}
     </div>
-  </article>
-</a>
+  </a>
+</article>

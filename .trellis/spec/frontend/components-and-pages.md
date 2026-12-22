@@ -1,48 +1,37 @@
 # Components and Pages
 
-> 组件与页面规范，基于 `src/components/` 与 `src/pages/` 的真实实现（2026-12 瑞士目录改版后）。
+> 组件与页面规范，基于 `src/components/` 与 `src/pages/` 的真实实现（2026-12 曜石暗舱 / 雾面托盘改版后）。
 
 ## 组件清单
 
 | 组件 | 职责 |
 |------|------|
-| `BaseHead.astro` | SEO 元信息：canonical、`og:*`、`twitter:card`、favicon、主题色 |
-| `Header.astro` | 站点导航（黑色方块品牌、首页/索引、明暗主题切换） |
-| `Footer.astro` | 页脚 colophon（品牌、Index、版本信息） |
-| `NoteCard.astro` | 可复用的索引卡片（封面、标题、日期、标签）；当前首页/归档不渲染 |
+| `BaseHead.astro` | SEO 元信息、RSS `<link>`、默认深色防闪烁脚本、`<ClientRouter />`（View Transitions） |
+| `Header.astro` | 磨砂透明无底线顶栏（品牌、`首页`/`索引` 胶囊、`⌘K` 搜索触发、RSS、明暗切换） |
+| `Footer.astro` | 无边框 colophon（品牌、导航、快捷键提示） |
+| `NoteCard.astro` | 海报式封面卡片（支持 `lead` 大卡、收藏按钮、`transition:name` 封面跨页形变） |
 | `NoteCoverImage.astro` | `astro:assets` 封面图封装，缺封面时回退占位 |
-| `Lightbox.astro` | 预留的 GLightbox 组件；阅读页目前内联初始化 GLightbox |
+| `CommandPalette.tsx` | 全局 `⌘K`/`/` 搜索岛（`client:idle` + `transition:persist`），懒加载 `/search-index.json`，支持标题/标签/拼音匹配及快捷操作 |
+| `TagCombobox.tsx` | 可搜索拼音的 314 标签弹层岛（`client:idle`），替代原生 `<select>`，通过事件与索引页同步 |
+| `Lightbox.astro` | 预留的 GLightbox 组件；阅读页目前按 `astro:page-load` 动态初始化 GLightbox |
 | `Giscus.tsx` / `Giscus.astro` | GitHub Discussions 评论，`mapping=pathname`（未在页面启用） |
 
-## 页面结构
+## 页面与端点
 
-- `src/pages/index.astro`：索引式首页 — `.masthead` 刊头、`.cover-story` 封面故事、
-  `.issue-index` 最新条目（4 条编号目录）、`.topic-section` 主题索引。
-- `src/pages/notes/index.astro`：索引归档 — `groupByYear` 按年分组；`.archive-controls`
-  使用主题 `<select>` + 标题/标签搜索 + 多年度时才出现的年份按钮；`.entry-row` 为无缩略图的紧凑索引行。
-- `src/pages/notes/[...slug].astro`：阅读页 — `.reading-header`、`.cover-figure`、
-  `.reading-shell`（桌面粘性目录 / 移动端 `<details>` 折叠）、`.reading-prose` 无衬线正文、
-  `.post-pager` 上一篇/下一篇。
+- `src/pages/index.astro`：展舱式首页 — Hero + 统计胶囊、Top 8 高频主题原位筛选、Bento 3 封精选 + 9 封近期画廊矩阵（首屏直出 12 张封面）。
+- `src/pages/notes/index.astro`：双态索引 — Top 5 标签胶囊 + `TagCombobox` + 收藏筛选 + 关键词/拼音搜索 + `列表 / 画廊` 视图切换（URL `?tag=&year=&q=&view=&saved=1` 双向同步），列表态支持桌面端悬停封面浮窗与 `j`/`k`/`Enter`/`Esc` 键盘导航。
+- `src/pages/notes/[...slug].astro`：静默留白阅读页 — 顶部渐变进度条、复制链接与收藏、圆角封面放大角标、基于滚动位置的 Scroll-Spy 滑动指示目录、代码块语言栏与一键复制、`j`/`k` 跳节、`[`/`]` 翻篇、`NoteCard` 相关推荐。
+- `src/pages/search-index.json.ts`：构建期静态索引，使用 `pinyin-pro` 预计算全拼与首字母，并对非 SVG 封面生成 `480px` WebP 缩略图。
 
 ## 数据与工具
 
-- `src/lib/archive.ts`：`groupByYear`（年份倒序、组内保持输入顺序）、`collectTagCounts`
-  （按次数倒序、同次数按 locale 排序）。
-- `src/lib/reading.ts`：`estimateReadingMinutes`（中文 400 字/分钟 + 英文 220 词/分钟，
-  忽略代码块与图片语法，最少 1 分钟）。
-- `src/lib/date.ts`：日期格式化、按日期排序、上一篇/下一篇。
+- `src/lib/search.ts`：构建期拼音索引生成（仅服务端/端点导入，避免将 `pinyin-pro` 字典打进浏览器）。
+- `src/lib/search-match.ts`：零依赖浏览器端搜索匹配器，供 `CommandPalette` 和 `TagCombobox` 复用。
+- `src/scripts/site.ts`：共享客户端状态（明暗主题默认 `'dark'`、`localStorage` 收藏、Header 滚动态、指针聚光灯、`g+h`/`g+n` 跳转）。
+- `src/lib/archive.ts` / `reading.ts` / `excerpt.ts` / `related.ts` / `date.ts`：原有归档、阅读时长、摘要、相关笔记与日期工具。
 
 ## 约定
 
-- React island 只有 `Giscus.tsx` 一个，通过 `client:idle` 懒加载；当前页面未挂载。
-- Giscus 配置集中放 `src/lib/config.ts`；配置为空占位时不阻断构建。
-- 图片经 `astro:assets` 构建期生成响应式缩略图，`<img>` 使用 `srcset`。
-- 主题 token 全部集中在 `src/styles/global.css` 的 `:root` / `:root[data-theme="dark"]`；
-  D 版使用 `--bg` / `--surface` / `--text` / `--border` / `--accent`，新组件禁止写死旧主题变量。
-- 暗色模式：`data-theme` 由 `BaseHead.astro` 内联脚本在首屏前设置，Header 的
-  `[data-theme-toggle]` 负责切换并写入 `localStorage.theme`。
-
-## 未实现目标
-
-`src/pages/gallery/` 与 `src/pages/articles/` 目录已建但无路由文件；相册索引页、
-单相册页与 Lightbox 网格、文章集合页面按 `.trellis/legacy/specs/` 的目标状态补齐。
+- **视觉底座**：默认深色「曜石暗舱」（`#06090f` / `#0d121c` / 翠绿 `#34d399` + 天青 `#38bdf8`），浅色切换为「雾面托盘」（`#f4f5f2` / `#ffffff` 柔影卡）。全站禁用 `#111` / `#000` 粗分割线。
+- **排印**：中文大标题 `letter-spacing: -0.02em`、`line-height: 1.24~1.28`，正文 `16px / 1.82`（`72ch`），元信息底线 `12px`（`0.75rem`），数字使用 `tabular-nums`。
+- **动效**：统一 `prefers-reduced-motion: reduce` 降级；页面脚本监听 `astro:page-load` 并做防重复绑定，兼容 `<ClientRouter />`。

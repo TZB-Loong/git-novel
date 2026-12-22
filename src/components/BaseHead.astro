@@ -1,5 +1,6 @@
 ---
 // src/components/BaseHead.astro
+import { ClientRouter } from 'astro:transitions';
 import { SITE_CONFIG } from '../lib/config';
 import '../styles/global.css';
 
@@ -24,21 +25,24 @@ const ogImage = image
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="icon" type="image/svg+xml" href={`${baseURL}favicon.svg`} />
 <link rel="canonical" href={canonicalURL} />
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbf9" />
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d0d0d" />
+<link rel="alternate" type="application/rss+xml" title={`${SITE_CONFIG.title} RSS`} href={`${baseURL}rss.xml`} />
+<meta name="theme-color" content="#06090f" />
 
 <script is:inline>
   (() => {
-    const root = document.documentElement;
-    try {
-      const saved = localStorage.getItem('theme');
-      const preferred = window.matchMedia('(prefers-color-scheme: dark)').matches
-        ? 'dark'
-        : 'light';
-      root.dataset.theme = saved ?? preferred;
-    } catch {
-      root.dataset.theme = 'light';
-    }
+    const apply = () => {
+      const root = document.documentElement;
+      try {
+        const saved = localStorage.getItem('theme');
+        root.dataset.theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+      } catch {
+        root.dataset.theme = 'dark';
+      }
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = root.dataset.theme === 'dark' ? '#06090f' : '#f4f5f2';
+    };
+    apply();
+    document.addEventListener('astro:after-swap', apply);
   })();
 </script>
 
@@ -54,6 +58,8 @@ const ogImage = image
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
 {pubDate && <meta property="article:published_time" content={pubDate.toISOString()} />}
+
+<ClientRouter />
 
 {pubDate ? (
   <script type="application/ld+json" set:html={JSON.stringify({

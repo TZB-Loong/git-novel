@@ -1,22 +1,22 @@
 ---
-// src/pages/index.astro — paper-journal front page
+// src/pages/index.astro — Obsidian Studio gallery home
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import NoteCoverImage from '../components/NoteCoverImage.astro';
-import { formatDate, sortByDateDesc } from '../lib/date';
+import NoteCard from '../components/NoteCard.astro';
+import { sortByDateDesc } from '../lib/date';
 import { collectTagCounts } from '../lib/archive';
 import { excerptFromBody } from '../lib/excerpt';
-import { estimateReadingMinutes } from '../lib/reading';
 import { SITE_CONFIG } from '../lib/config';
 
 const notes = await getCollection('notes');
 const visibleNotes = notes.filter((n) => !n.data.draft || import.meta.env.DEV);
 const sortedNotes = sortByDateDesc(visibleNotes.filter((n) => Boolean(n.data.cover)));
 
-const latest = sortedNotes[0] ?? null;
-const issueEntries = sortedNotes.slice(1, 5);
-const latestExcerpt = latest ? excerptFromBody(latest.body ?? '', 96) : '';
-const latestMinutes = latest ? estimateReadingMinutes(latest.body ?? '') : 0;
+const lead = sortedNotes[0] ?? null;
+const sideFeatured = sortedNotes.slice(1, 3);
+const galleryEntries = sortedNotes.slice(3, 12);
+const leadExcerpt = lead ? excerptFromBody(lead.body ?? '', 92) : '';
+
 const allTagCounts = collectTagCounts(visibleNotes);
 const topTags = allTagCounts.slice(0, 8);
 
@@ -24,158 +24,173 @@ const years = visibleNotes.map((n) => n.data.pubDate.getUTCFullYear());
 const startYear = years.length > 0 ? Math.min(...years) : 2026;
 const endYear = years.length > 0 ? Math.max(...years) : 2026;
 const yearLabel = startYear === endYear ? String(startYear) : `${startYear}—${endYear}`;
-const issueNumber = String(sortedNotes.length).padStart(3, '0');
 
-const monthDay = (date: Date) =>
-  `${String(date.getUTCMonth() + 1).padStart(2, '0')}.${String(date.getUTCDate()).padStart(2, '0')}`;
-
-const baseURL = import.meta.env.BASE_URL;
+const baseURL = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
 ---
 <BaseLayout title={SITE_CONFIG.title} description={SITE_CONFIG.description}>
-  <section class="masthead">
-    <div class="masthead-meta">
-      <span>GIT-NOVEL / FIELD NOTES</span>
-      <span class="masthead-meta-center">PERSONAL KNOWLEDGE INDEX</span>
-      <span>INDEX {issueNumber} · {yearLabel}</span>
+  <section class="studio-hero">
+    <div>
+      <h1 class="studio-hero-title">
+        关于 AI、系统与实践的<br /><em>实测索引</em>
+      </h1>
+      <p class="studio-hero-sub">
+        用可查证的基准数据和一手踩坑，记录 AI Agent、本地推理与工程系统的演进。
+      </p>
     </div>
-    <div class="masthead-grid">
-      <div class="masthead-lead">
-        <span class="eyebrow">Personal knowledge index</span>
-        <h1 class="masthead-title">关于 AI、系统<br />与实践的<em>笔记</em>。</h1>
-      </div>
-      <div class="masthead-aside">
-        <p>
-          用可查证的数据和一手实测，记录 AI、工程系统与正在成形的实践。每一篇都保留封面、标签与出处，按时间排成可检索的索引。
-        </p>
-        <dl class="masthead-stats">
-          <div>
-            <dt>{sortedNotes.length}</dt>
-            <dd>Entries</dd>
-          </div>
-          <div>
-            <dt>{allTagCounts.length}</dt>
-            <dd>Tags</dd>
-          </div>
-          <div>
-            <dt>{yearLabel}</dt>
-            <dd>Range</dd>
-          </div>
-        </dl>
-        <a class="button" href={`${baseURL}notes/`}>
-          打开索引 <span aria-hidden="true">→</span>
-        </a>
-        <form class="hero-search" action={`${baseURL}notes/`} method="get" role="search">
-          <label class="sr-only" for="home-search">搜索笔记</label>
-          <input id="home-search" type="search" name="q" placeholder="搜索标题、标签…" autocomplete="off" />
-          <button type="submit" aria-label="搜索">搜索</button>
-        </form>
-      </div>
+
+    <div class="studio-hero-stats" aria-label="站点统计">
+      <span class="stat-pill"><b>{sortedNotes.length}</b> 篇笔记</span>
+      <span class="stat-pill"><b>{allTagCounts.length}</b> 个标签</span>
+      <span class="stat-pill"><b>{yearLabel}</b></span>
+      <a class="stat-pill" href={`${baseURL}notes/?saved=1`} title="查看本地收藏">
+        <b data-bookmark-count>0</b> 已收藏
+      </a>
     </div>
   </section>
-
-  {latest && (
-    <section class="frontpage">
-      <article class="cover-story">
-        <a class="cover-story-media" href={`${baseURL}notes/${latest.id}/`}>
-          <NoteCoverImage
-            entry={latest}
-            className="cover-story-image"
-            width={1200}
-            height={630}
-            sizes="(max-width: 960px) 100vw, 62vw"
-          />
-          <span class="cover-story-label">封面故事 / Cover story</span>
-        </a>
-        <div class="cover-story-body">
-          <div class="story-meta">
-            <span>LATEST / 01 · {latestMinutes} MIN</span>
-            <time datetime={latest.data.pubDate.toISOString()}>
-              {monthDay(latest.data.pubDate)} / {latest.data.pubDate.getUTCFullYear()}
-            </time>
-          </div>
-          <h2><a href={`${baseURL}notes/${latest.id}/`}>{latest.data.title}</a></h2>
-          {latestExcerpt && <p class="cover-story-excerpt">{latestExcerpt}</p>}
-          {latest.data.tags && latest.data.tags.length > 0 && (
-            <div class="story-tags">
-              {latest.data.tags.slice(0, 4).map((tag) => (
-                <span class="note-tag">{tag}</span>
-              ))}
-            </div>
-          )}
-          <a class="text-link" href={`${baseURL}notes/${latest.id}/`}>
-            阅读全文 <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </article>
-
-      <aside class="issue-index" aria-label="本期要目">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">Recent entries</span>
-            <h2>最新条目</h2>
-          </div>
-          <span class="section-count">{issueEntries.length + 1} 篇</span>
-        </div>
-        <ol class="index-list">
-          {issueEntries.map((entry, index) => (
-            <li class="index-item">
-              <a href={`${baseURL}notes/${entry.id}/`}>
-                <span class="index-number">{String(index + 2).padStart(2, '0')}</span>
-                <span class="index-body">
-                  <span class="index-meta">
-                    <time datetime={entry.data.pubDate.toISOString()}>
-                      {monthDay(entry.data.pubDate)}
-                    </time>
-                    {entry.data.tags && entry.data.tags.length > 0 && (
-                      <span>{entry.data.tags.slice(0, 2).join(' / ')}</span>
-                    )}
-                    <span>{estimateReadingMinutes(entry.body ?? '')} min</span>
-                  </span>
-                  <span class="index-title">{entry.data.title}</span>
-                </span>
-              </a>
-            </li>
-          ))}
-          {issueEntries.length === 0 && (
-            <li class="index-empty">这一期还在慢慢成形。</li>
-          )}
-        </ol>
-        <a class="section-link" href={`${baseURL}notes/`}>
-          全部索引 · {sortedNotes.length} 条 <span aria-hidden="true">→</span>
-        </a>
-      </aside>
-    </section>
-  )}
 
   {topTags.length > 0 && (
-    <section class="topic-section">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">Index of themes</span>
-          <h2>主题索引</h2>
-        </div>
-        <span class="section-note">按篇数排列</span>
+    <div class="topic-strip" role="group" aria-label="按高频主题快速预览">
+      <button type="button" class="chip is-active" data-home-tag="all" aria-pressed="true">
+        全部
+      </button>
+      {topTags.map(([tag, count]) => (
+        <button
+          type="button"
+          class="chip"
+          data-home-tag={tag}
+          data-tag-total={String(count)}
+          aria-pressed="false"
+        >
+          {tag}
+          <small>{count}</small>
+        </button>
+      ))}
+      <a class="topic-strip-more" href={`${baseURL}notes/`}>
+        全部 {allTagCounts.length} 标签 →
+      </a>
+    </div>
+  )}
+
+  {lead && (
+    <section class="home-showcase" aria-label="精选与近期笔记">
+      <div class="bento-grid" data-home-bento>
+        <NoteCard entry={lead} lead={true} excerpt={leadExcerpt} showTags={true} />
+        {sideFeatured.length > 0 && (
+          <div class="bento-side">
+            {sideFeatured.map((entry) => (
+              <NoteCard entry={entry} />
+            ))}
+          </div>
+        )}
       </div>
-      <div class="topic-index">
-        {topTags.map(([tag, count], index) => (
-          <a class="topic-entry" href={`${baseURL}notes/?tag=${encodeURIComponent(tag)}`}>
-            <span class="topic-number">{String(index + 1).padStart(2, '0')}</span>
-            <span class="topic-name">{tag}</span>
-            <span class="topic-dots" aria-hidden="true"></span>
-            <span class="topic-count">{count}</span>
-          </a>
-        ))}
+
+      {galleryEntries.length > 0 && (
+        <>
+          <div class="home-section-head" data-home-gallery-head>
+            <h2>近期更新</h2>
+            <span>{sortedNotes.length} 篇持续更新</span>
+          </div>
+          <div class="gallery-grid" data-home-gallery>
+            {galleryEntries.map((entry) => (
+              <NoteCard entry={entry} showTags={false} />
+            ))}
+          </div>
+        </>
+      )}
+
+      <p class="home-filter-empty" data-home-empty hidden>
+        最新 12 篇里暂无该主题条目，
+        <a data-home-empty-link href={`${baseURL}notes/`}>前往全部索引筛选 →</a>
+      </p>
+
+      <div class="home-cta-row">
+        <a class="cta-pill" data-home-cta href={`${baseURL}notes/`}>
+          浏览全部 {sortedNotes.length} 篇索引 <span aria-hidden="true">→</span>
+        </a>
       </div>
     </section>
   )}
-
-  <section class="issue-note">
-    <span class="eyebrow">Index notes</span>
-    <p>
-      {startYear === endYear
-        ? `索引从 ${startYear} 年开始，共 ${sortedNotes.length} 条。`
-        : `索引覆盖 ${startYear}—${endYear} 年，共 ${sortedNotes.length} 条。`}最近更新于
-      {latest ? ` ${formatDate(latest.data.pubDate)}` : ' —'}。
-    </p>
-  </section>
 </BaseLayout>
+
+<script>
+  const initHomeFilters = () => {
+    const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-home-tag]'));
+    if (chips.length === 0) return;
+    if (chips[0].dataset.bound === '1') return;
+
+    const bento = document.querySelector<HTMLElement>('[data-home-bento]');
+    const galleryHead = document.querySelector<HTMLElement>('[data-home-gallery-head]');
+    const gallery = document.querySelector<HTMLElement>('[data-home-gallery]');
+    const empty = document.querySelector<HTMLElement>('[data-home-empty]');
+    const emptyLink = document.querySelector<HTMLAnchorElement>('[data-home-empty-link]');
+    const cta = document.querySelector<HTMLAnchorElement>('[data-home-cta]');
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('.home-showcase .poster-card'));
+    const baseURL = document.documentElement.dataset.base || '/';
+    const totalCount = cards.length;
+    const defaultCtaText = cta?.textContent?.trim() ?? '';
+
+    const apply = (tag: string, totalForTag: string) => {
+      let visible = 0;
+      cards.forEach((card) => {
+        const cardTags = (card.dataset.tags ?? '').split('|').filter(Boolean);
+        const match = tag === 'all' || cardTags.includes(tag);
+        card.hidden = !match;
+        if (match) visible += 1;
+      });
+
+      chips.forEach((chip) => {
+        const active = chip.dataset.homeTag === tag;
+        chip.classList.toggle('is-active', active);
+        chip.setAttribute('aria-pressed', String(active));
+      });
+
+      if (tag === 'all') {
+        if (bento) bento.hidden = false;
+        if (galleryHead) galleryHead.hidden = false;
+        if (gallery) gallery.hidden = false;
+        if (empty) empty.hidden = true;
+        if (cta) {
+          cta.href = `${baseURL}notes/`;
+          cta.textContent = defaultCtaText;
+        }
+        return;
+      }
+
+      const bentoVisible = bento
+        ? Array.from(bento.querySelectorAll<HTMLElement>('.poster-card')).some((el) => !el.hidden)
+        : false;
+      const galleryVisible = gallery
+        ? Array.from(gallery.querySelectorAll<HTMLElement>('.poster-card')).some((el) => !el.hidden)
+        : false;
+
+      if (bento) bento.hidden = !bentoVisible;
+      if (galleryHead) galleryHead.hidden = !galleryVisible;
+      if (gallery) gallery.hidden = !galleryVisible;
+      if (empty) empty.hidden = visible > 0;
+      if (emptyLink) {
+        emptyLink.href = `${baseURL}notes/?tag=${encodeURIComponent(tag)}`;
+        emptyLink.textContent = `查看全部 #${tag}（${totalForTag} 篇）→`;
+      }
+      if (cta) {
+        cta.href = `${baseURL}notes/?tag=${encodeURIComponent(tag)}`;
+        cta.textContent =
+          totalForTag && Number(totalForTag) > visible
+            ? `查看全部 #${tag}（${totalForTag} 篇）→`
+            : `在索引中打开 #${tag} →`;
+      }
+      if (visible === totalCount && galleryHead) galleryHead.hidden = false;
+    };
+
+    chips.forEach((chip) => {
+      chip.dataset.bound = '1';
+      chip.addEventListener('click', () => {
+        apply(chip.dataset.homeTag ?? 'all', chip.dataset.tagTotal ?? '');
+      });
+    });
+  };
+
+  document.addEventListener('astro:page-load', initHomeFilters);
+  if (document.readyState !== 'loading') initHomeFilters();
+</script>
