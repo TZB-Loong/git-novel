@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatDate, sortByDateDesc } from '../../lib/date';
 import { collectTagCounts, groupByYear } from '../../lib/archive';
+import { estimateReadingMinutes } from '../../lib/reading';
 
 const notes = await getCollection('notes');
 const visible = notes.filter((n) => !n.data.draft || import.meta.env.DEV);
@@ -101,9 +102,12 @@ const monthDay = (date: Date) =>
             >
               <a class="entry-link" href={`${import.meta.env.BASE_URL}notes/${entry.id}/`}>
                 <span class="entry-number">{String(numbered.get(entry.id)).padStart(2, '0')}</span>
-                <time class="entry-date" datetime={entry.data.pubDate.toISOString()}>
-                  {monthDay(entry.data.pubDate)}
-                </time>
+                <span class="entry-date-col">
+                  <time class="entry-date" datetime={entry.data.pubDate.toISOString()}>
+                    {monthDay(entry.data.pubDate)}
+                  </time>
+                  <span class="entry-minutes">{estimateReadingMinutes(entry.body ?? '')} min</span>
+                </span>
                 <span class="entry-content">
                   <span class="entry-title">{entry.data.title}</span>
                   {entry.data.tags && entry.data.tags.length > 0 && (

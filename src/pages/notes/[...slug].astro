@@ -5,6 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import NoteCoverImage from '../../components/NoteCoverImage.astro';
 import { formatDate, prevNextByDate, sortByDateDesc } from '../../lib/date';
 import { estimateReadingMinutes } from '../../lib/reading';
+import { relatedByTags } from '../../lib/related';
 
 export async function getStaticPaths() {
   const notes = await getCollection('notes');
@@ -28,6 +29,7 @@ const sorted = sortByDateDesc(visible);
 const { prev, next } = prevNextByDate(sorted, entry.id);
 const noteNumber = sorted.findIndex((note) => note.id === entry.id) + 1;
 const readingMinutes = estimateReadingMinutes(entry.body ?? '');
+const related = relatedByTags(sorted, entry.id, 3);
 
 // Keep a raw module reference for the GLightbox target URL.
 const coverImages = import.meta.glob<{ default: import('astro/assets').ImageMetadata }>(
@@ -74,7 +76,7 @@ const baseURL = import.meta.env.BASE_URL;
       {entry.data.tags && entry.data.tags.length > 0 && (
         <div class="tag-list">
           {entry.data.tags.map((tag) => (
-            <span>#{tag}</span>
+            <a href={`${baseURL}notes/?tag=${encodeURIComponent(tag)}`}>#{tag}</a>
           ))}
         </div>
       )}
@@ -143,6 +145,30 @@ const baseURL = import.meta.env.BASE_URL;
         <span class="post-pager-empty" />
       )}
     </nav>
+
+    {related.length > 0 && (
+      <section class="related-section" aria-label="相关笔记">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Related notes</span>
+            <h2>相关笔记</h2>
+          </div>
+        </div>
+        <ol class="related-list">
+          {related.map((item) => (
+            <li class="related-item">
+              <a href={`${baseURL}notes/${item.id}/`}>
+                <span class="related-meta">
+                  {formatDate(item.data.pubDate)} · {estimateReadingMinutes(item.body ?? '')} min
+                </span>
+                <span class="related-title">{item.data.title}</span>
+                <span class="related-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
   </article>
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css" />
