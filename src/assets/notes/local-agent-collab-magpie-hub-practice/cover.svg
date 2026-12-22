@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05080e"/>
+      <stop offset="52%" stop-color="#0a121d"/>
+      <stop offset="100%" stop-color="#05070c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="34%" r="46%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="55%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#152132" stroke-width="1" opacity="0.72"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="42" y="42" width="1116" height="546" rx="20" fill="none" stroke="#1e2d42" stroke-width="2" stroke-dasharray="10,7"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">
+    <rect x="84" y="78" width="356" height="36" rx="8" fill="#0b1622" stroke="#264b47"/>
+    <circle cx="106" cy="96" r="6" fill="#34d399"/>
+    <text x="122" y="101" font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="13" font-weight="700" fill="#9fb5c4" letter-spacing="2">FIELD PRACTICE · MAGPIE HUB</text>
+
+    <text x="84" y="198" font-size="58" font-weight="800" fill="#eef2f6" letter-spacing="-1">一个底座，十个 Agent</text>
+    <text x="84" y="286" font-size="68" font-weight="800" fill="url(#titleGrad)" letter-spacing="-2">Magpie 协同实战</text>
+    <text x="84" y="340" font-size="22" font-weight="500" fill="#cbd5e1">MCP Hub · Skill Router · run_code · 共享向量记忆</text>
+    <text x="84" y="372" font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="14" fill="#7c93aa">10 AGENTS · 8 SUB-SERVERS · 194 SKILLS · PGVECTOR 1024D</text>
+
+    <g transform="translate(84, 424)">
+      <rect x="0" y="0" width="212" height="106" rx="14" fill="#0b121e" stroke="#26374b"/>
+      <text x="22" y="54" font-family="JetBrains Mono, SF Mono, monospace" font-size="38" font-weight="800" fill="#34d399">-97.7%</text>
+      <text x="22" y="84" font-size="15" fill="#9fb0c2">MCP 首屏描述体积</text>
+
+      <rect x="232" y="0" width="212" height="106" rx="14" fill="#0b121e" stroke="#26374b"/>
+      <text x="254" y="54" font-family="JetBrains Mono, SF Mono, monospace" font-size="38" font-weight="800" fill="#38bdf8">-95.8%</text>
+      <text x="254" y="84" font-size="15" fill="#9fb0c2">技能索引折叠压降</text>
+
+      <rect x="464" y="0" width="212" height="106" rx="14" fill="#0b121e" stroke="#26374b"/>
+      <text x="486" y="54" font-family="JetBrains Mono, SF Mono, monospace" font-size="38" font-weight="800" fill="#fb923c">1024d</text>
+      <text x="486" y="84" font-size="15" fill="#9fb0c2">共享向量记忆（bge-m3）</text>
+    </g>
+
+    <g transform="translate(840, 134)">
+      <rect x="0" y="0" width="276" height="310" rx="18" fill="#08101a" stroke="#23374f" stroke-width="1.5"/>
+      <text x="138" y="38" font-family="JetBrains Mono, SF Mono, monospace" font-size="13" font-weight="700" fill="#7c93aa" text-anchor="middle" letter-spacing="2">LOCAL HUB TOPOLOGY</text>
+
+      <g font-family="JetBrains Mono, SF Mono, monospace" font-size="11" fill="#cbd5e1" text-anchor="middle">
+        <rect x="24" y="62" width="68" height="32" rx="8" fill="#101b2b" stroke="#2a435f"/>
+        <text x="58" y="82">Claude</text>
+        <rect x="104" y="62" width="68" height="32" rx="8" fill="#101b2b" stroke="#2a435f"/>
+        <text x="138" y="82">Codex</text>
+        <rect x="184" y="62" width="68" height="32" rx="8" fill="#101b2b" stroke="#2a435f"/>
+        <text x="218" y="82">Gemini</text>
+      </g>
+
+      <line x1="58" y1="94" x2="112" y2="142" stroke="#34d399" stroke-width="1.6" opacity="0.7"/>
+      <line x1="138" y1="94" x2="138" y2="142" stroke="#34d399" stroke-width="1.6" opacity="0.7"/>
+      <line x1="218" y1="94" x2="164" y2="142" stroke="#34d399" stroke-width="1.6" opacity="0.7"/>
+
+      <rect x="40" y="142" width="196" height="58" rx="12" fill="#0d2224" stroke="#34d399" stroke-width="2"/>
+      <text x="138" y="169" font-family="JetBrains Mono, SF Mono, monospace" font-size="14" font-weight="800" fill="#6ee7b7" text-anchor="middle">MAGPIE HUB</text>
+      <text x="138" y="188" font-size="11" fill="#9fb5c4" text-anchor="middle">MCP · Skill Router · Gateway</text>
+
+      <line x1="90" y1="200" x2="62" y2="236" stroke="#38bdf8" stroke-width="1.5" opacity="0.75"/>
+      <line x1="138" y1="200" x2="138" y2="236" stroke="#fb923c" stroke-width="1.5" opacity="0.75"/>
+      <line x1="186" y1="200" x2="214" y2="236" stroke="#34d399" stroke-width="1.5" opacity="0.75"/>
+
+      <g font-family="JetBrains Mono, SF Mono, monospace" font-size="10.5" text-anchor="middle">
+        <rect x="18" y="236" width="76" height="44" rx="9" fill="#0e1928" stroke="#2a4866"/>
+        <text x="56" y="256" fill="#7dd3fc">run_code</text>
+        <text x="56" y="271" fill="#6f879d">100 calls</text>
+
+        <rect x="100" y="236" width="76" height="44" rx="9" fill="#171620" stroke="#5b3b24"/>
+        <text x="138" y="256" fill="#fdba74">Decide</text>
+        <text x="138" y="271" fill="#8b7d72">闭集打分</text>
+
+        <rect x="182" y="236" width="76" height="44" rx="9" fill="#0d1e1b" stroke="#255447"/>
+        <text x="220" y="256" fill="#6ee7b7">Memory</text>
+        <text x="220" y="271" fill="#6f968b">pgvector</text>
+      </g>
+    </g>
+
+    <text x="1116" y="550" font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="15" fill="#fb923c" text-anchor="end">LOCAL-FIRST · 2026.12</text>
+  </g>
+</svg>

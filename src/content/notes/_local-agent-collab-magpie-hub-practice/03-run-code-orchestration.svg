@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="390" viewBox="0 0 960 390">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="390" rx="18" fill="url(#bg3)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', sans-serif">
+    <text x="36" y="42" font-size="18" font-weight="700" fill="#eef2f6">多工具调用：传统往返 vs run_code 单步编排</text>
+    <text x="36" y="64" font-family="JetBrains Mono, SF Mono, monospace" font-size="12" fill="#7c93aa">KEEP INTERMEDIATE PAYLOADS OUT OF THE MODEL CONTEXT</text>
+
+    <!-- Left: Traditional -->
+    <g transform="translate(36, 92)">
+      <rect width="424" height="264" rx="14" fill="#14111a" stroke="#4f332c"/>
+      <text x="22" y="32" font-size="14" font-weight="700" fill="#fdba74">传统多轮工具往返（上下文滚雪球）</text>
+
+      <g font-family="JetBrains Mono, monospace" font-size="11.5">
+        <rect x="22" y="54" width="380" height="30" rx="7" fill="#231819"/><text x="36" y="73" fill="#e2e8f0">R1: Agent → all_schemas_tool → 完整返回进上下文</text>
+        <rect x="22" y="94" width="380" height="30" rx="7" fill="#231819"/><text x="36" y="113" fill="#e2e8f0">R2: Agent → query_tool #1 → 原始行全部进上下文</text>
+        <rect x="22" y="134" width="380" height="30" rx="7" fill="#231819"/><text x="36" y="153" fill="#e2e8f0">R3: Agent → query_tool #2 → 原始行全部进上下文</text>
+        <rect x="22" y="174" width="380" height="30" rx="7" fill="#231819"/><text x="36" y="193" fill="#e2e8f0">R4: Agent → decide_batch → 大 JSON 再进上下文</text>
+      </g>
+      <text x="22" y="238" font-size="12.5" font-weight="600" fill="#fb923c">后果：4+ 轮串行等待，历史 Token 每轮重复计费</text>
+    </g>
+
+    <!-- Right: run_code -->
+    <g transform="translate(500, 92)">
+      <rect width="424" height="264" rx="14" fill="#0b1a1b" stroke="#256355"/>
+      <text x="22" y="32" font-size="14" font-weight="700" fill="#6ee7b7">run_code 单步沙盒编排（1 轮收口）</text>
+
+      <rect x="22" y="54" width="380" height="114" rx="10" fill="#081316" stroke="#234e47"/>
+      <text x="36" y="78" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#7dd3fc">const [a, b] = await Promise.all([</text>
+      <text x="48" y="98" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#cbd5e1">tools.freebie_db__query_tool(...),</text>
+      <text x="48" y="118" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#cbd5e1">tools.admin_db__query_tool(...)</text>
+      <text x="36" y="138" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#7dd3fc">]);</text>
+      <text x="36" y="158" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#6ee7b7">return summarize(a, b); // 只回摘要</text>
+
+      <rect x="22" y="182" width="184" height="32" rx="8" fill="#102927"/><text x="114" y="202" font-size="11.5" fill="#a7f3d0" text-anchor="middle">硬护栏：无 fs / fetch / require</text>
+      <rect x="218" y="182" width="184" height="32" rx="8" fill="#102927"/><text x="310" y="202" font-size="11.5" fill="#a7f3d0" text-anchor="middle">≤100 次调用 · ≤610s</text>
+
+      <text x="22" y="242" font-size="12.5" font-weight="600" fill="#34d399">可加 save_as 直接固化成可复用技能</text>
+    </g>
+  </g>
+</svg>
