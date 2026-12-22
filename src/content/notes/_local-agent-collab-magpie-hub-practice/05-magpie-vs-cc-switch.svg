@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430">
+  <defs>
+    <linearGradient id="bg5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="430" rx="18" fill="url(#bg5)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', sans-serif">
+    <text x="36" y="42" font-size="18" font-weight="700" fill="#eef2f6">定位分层对比：CC-Switch（配置管理台）vs Magpie 协同底座（运行时控制平面）</text>
+    <text x="36" y="64" font-family="JetBrains Mono, SF Mono, monospace" font-size="12" fill="#7c93aa">CONFIG &amp; FAILOVER CONSOLE VS LAZY HUB + ORCHESTRATION + SHARED MEMORY</text>
+
+    <!-- Header Row -->
+    <g font-family="JetBrains Mono, SF Mono, monospace" font-size="11.5" font-weight="700">
+      <text x="56" y="102" fill="#7c93aa">能力层</text>
+      <text x="274" y="102" fill="#7dd3fc">CC-Switch（127.0.0.1:15721）</text>
+      <text x="614" y="102" fill="#6ee7b7">本机 Magpie 协同底座（127.0.0.1:3425）</text>
+    </g>
+
+    <!-- Rows -->
+    <g font-size="12.5">
+      <!-- Row 1 -->
+      <rect x="36" y="116" width="888" height="42" rx="9" fill="#0d1522" stroke="#1e2d42"/>
+      <text x="56" y="142" font-weight="600" fill="#eef2f6">核心重心</text>
+      <text x="274" y="142" fill="#cbd5e1">供应商切换 · OAuth · 熔断故障转移</text>
+      <text x="614" y="142" fill="#a7f3d0">工具/技能折叠 · 代码编排 · 跨端协同</text>
+
+      <!-- Row 2 -->
+      <rect x="36" y="166" width="888" height="42" rx="9" fill="#0a111c" stroke="#1a2638"/>
+      <text x="56" y="192" font-weight="600" fill="#eef2f6">MCP 分发</text>
+      <text x="274" y="192" fill="#cbd5e1">集中托管并同步配置到各 CLI</text>
+      <text x="614" y="192" fill="#a7f3d0">单 Hub 懒加载（首屏 2.0 KB，压降 97.7%）</text>
+
+      <!-- Row 3 -->
+      <rect x="36" y="216" width="888" height="42" rx="9" fill="#0d1522" stroke="#1e2d42"/>
+      <text x="56" y="242" font-weight="600" fill="#eef2f6">Skills 同步</text>
+      <text x="274" y="242" fill="#cbd5e1">中心仓库 + 软链同步（GitHub/ZIP 安装）</text>
+      <text x="614" y="242" fill="#a7f3d0">软链 + 折叠路由表（797 KB → 33.6 KB）</text>
+
+      <!-- Row 4 -->
+      <rect x="36" y="266" width="888" height="42" rx="9" fill="#0a111c" stroke="#1a2638"/>
+      <text x="56" y="292" font-weight="600" fill="#eef2f6">多工具编排</text>
+      <text x="274" y="292" fill="#94a3b8">无内置聚合沙盒（依赖客户端多轮往返）</text>
+      <text x="614" y="292" fill="#a7f3d0">run_code 纯 JS 沙盒（≤100 次 / 610s）</text>
+
+      <!-- Row 5 -->
+      <rect x="36" y="316" width="888" height="42" rx="9" fill="#0d1522" stroke="#1e2d42"/>
+      <text x="56" y="342" font-weight="600" fill="#eef2f6">决策与记忆</text>
+      <text x="274" y="342" fill="#94a3b8">不包含闭集决策与跨端向量记忆</text>
+      <text x="614" y="342" fill="#a7f3d0">gemini-decisions + pgvector（bge-m3 1024d）</text>
+    </g>
+
+    <!-- Bottom Warning Banner -->
+    <rect x="36" y="370" width="888" height="42" rx="10" fill="#1b1416" stroke="#6d3a2c"/>
+    <text x="480" y="395" font-size="12.5" font-weight="600" fill="#fdba74" text-anchor="middle">
+      避坑提醒：不要把 CC-Switch（15721）和 Magpie（3425）双层串联代理，协议转换叠加会放大 reasoning / 流式截断风险
+    </text>
+  </g>
+</svg>

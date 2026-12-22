@@ -2,11 +2,11 @@
 title: 十个本地 Agent 共用一个底座：Magpie Hub、技能路由与共享记忆实战
 pubDate: 2026-12-22
 cover: notes/local-agent-collab-magpie-hub-practice/cover.svg
-tags: [Magpie, 多 Agent, MCP, Skill Router, 共享记忆, 上下文管理, 工程实践, 一手实测]
+tags: [Magpie, CC-Switch, 多 Agent, MCP, Skill Router, 共享记忆, 上下文管理, 工程实践, 一手实测]
 draft: false
 ---
 
-> **核心导读**：当本机同时跑着 10 个 Coding Agent 和桌面终端时，真正的成本黑洞往往不是模型单价，而是**每家各抄一份 MCP 配置、几十份技能原文重复塞进上下文、以及各自为政的本地笔记**。这篇记录我本机在用的协同方案：用 **Magpie** 做统一控制平面，收束 **8 个 MCP 子服务、194 项技能库、代码编排器 `run_code`、闭集决策旁路**，再叠一层走本地嵌入网关的 **pgvector 共享长期记忆**。按磁盘真实体积核算：MCP 首屏工具描述压降 **97.7%**，单个路由目录的技能索引压降 **95.8%**——文末也把这套方案目前的硬限制和踩过的坑一次摊开。
+> **核心导读**：当本机同时跑着 10 个 Coding Agent 和桌面终端时，真正的成本黑洞往往不是模型单价，而是**每家各抄一份 MCP 配置、几十份技能原文重复塞进上下文、以及各自为政的本地笔记**。这篇记录我本机在用的协同方案：用 **Magpie** 做统一控制平面，收束 **8 个 MCP 子服务、194 项技能库、代码编排器 `run_code`、闭集决策旁路**，再叠一层走本地嵌入网关的 **pgvector 共享长期记忆**，并与同类桌面管理台 **CC-Switch** 做了清晰取舍对比。按磁盘真实体积核算：MCP 首屏工具描述压降 **97.7%**，单个路由目录的技能索引压降 **95.8%**——文末也把这套方案目前的硬限制和踩过的坑一次摊开。
 
 之前两篇分别拆过 [Magpie 的模型网关与隐私脱敏](/notes/magpie-gateway-local-coding-agents-routing-and-privacy/) 和 [Orca 的 Bot / Project 分工与成本闸门](/notes/orca-multi-agent-bot-project/)。但日常真正跑顺之后，中间还缺一层：**不同厂商的 Agent 怎么在不互相污染、不重复粘贴密钥的前提下，共享同一套工具、技能、判断闸门和长期记忆？**
 
@@ -215,7 +215,36 @@ AGENT_MEMORY_ENV=~/.config/agent-memory/env.<agent> \
 
 ---
 
-## 六、如果你想从零搭一套最小闭环
+## 六、和 CC-Switch 怎么比：配置管理台 vs 运行时协同底座
+
+一提到「多终端统一管配置、MCP、Skills 和本地代理」，很多人第一反应是 **CC-Switch**（Tauri + Rust 写的跨平台桌面工具，默认本地代理监听 `127.0.0.1:15721`）。它确实解决了一大半日常切换痛点，但两者发力的层级并不相同：
+
+![定位分层对比：CC-Switch vs Magpie 协同底座](./_local-agent-collab-magpie-hub-practice/05-magpie-vs-cc-switch.svg)
+
+| 对比维度 | CC-Switch | 本机 Magpie 协同底座 |
+|---|---|---|
+| **核心定位** | 多 CLI 配置切换中心（JSON/TOML/YAML 托管 + provider 预设 + OAuth） | 多 Agent 运行时控制平面（MCP Hub + 技能路由 + 网关 + 编排 + 记忆） |
+| **高可用与容错** | **强项**：内置自动故障转移（Failover）与熔断器（Circuit Breaker），主中转挂了切备用 | 侧重本地统一出口与模型路由，需按上游配置兜底 |
+| **MCP 分发方式** | 集中录入后同步写入各客户端配置（默认由客户端各自加载） | 代理成单个 Hub，首屏只露 `2.0 KB` `instructions.md`（60 工具压降 **97.7%**） |
+| **Skills 管理方式** | 中心仓库（支持 GitHub / ZIP 安装）+ 软链同步进各 CLI 目录 | 同样走软链，但多一层折叠路由表（46 项技能 `797.4 KB` → `33.6 KB`） |
+| **多工具执行编排** | 无内置聚合沙盒，连续查多工具仍走客户端多轮往返 | 内置 `run_code` 纯 JS 沙盒（`Promise.all` 并发，≤100 次 / 610s，可 `save_as`） |
+| **判断旁路与共享记忆** | 不包含闭集决策与跨 Agent 向量记忆 | 叠了 `gemini-decisions` 闭集打分 + `pgvector`（复用 `127.0.0.1:3425/v1/embeddings`） |
+
+### 协议转换层踩过的真坑：HTTP 200 不等于内容完整
+
+这里得补一条本站自己的实测教训。之前在 [Codex 推理中断排查](/notes/codex-tui-li-zhong-duan-pai-cha-responses-api-yu-chat-completions-zhi-jian-de-thinking-diu-shi/) 里，我们曾用 CC-Switch 本地代理把 Codex 的 Responses API 转成 Chat Completions 发往上游，结果日志里 **98% 的请求返回 HTTP 200**，但转换层静默丢掉了 `reasoning_content`，客户端收到的 `reasoning_tokens` 恒为 `0`，表现为「思考到一半没报错直接断掉」。
+
+这条教训对 **CC-Switch 和 Magpie 都成立**：只要链路里多了一层协议转换，回归验收就不能只看状态码是不是 `200`，必须盯住流式事件、thinking 字段和工具调用参数有没有被静默吞掉。
+
+### 怎么选，以及一条硬禁忌
+
+- **优先选 CC-Switch**：你主要在 Claude Code / Codex / Gemini CLI 这几家主流终端间来回切，最痛的是**手动改供应商配置、缺中转熔断故障转移、想用桌面 GUI 快速装 GitHub/ZIP 技能并同步**。
+- **优先上本机 Magpie 协同底座**：你同时维护 **5–10 个异构终端 + 几十上百个工具/技能**，开始被工具 Schema 税、多轮大 JSON 往返、跨 Agent 记不住上下文卡住。
+- **硬禁忌——不要双层串联本地代理**：避免搭出 `Agent → CC-Switch (15721) → Magpie (3425) → 上游` 这种嵌套转发。两层转换叠加不仅徒增延迟，出了流式截断或模型名映射报错时排查成本翻倍。本地代理出口只留一个，职责边界一次划清。
+
+---
+
+## 七、如果你想从零搭一套最小闭环
 
 不需要一次铺开 8 个子服务和 194 项技能，按下面 4 步就能先拿到 80% 收益：
 
