@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470">
+  <defs>
+    <linearGradient id="bgA" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="470" rx="18" fill="url(#bgA)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', sans-serif">
+    <text x="34" y="40" font-size="18" font-weight="700" fill="#eef2f6" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">14 个命令入口：10 个 harness 启动器 + 4 个运行组件</text>
+    <text x="34" y="62" font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="11.5" fill="#7c93aa">uv tool install · free_claude_code 6.16.15 · console_scripts 13 + gui_scripts 1</text>
+
+    <!-- Harness rows -->
+    <text x="34" y="94" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#38bdf8">HARNESS LAUNCHERS（10）</text>
+
+    <g font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="11.5">
+      <rect x="34" y="106" width="288" height="196" rx="12" fill="#0b1420" stroke="#22344d"/>
+      <g fill="#dbe6ef">
+        <text x="52" y="132">fcc-claude</text><text x="52" y="158">fcc-codex</text><text x="52" y="184">fcc-aider</text>
+        <text x="52" y="210">fcc-cline</text><text x="52" y="236">fcc-opencode</text><text x="52" y="262">fcc-grok</text>
+        <text x="52" y="288">fcc-hermes</text>
+      </g>
+      <g fill="#dbe6ef">
+        <text x="196" y="132">fcc-muse</text><text x="196" y="158">fcc-pi</text><text x="196" y="184">fcc-dsh</text>
+      </g>
+      <text x="196" y="212" font-size="10" fill="#5f7a8f" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">↑ 全部指向</text>
+      <text x="196" y="230" font-size="10" fill="#5f7a8f">cli/launchers/*.py</text>
+    </g>
+
+    <!-- Runtime components -->
+    <text x="346" y="94" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#6ee7b7">RUNTIME（4）</text>
+    <g font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="11.5">
+      <rect x="346" y="106" width="286" height="196" rx="12" fill="#0b1a17" stroke="#2b5c4e"/>
+      <text x="364" y="132" fill="#a7f3d0">fcc-server</text>
+      <text x="470" y="132" font-size="10" fill="#79a7a0" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">起 8082 本地代理</text>
+      <text x="364" y="158" fill="#a7f3d0">fcc-desktop</text>
+      <text x="470" y="158" font-size="10" fill="#79a7a0" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">GUI 入口 (gui_scripts)</text>
+      <text x="364" y="184" fill="#a7f3d0">fcc-doctor</text>
+      <text x="470" y="184" font-size="10" fill="#79a7a0" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">导出诊断 + 摘集成</text>
+      <text x="364" y="210" fill="#a7f3d0">fcc-update</text>
+      <text x="470" y="210" font-size="10" fill="#79a7a0" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">版本升级</text>
+      <text x="364" y="242" font-size="10" fill="#5f7a8f" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">↑ 后三个不碰模型调用</text>
+      <text x="364" y="262" font-size="10" fill="#5f7a8f" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">   只做进程与状态管理</text>
+    </g>
+
+    <!-- Count box -->
+    <g>
+      <rect x="650" y="106" width="276" height="196" rx="12" fill="#10131f" stroke="#2f3654"/>
+      <text x="670" y="136" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#93c5fd">入口账本</text>
+      <text x="670" y="170" font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="30" font-weight="800" fill="#6ee7b7">13 + 1</text>
+      <text x="670" y="196" font-size="12" fill="#9fb0c2" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">console_scripts 13 个</text>
+      <text x="670" y="218" font-size="12" fill="#9fb0c2" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">gui_scripts 1 个</text>
+      <text x="670" y="248" font-size="12" fill="#fb923c" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">私有入口 1 个：_fcc-update-check</text>
+      <text x="670" y="274" font-size="11.5" fill="#7c93aa" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">（下划线开头，不进 PATH 习惯用法）</text>
+    </g>
+
+    <!-- Bottom: what a launcher actually does -->
+    <rect x="34" y="320" width="892" height="118" rx="12" fill="#0d1522" stroke="#1e2d42"/>
+    <text x="52" y="344" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#e2e8f0">launch_harness() 的固定四拍（以 claude 为例）</text>
+    <g font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="11">
+      <rect x="52" y="356" width="196" height="60" rx="9" fill="#0b1a24" stroke="#2a435f"/>
+      <text x="68" y="378" fill="#7dd3fc" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">1. 探测 /health</text>
+      <text x="68" y="398" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">1.5s 超时，五态判定</text>
+
+      <rect x="262" y="356" width="196" height="60" rx="9" fill="#0b1a24" stroke="#2a435f"/>
+      <text x="278" y="378" fill="#7dd3fc" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">2. 锁 + 起进程</text>
+      <text x="278" y="398" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">30s 启动窗口，0.25s 轮询</text>
+
+      <rect x="472" y="356" width="196" height="60" rx="9" fill="#0b1a24" stroke="#2a435f"/>
+      <text x="488" y="378" fill="#7dd3fc" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">3. 注入环境变量</text>
+      <text x="488" y="398" fill="#8fa8bd">base_url + auth_token</text>
+
+      <rect x="682" y="356" width="226" height="60" rx="9" fill="#0b1a24" stroke="#2a435f"/>
+      <text x="698" y="378" fill="#7dd3fc" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">4. exec 原生二进制</text>
+      <text x="698" y="398" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">不改客户端配置文件</text>
+    </g>
+  </g>
+</svg>

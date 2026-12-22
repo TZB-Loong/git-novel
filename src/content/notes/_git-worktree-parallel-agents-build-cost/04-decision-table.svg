@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="490" viewBox="0 0 960 490">
+  <defs>
+    <linearGradient id="bgH" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="490" rx="18" fill="url(#bgH)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', sans-serif">
+    <text x="34" y="40" font-size="18" font-weight="700" fill="#eef2f6" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">该开 worktree 还是该开分支：一张判断表 + 冲突处置流程</text>
+    <text x="34" y="62" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11.5" fill="#7c93aa">判断依据只有三条：是否需要同时构建、是否需要同时改同一个文件、是否需要同时持有不同依赖版本</text>
+
+    <!-- decision table -->
+    <g font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="11">
+      <text x="34" y="92" fill="#7c93aa" font-weight="700" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">场景</text>
+      <text x="420" y="92" fill="#7c93aa" font-weight="700" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">选择</text>
+      <text x="600" y="92" fill="#7c93aa" font-weight="700" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">理由</text>
+      <line x1="34" y1="100" x2="926" y2="100" stroke="#24374d"/>
+
+      <rect x="28" y="106" width="904" height="40" rx="8" fill="#0d1522" stroke="#1b2b3f"/>
+      <text x="34" y="131" fill="#dbe6ef" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">两个 Agent 同时跑，各自要 build 验证</text>
+      <text x="420" y="131" fill="#a7f3d0">worktree</text>
+      <text x="600" y="131" fill="#9fb0c2" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">dist 目录冲突，同树会互相覆盖</text>
+
+      <rect x="28" y="152" width="904" height="40" rx="8" fill="#0d1522" stroke="#1b2b3f"/>
+      <text x="34" y="177" fill="#dbe6ef" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">只是切过去改几行，不同时构建</text>
+      <text x="420" y="177" fill="#93c5fd">branch + stash</text>
+      <text x="600" y="177" fill="#9fb0c2" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">省 237M 依赖，切换够快</text>
+
+      <rect x="28" y="198" width="904" height="40" rx="8" fill="#0d1522" stroke="#1b2b3f"/>
+      <text x="34" y="223" fill="#dbe6ef" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">两份改动要指向同一文件同一区域</text>
+      <text x="420" y="223" fill="#fdba74" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">别并行</text>
+      <text x="600" y="223" fill="#9fb0c2" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">worktree 不解决语义冲突，只推后它</text>
+
+      <rect x="28" y="244" width="904" height="40" rx="8" fill="#0d1522" stroke="#1b2b3f"/>
+      <text x="34" y="269" fill="#dbe6ef" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">一份要锁定的旧依赖、一份要升级</text>
+      <text x="420" y="269" fill="#a7f3d0">worktree</text>
+      <text x="600" y="269" fill="#9fb0c2" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">node_modules 天然隔离，不用切版本</text>
+
+      <rect x="28" y="290" width="904" height="40" rx="8" fill="#120f22" stroke="#4c3b7a"/>
+      <text x="34" y="315" fill="#c4b5fd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">一次性验证一个可疑提交</text>
+      <text x="420" y="315" fill="#c4b5fd">git worktree add --detach</text>
+      <text x="600" y="315" fill="#9fb0c2" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">不动主树的 index，验证完直接 remove</text>
+    </g>
+
+    <!-- commands -->
+    <rect x="34" y="344" width="436" height="128" rx="11" fill="#0d1522" stroke="#1e2d42"/>
+    <text x="52" y="368" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#e2e8f0">建立 / 清理</text>
+    <g font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="10.5" fill="#cbd5e1">
+      <text x="52" y="392">git worktree add -b feat-x ../wt-feat-x main</text>
+      <text x="52" y="412">cd ../wt-feat-x &amp;&amp; npm ci</text>
+      <text x="52" y="432">git worktree remove ../wt-feat-x</text>
+      <text x="52" y="452" fill="#fdba74" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">git worktree prune  # 清掉已删目录的残留</text>
+    </g>
+
+    <rect x="490" y="344" width="436" height="128" rx="11" fill="#1b1416" stroke="#6d3a2c"/>
+    <text x="508" y="368" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#fdba74">三个必踩的坑</text>
+    <g font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="10.5" fill="#e8c9a6">
+      <text x="508" y="392" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">① 同一分支不能在两棵树同时 checkout</text>
+      <text x="508" y="412" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">② 钩子在每树都跑，别把耗时脚本放 pre-commit</text>
+      <text x="508" y="432" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">③ .astro / dist 不在版本里，必须每树重建</text>
+      <text x="508" y="452" fill="#fdba74" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">④ remove 前先 commit，未提交改动会被拒绝删除</text>
+    </g>
+  </g>
+</svg>

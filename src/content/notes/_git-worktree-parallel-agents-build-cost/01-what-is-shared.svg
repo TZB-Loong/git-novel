@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470">
+  <defs>
+    <linearGradient id="bgE" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="470" rx="18" fill="url(#bgE)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', sans-serif">
+    <text x="34" y="40" font-size="18" font-weight="700" fill="#eef2f6" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">worktree 到底共享什么、不共享什么</text>
+    <text x="34" y="62" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11.5" fill="#7c93aa">git worktree list --porcelain 的真实输出对应到磁盘上的每一个目录</text>
+
+    <!-- left: shared -->
+    <rect x="34" y="82" width="430" height="222" rx="12" fill="#120f22" stroke="#4c3b7a"/>
+    <text x="52" y="108" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#c4b5fd">共享（都在主树的 .git 下）</text>
+    <g font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="11">
+      <text x="52" y="136" fill="#dbe6ef">.git/objects/</text>
+      <text x="230" y="136" fill="#8b7fb8" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">pack 501.63 MiB，两树读同一份</text>
+      <text x="52" y="162" fill="#dbe6ef">.git/refs/</text>
+      <text x="230" y="162" fill="#8b7fb8" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">分支引用，main 与 main-2 并列</text>
+      <text x="52" y="188" fill="#dbe6ef">.git/config</text>
+      <text x="230" y="188" fill="#8b7fb8" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">remote、user 配置一份</text>
+      <text x="52" y="214" fill="#dbe6ef">.git/hooks/</text>
+      <text x="230" y="214" fill="#8b7fb8" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">钩子脚本一份，两树都生效</text>
+      <text x="52" y="240" fill="#dbe6ef">.git/info/exclude</text>
+      <text x="230" y="240" fill="#8b7fb8" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">本地忽略规则一份</text>
+    </g>
+    <text x="52" y="278" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="10.5" fill="#fb923c">实测：git count-objects -vH → size-pack 501.63 MiB</text>
+
+    <!-- right: per-worktree -->
+    <rect x="496" y="82" width="430" height="222" rx="12" fill="#0d1524" stroke="#2d3a55"/>
+    <text x="514" y="108" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#7dd3fc">每棵独立（不共享）</text>
+    <g font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="11">
+      <text x="514" y="136" fill="#dbe6ef">HEAD / index</text>
+      <text x="692" y="136" fill="#7c93aa" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">各一份，互不干扰</text>
+      <text x="514" y="162" fill="#dbe6ef">.git/worktrees/&lt;id&gt;/</text>
+      <text x="726" y="162" fill="#7c93aa" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">实测 156K</text>
+      <text x="514" y="188" fill="#dbe6ef" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">工作区文件</text>
+      <text x="692" y="188" fill="#7c93aa" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">完整第二份源码</text>
+      <text x="514" y="214" fill="#dbe6ef">node_modules / dist</text>
+      <text x="692" y="214" fill="#fdba74" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">gitignore 掉，不跟着走</text>
+      <text x="514" y="240" fill="#dbe6ef" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">.astro / 构建缓存</text>
+      <text x="692" y="240" fill="#fdba74" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">冷启动重来一遍</text>
+    </g>
+    <text x="514" y="278" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="10.5" fill="#fb923c">实测：node_modules 282M / 237M，dist 98M</text>
+
+    <!-- bottom: command + output -->
+    <rect x="34" y="320" width="892" height="128" rx="12" fill="#0d1522" stroke="#1e2d42"/>
+    <text x="52" y="344" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#e2e8f0">实际输出（原样）</text>
+    <g font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="11" fill="#a7f3d0">
+      <text x="52" y="370">$ git worktree list --porcelain</text>
+      <text x="52" y="392" fill="#cbd5e1" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">worktree /Volumes/ssd/git-novel(主树)</text>
+      <text x="52" y="412" fill="#cbd5e1">HEAD c75de6f...   branch refs/heads/main</text>
+      <text x="52" y="432" fill="#cbd5e1">worktree ~/orca/workspaces/git-novel/main-2</text>
+      <text x="642" y="370" fill="#fdba74" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">分支不同：main / main-2</text>
+      <text x="642" y="392" fill="#fdba74" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">提交不同：c75de6f / 6d47a18</text>
+      <text x="642" y="414" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">同一对象库，两份索引</text>
+    </g>
+  </g>
+</svg>

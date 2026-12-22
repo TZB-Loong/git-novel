@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg1c" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05080e"/>
+      <stop offset="52%" stop-color="#09131f"/>
+      <stop offset="100%" stop-color="#05070c"/>
+    </linearGradient>
+    <radialGradient id="glow1c" cx="76%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="title1c" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="52%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#93c5fd"/>
+    </linearGradient>
+    <pattern id="grid1c" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#132030" stroke-width="1" opacity="0.7"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg1c)"/>
+  <rect width="1200" height="630" fill="url(#grid1c)"/>
+  <rect width="1200" height="630" fill="url(#glow1c)"/>
+  <rect x="42" y="42" width="1116" height="546" rx="20" fill="none" stroke="#1e2d42" stroke-width="2" stroke-dasharray="10,7"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">
+    <rect x="84" y="78" width="392" height="36" rx="8" fill="#0b1622" stroke="#25455e"/>
+    <circle cx="106" cy="96" r="6" fill="#38bdf8"/>
+    <text x="122" y="101" font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="13" font-weight="700" fill="#9fb5c4" letter-spacing="2">FIELD MEASUREMENT · LOCAL PROXY</text>
+
+    <text x="84" y="196" font-size="56" font-weight="800" fill="#eef2f6" letter-spacing="-1" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">十四个入口，一个端口</text>
+    <text x="84" y="272" font-size="62" font-weight="800" fill="url(#title1c)" letter-spacing="-2" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">本地 CLI 代理家族实测</text>
+    <text x="84" y="326" font-size="21" font-weight="500" fill="#cbd5e1" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">环境变量接管 · 协议转换 · 流式续接 · 20 家上游供应商</text>
+    <text x="84" y="358" font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="14" fill="#7c93aa">14 ENTRYPOINTS · 20 PROVIDERS · PORT 8082 · PYTHON 3.14</text>
+
+    <g transform="translate(84, 410)">
+      <rect x="0" y="0" width="212" height="108" rx="14" fill="#0b121e" stroke="#26374b"/>
+      <text x="22" y="56" font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="38" font-weight="800" fill="#6ee7b7">14</text>
+      <text x="22" y="86" font-size="15" fill="#9fb0c2" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">命令入口 / 单机一套</text>
+
+      <rect x="232" y="0" width="212" height="108" rx="14" fill="#0b121e" stroke="#26374b"/>
+      <text x="254" y="56" font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="38" font-weight="800" fill="#38bdf8">20</text>
+      <text x="254" y="86" font-size="15" fill="#9fb0c2" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">上游供应商后端</text>
+
+      <rect x="464" y="0" width="212" height="108" rx="14" fill="#0b121e" stroke="#26374b"/>
+      <text x="486" y="56" font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="38" font-weight="800" fill="#fb923c">1.5s</text>
+      <text x="486" y="86" font-size="15" fill="#9fb0c2" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">/health 预检超时</text>
+    </g>
+
+    <g transform="translate(836, 122)">
+      <rect x="0" y="0" width="282" height="336" rx="18" fill="#08101a" stroke="#23374f" stroke-width="1.5"/>
+      <text x="141" y="36" font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="12" font-weight="700" fill="#7c93aa" text-anchor="middle" letter-spacing="2">ONE SOCKET, MANY CLIENTS</text>
+
+      <g font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="11" fill="#cbd5e1" text-anchor="middle">
+        <rect x="22" y="56" width="74" height="26" rx="7" fill="#101b2b" stroke="#2a435f"/><text x="59" y="74">claude</text>
+        <rect x="104" y="56" width="74" height="26" rx="7" fill="#101b2b" stroke="#2a435f"/><text x="141" y="74">codex</text>
+        <rect x="186" y="56" width="74" height="26" rx="7" fill="#101b2b" stroke="#2a435f"/><text x="223" y="74">aider</text>
+        <rect x="22" y="88" width="74" height="26" rx="7" fill="#101b2b" stroke="#2a435f"/><text x="59" y="106">gemini</text>
+        <rect x="104" y="88" width="74" height="26" rx="7" fill="#101b2b" stroke="#2a435f"/><text x="141" y="106">cline</text>
+        <rect x="186" y="88" width="74" height="26" rx="7" fill="#101b2b" stroke="#2a435f"/><text x="223" y="106">opencode</text>
+      </g>
+
+      <path d="M 141 116 L 141 150" stroke="#38bdf8" stroke-width="2"/>
+      <polygon points="135,146 147,146 141,154" fill="#38bdf8"/>
+
+      <rect x="42" y="158" width="198" height="52" rx="11" fill="#0c2130" stroke="#38bdf8" stroke-width="1.4"/>
+      <text x="141" y="180" font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="12" font-weight="700" fill="#7dd3fc" text-anchor="middle">127.0.0.1:8082</text>
+      <text x="141" y="198" font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="10" fill="#79a7c4" text-anchor="middle">admin · /health · /v1</text>
+
+      <path d="M 141 210 L 141 244" stroke="#6ee7b7" stroke-width="2"/>
+      <polygon points="135,240 147,240 141,248" fill="#6ee7b7"/>
+
+      <g font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="10.5" fill="#cbd5e1" text-anchor="middle">
+        <rect x="22" y="252" width="74" height="24" rx="6" fill="#0d231f" stroke="#2b5c4e"/><text x="59" y="268">anthropic</text>
+        <rect x="104" y="252" width="74" height="24" rx="6" fill="#0d231f" stroke="#2b5c4e"/><text x="141" y="268">openai</text>
+        <rect x="186" y="252" width="74" height="24" rx="6" fill="#0d231f" stroke="#2b5c4e"/><text x="223" y="268">gemini</text>
+        <rect x="22" y="282" width="74" height="24" rx="6" fill="#0d231f" stroke="#2b5c4e"/><text x="59" y="298">deepseek</text>
+        <rect x="104" y="282" width="118" height="24" rx="6" fill="#0d231f" stroke="#2b5c4e"/><text x="163" y="298">openrouter +12</text>
+      </g>
+      <text x="141" y="326" font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="9.5" fill="#5f7a8f" text-anchor="middle">env-injected base_url, no config rewrite</text>
+    </g>
+  </g>
+</svg>

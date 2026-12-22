@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460">
+  <defs>
+    <linearGradient id="bgK" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bgK)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', sans-serif">
+    <text x="34" y="40" font-size="18" font-weight="700" fill="#eef2f6" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">构建成本与磁盘占用：谁在写入时付费，谁在查询时付费</text>
+    <text x="34" y="62" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11.5" fill="#7c93aa">同一批向量，三种后端的写入耗时与落盘体积</text>
+
+    <!-- build table -->
+    <text x="34" y="94" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#7c93aa">写入耗时</text>
+    <g font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="11">
+      <text x="34" y="120" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">规模</text>
+      <text x="140" y="120" fill="#fb923c">sqlite-vec</text>
+      <text x="286" y="120" fill="#c084fc">BLOB</text>
+      <text x="420" y="120" fill="#34d399">NumPy</text>
+      <line x1="34" y1="128" x2="520" y2="128" stroke="#24374d"/>
+
+      <text x="34" y="152" fill="#cbd5e1">1k</text>
+      <text x="140" y="152" fill="#fdba74">118ms</text>
+      <text x="286" y="152" fill="#d8b4fe">6ms</text>
+      <text x="420" y="152" fill="#6ee7b7">0ms</text>
+
+      <text x="34" y="176" fill="#cbd5e1">10k</text>
+      <text x="140" y="176" fill="#fdba74">1,098ms</text>
+      <text x="286" y="176" fill="#d8b4fe">51ms</text>
+      <text x="420" y="176" fill="#6ee7b7">0ms</text>
+
+      <text x="34" y="200" fill="#cbd5e1">50k</text>
+      <text x="140" y="200" fill="#fdba74">5,448ms</text>
+      <text x="286" y="200" fill="#d8b4fe">268ms</text>
+      <text x="420" y="200" fill="#6ee7b7">0ms</text>
+    </g>
+
+    <!-- disk table -->
+    <text x="560" y="94" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#7c93aa">落盘体积（理想值 = n × 1024 × 4B）</text>
+    <g font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="11">
+      <text x="560" y="120" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">规模 / 理想</text>
+      <text x="700" y="120" fill="#fb923c">vec0</text>
+      <text x="780" y="120" fill="#c084fc">BLOB</text>
+      <text x="862" y="120" fill="#34d399">numpy</text>
+      <line x1="560" y1="128" x2="926" y2="128" stroke="#24374d"/>
+
+      <text x="560" y="152" fill="#cbd5e1">1k / 3.9M</text>
+      <text x="700" y="152" fill="#fdba74">4.1M</text>
+      <text x="780" y="152" fill="#d8b4fe">4.4M</text>
+      <text x="862" y="152" fill="#6ee7b7">3.9M</text>
+
+      <text x="560" y="176" fill="#cbd5e1">10k / 39.1M</text>
+      <text x="700" y="176" fill="#fdba74">40.3M</text>
+      <text x="780" y="176" fill="#d8b4fe">44.0M</text>
+      <text x="862" y="176" fill="#6ee7b7">39.1M</text>
+
+      <text x="560" y="200" fill="#cbd5e1">50k / 195M</text>
+      <text x="700" y="200" fill="#fdba74">197.3M</text>
+      <text x="780" y="200" fill="#d8b4fe">219.8M</text>
+      <text x="862" y="200" fill="#6ee7b7">195.3M</text>
+    </g>
+
+    <!-- insight: write vs read tradeoff -->
+    <rect x="34" y="226" width="892" height="96" rx="11" fill="#0d1522" stroke="#1e2d42"/>
+    <text x="52" y="252" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#e2e8f0">读写不是对称的：这是一道预付与后付的选择题</text>
+    <g font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="11" fill="#9fb0c2">
+      <text x="52" y="276" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">sqlite-vec 在写入时付 5.4s，查询时还要付 28ms —— 两头都贵，因为它既做持久化又做精确扫描。</text>
+      <text x="52" y="298" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">BLOB 写入最便宜（268ms），但把数学丢进 Python 循环，查询 P95 直接 103ms。</text>
+      <text x="52" y="318" fill="#6ee7b7" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">NumPy 零写入成本、零磁盘，代价是全部内存 + 进程生命周期绑定。</text>
+    </g>
+
+    <!-- recall row -->
+    <rect x="34" y="338" width="892" height="96" rx="11" fill="#0b1a17" stroke="#2b5c4e"/>
+    <text x="52" y="364" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#a7f3d0">Recall@10：三个后端全部 1.0000</text>
+    <g font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="11" fill="#c8ded6">
+      <text x="52" y="388" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">原因很简单：三家都在做精确最近邻，没有一家用近似索引。召回率相同意味着这道题的分野不在"准不准"，</text>
+      <text x="52" y="410" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">而在"能不能持久化、能不能和关系数据一起查、内存放不放得下"。</text>
+      <text x="52" y="428" fill="#fdba74" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">想靠换存储后端提升召回是徒劳的；召回要靠更好的嵌入模型。</text>
+    </g>
+  </g>
+</svg>

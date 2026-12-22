@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="450" viewBox="0 0 960 450">
+  <defs>
+    <linearGradient id="bgI" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="450" rx="18" fill="url(#bgI)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', sans-serif">
+    <text x="34" y="40" font-size="18" font-weight="700" fill="#eef2f6" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">三个后端的真实形态：同一批向量，三种存放方式</text>
+    <text x="34" y="62" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11.5" fill="#7c93aa">1024 维 float32 · 单位向量 · 三种后端都做 exact KNN，没有一家在这里上 ANN 索引</text>
+
+    <!-- backend 1 -->
+    <rect x="34" y="84" width="286" height="240" rx="12" fill="#101720" stroke="#2f3d4c"/>
+    <text x="52" y="110" font-family="JetBrains Mono, 'PingFang SC', monospace" font-size="11" font-weight="700" fill="#fb923c">① sqlite-vec vec0</text>
+    <g font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="10.5" fill="#cbd5e1">
+      <text x="52" y="136">CREATE VIRTUAL TABLE v USING</text>
+      <text x="52" y="152">  vec0(id INTEGER PRIMARY KEY,</text>
+      <text x="52" y="168">       emb float[1024])</text>
+      <text x="52" y="198" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">查询：</text>
+      <text x="52" y="216" fill="#a7f3d0">WHERE emb MATCH ? AND k = 10</text>
+      <text x="52" y="246" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">路径：SQL 解析 → 绑定 blob</text>
+      <text x="52" y="264" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">→ 逐行反序列化 → 点积</text>
+      <text x="52" y="296" fill="#fdba74" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">磁盘 +4%（196→197MB）</text>
+      <text x="52" y="314" fill="#fdba74" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">建表 5.4s @ 50k</text>
+    </g>
+
+    <!-- backend 2 -->
+    <rect x="336" y="84" width="286" height="240" rx="12" fill="#0d1a17" stroke="#2b5c4e"/>
+    <text x="354" y="110" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#34d399">② NumPy 常驻内存</text>
+    <g font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="10.5" fill="#cbd5e1">
+      <text x="354" y="136">vecs = np.ndarray(n, 1024,</text>
+      <text x="354" y="152">                  dtype=float32)</text>
+      <text x="354" y="182" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">查询：</text>
+      <text x="354" y="200" fill="#a7f3d0">sims = vecs @ q</text>
+      <text x="354" y="218" fill="#a7f3d0">idx = argpartition(-sims, 10)</text>
+      <text x="354" y="248" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">路径：一次 BLAS 矩阵向量乘</text>
+      <text x="354" y="266" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">→ 局部选择 → 排序</text>
+      <text x="354" y="298" fill="#34d399" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">零构建 · 零磁盘 · 最快</text>
+      <text x="354" y="316" fill="#fdba74" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">但进程退出就没了</text>
+    </g>
+
+    <!-- backend 3 -->
+    <rect x="638" y="84" width="286" height="240" rx="12" fill="#141018" stroke="#4a3a52"/>
+    <text x="656" y="110" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#c084fc">③ SQLite BLOB + 全表扫</text>
+    <g font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="10.5" fill="#cbd5e1">
+      <text x="656" y="136">CREATE TABLE v(</text>
+      <text x="656" y="152">  id INTEGER PRIMARY KEY,</text>
+      <text x="656" y="168">  emb BLOB)</text>
+      <text x="656" y="198" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">查询：</text>
+      <text x="656" y="216" fill="#e9d5ff">SELECT id, emb FROM v</text>
+      <text x="656" y="234" fill="#e9d5ff" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">→ np.frombuffer 逐条点积</text>
+      <text x="656" y="264" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">路径：Python 循环里做数学</text>
+      <text x="656" y="296" fill="#fdba74" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">磁盘 +12.6%（196→220MB）</text>
+      <text x="656" y="314" fill="#fdba74">P95 103ms @ 50k</text>
+    </g>
+
+    <!-- bottom -->
+    <rect x="34" y="340" width="890" height="92" rx="11" fill="#0d1522" stroke="#1e2d42"/>
+    <text x="52" y="366" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#e2e8f0">这份测试测的是什么、不测什么</text>
+    <g font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="11" fill="#9fb0c2">
+      <text x="52" y="390" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">测：存储层的检索常数、构建成本、磁盘膨胀——嵌入用确定性伪随机单位向量，语义质量不参与。</text>
+      <text x="52" y="412" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">不测：真实文本的嵌入耗时、ANN 索引（三者都未启用）、并发写入、事务吞吐。</text>
+    </g>
+  </g>
+</svg>

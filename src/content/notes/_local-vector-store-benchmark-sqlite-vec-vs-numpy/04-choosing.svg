@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+  <defs>
+    <linearGradient id="bgL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="480" rx="18" fill="url(#bgL)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', sans-serif">
+    <text x="34" y="40" font-size="18" font-weight="700" fill="#eef2f6" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">选型：按数据量与生命周期决定，不按"哪个快"</text>
+    <text x="34" y="62" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11.5" fill="#7c93aa">三条判据：条目数、是否需要跨进程/重启后仍在、是否需要与关系数据做联合过滤</text>
+
+    <!-- decision flow -->
+    <g>
+      <rect x="34" y="84" width="240" height="62" rx="11" fill="#101720" stroke="#2f3d4c"/>
+      <text x="154" y="110" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11.5" fill="#dbe6ef" text-anchor="middle">需要重启后还在吗？</text>
+      <text x="154" y="132" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="10" fill="#7c93aa" text-anchor="middle">（跨进程 / 跨会话共享）</text>
+
+      <path d="M 276 115 L 306 115" stroke="#34d399" stroke-width="2"/><polygon points="302,109 302,121 310,115" fill="#34d399"/>
+      <text x="290" y="106" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="10" fill="#6ee7b7" text-anchor="middle">是</text>
+
+      <rect x="312" y="84" width="240" height="62" rx="11" fill="#101720" stroke="#2f3d4c"/>
+      <text x="432" y="110" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11.5" fill="#dbe6ef" text-anchor="middle">&lt; 50 万条？</text>
+      <text x="432" y="132" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="10" fill="#7c93aa" text-anchor="middle">（1024 维约 2GB 内存）</text>
+
+      <path d="M 554 115 L 584 115" stroke="#34d399" stroke-width="2"/><polygon points="580,109 580,121 588,115" fill="#34d399"/>
+      <rect x="590" y="84" width="326" height="62" rx="11" fill="#0b1a17" stroke="#2b5c4e"/>
+      <text x="606" y="110" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11.5" fill="#a7f3d0">sqlite-vec：单文件、无服务、可 join</text>
+      <text x="606" y="132" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="10" fill="#79a7a0">查询 28ms 换来的是一份能备份的文件</text>
+
+      <!-- branch no -->
+      <path d="M 154 148 L 154 186" stroke="#fb923c" stroke-width="2"/><polygon points="148,182 160,182 154,190" fill="#fb923c"/>
+      <text x="166" y="176" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="10" fill="#fdba74">否</text>
+      <rect x="34" y="192" width="420" height="62" rx="11" fill="#0b1a17" stroke="#2b5c4e"/>
+      <text x="50" y="218" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11.5" fill="#a7f3d0">NumPy 常驻内存：进程内检索最快</text>
+      <text x="50" y="240" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="10" fill="#79a7a0">50k 只要 1.48ms，200MB 内存，零依赖</text>
+
+      <!-- branch: > 500k -->
+      <path d="M 432 148 L 432 186" stroke="#fb923c" stroke-width="2"/><polygon points="426,182 438,182 432,190" fill="#fb923c"/>
+      <text x="444" y="176" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="10" fill="#fdba74">&gt; 50 万条</text>
+      <rect x="476" y="192" width="440" height="62" rx="11" fill="#1b1416" stroke="#6d3a2c"/>
+      <text x="492" y="218" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11.5" fill="#fdba74">都别用：上带 ANN 索引的引擎</text>
+      <text x="492" y="240" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="10" fill="#e8c9a6">HNSW / IVF 系列；精确扫描在百万级不再现实</text>
+    </g>
+
+    <!-- when blob -->
+    <rect x="34" y="272" width="892" height="88" rx="11" fill="#141018" stroke="#4a3a52"/>
+    <text x="52" y="296" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#d8b4fe">BLOB 方案在什么情况下仍然合理</text>
+    <g font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="11" fill="#c4b5fd">
+      <text x="52" y="320" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">写入极频繁（每秒数十次 upsert）且查询很少：268ms 建 5 万条 vs vec0 的 5.4s，差 20 倍。</text>
+      <text x="52" y="342" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">只需要把向量和业务行放在同一张表里做事务，不追求检索延迟。</text>
+    </g>
+
+    <!-- recommendation -->
+    <rect x="34" y="374" width="892" height="88" rx="11" fill="#0d1522" stroke="#1e2d42"/>
+    <text x="52" y="398" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#e2e8f0">本机笔记库规模下的结论（76 篇笔记 → 数千个 chunk）</text>
+    <g font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="11" fill="#9fb0c2">
+      <text x="52" y="422" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">这个规模连 1k 档都够不到：NumPy 0.02ms 与 sqlite-vec 0.53ms 的差别没有意义，选谁取决于你要不要持久化。</text>
+      <text x="52" y="444" fill="#6ee7b7" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">真正值得花的力气在嵌入模型与 chunk 切分上，不在存储引擎上。</text>
+    </g>
+  </g>
+</svg>

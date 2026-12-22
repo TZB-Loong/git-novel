@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg2c" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06080f"/>
+      <stop offset="52%" stop-color="#0b0f1d"/>
+      <stop offset="100%" stop-color="#05070c"/>
+    </linearGradient>
+    <radialGradient id="glow2c" cx="74%" cy="30%" r="46%">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="title2c" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#93c5fd"/>
+      <stop offset="52%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#f0abfc"/>
+    </linearGradient>
+    <pattern id="grid2c" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#141a2c" stroke-width="1" opacity="0.7"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg2c)"/>
+  <rect width="1200" height="630" fill="url(#grid2c)"/>
+  <rect width="1200" height="630" fill="url(#glow2c)"/>
+  <rect x="42" y="42" width="1116" height="546" rx="20" fill="none" stroke="#232a44" stroke-width="2" stroke-dasharray="10,7"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">
+    <rect x="84" y="78" width="392" height="36" rx="8" fill="#0c101f" stroke="#383f66"/>
+    <circle cx="106" cy="96" r="6" fill="#a78bfa"/>
+    <text x="122" y="101" font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="13" font-weight="700" fill="#a9b4cf" letter-spacing="2">GIT PLUMBING · PARALLEL AGENTS</text>
+
+    <text x="84" y="196" font-size="56" font-weight="800" fill="#eef2f6" letter-spacing="-1" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">两棵树并行跑 Agent</text>
+    <text x="84" y="272" font-size="60" font-weight="800" fill="url(#title2c)" letter-spacing="-2" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">worktree 的真实成本账</text>
+    <text x="84" y="326" font-size="21" font-weight="500" fill="#cbd5e1" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">共享 501 MiB 对象库 · 每棵树一份依赖 · 12 核并行实测</text>
+    <text x="84" y="358" font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="14" fill="#7c93aa">.GIT/WORKTREES = 156K · NODE_MODULES ×2 · BUILD 2.4s vs 1.9s</text>
+
+    <g transform="translate(84, 410)">
+      <rect x="0" y="0" width="212" height="108" rx="14" fill="#0c101c" stroke="#2c3450"/>
+      <text x="22" y="56" font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="36" font-weight="800" fill="#a78bfa">156K</text>
+      <text x="22" y="86" font-size="15" fill="#9fb0c2" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">第二棵树的元数据</text>
+
+      <rect x="232" y="0" width="212" height="108" rx="14" fill="#0c101c" stroke="#2c3450"/>
+      <text x="254" y="56" font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="36" font-weight="800" fill="#38bdf8">501 MiB</text>
+      <text x="254" y="86" font-size="15" fill="#9fb0c2" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">共享对象库</text>
+
+      <rect x="464" y="0" width="212" height="108" rx="14" fill="#0c101c" stroke="#2c3450"/>
+      <text x="486" y="56" font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="36" font-weight="800" fill="#f0abfc">282M</text>
+      <text x="486" y="86" font-size="15" fill="#9fb0c2" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">每树 node_modules</text>
+    </g>
+
+    <g transform="translate(836, 122)">
+      <rect x="0" y="0" width="282" height="336" rx="18" fill="#090c16" stroke="#262d48" stroke-width="1.5"/>
+      <text x="141" y="36" font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="12" font-weight="700" fill="#7b87a8" text-anchor="middle" letter-spacing="2">ONE OBJECT DB, N WORKTREES</text>
+
+      <rect x="30" y="58" width="222" height="56" rx="10" fill="#130f24" stroke="#4c3b7a"/>
+      <text x="141" y="82" font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="12" fill="#c4b5fd" text-anchor="middle">.git/objects</text>
+      <text x="141" y="100" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="10" fill="#8b7fb8" text-anchor="middle">pack 501 MiB · 只存一份</text>
+
+      <g stroke="#6d5aa8" stroke-width="1.6">
+        <line x1="86" y1="114" x2="86" y2="150"/>
+        <line x1="196" y1="114" x2="196" y2="150"/>
+      </g>
+
+      <rect x="22" y="152" width="120" height="58" rx="9" fill="#0d1524" stroke="#2d3a55"/>
+      <text x="82" y="174" font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="11" fill="#dbe6ef" text-anchor="middle">tree A</text>
+      <text x="82" y="194" font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="9.5" fill="#7c93aa" text-anchor="middle">main</text>
+
+      <rect x="152" y="152" width="120" height="58" rx="9" fill="#0d1524" stroke="#2d3a55"/>
+      <text x="212" y="174" font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="11" fill="#dbe6ef" text-anchor="middle">tree B</text>
+      <text x="212" y="194" font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="9.5" fill="#7c93aa" text-anchor="middle">main-2</text>
+
+      <g font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="9.5" fill="#a5b0c6" text-anchor="middle">
+        <rect x="22" y="222" width="120" height="24" rx="6" fill="#181326" stroke="#453768"/><text x="82" y="238">node_modules</text>
+        <rect x="152" y="222" width="120" height="24" rx="6" fill="#181326" stroke="#453768"/><text x="212" y="238">node_modules</text>
+        <rect x="22" y="252" width="120" height="24" rx="6" fill="#181326" stroke="#453768"/><text x="82" y="268">dist 98M</text>
+        <rect x="152" y="252" width="120" height="24" rx="6" fill="#181326" stroke="#453768"/><text x="212" y="268">dist</text>
+      </g>
+      <text x="141" y="302" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="9.5" fill="#6b7794" text-anchor="middle">工作区不共享：依赖与产物各一份</text>
+      <text x="141" y="322" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="9.5" fill="#6b7794" text-anchor="middle">index / HEAD 各一份（156K 级）</text>
+    </g>
+  </g>
+</svg>

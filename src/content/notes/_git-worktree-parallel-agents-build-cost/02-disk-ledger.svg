@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460">
+  <defs>
+    <linearGradient id="bgF" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bgF)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', sans-serif">
+    <text x="34" y="40" font-size="18" font-weight="700" fill="#eef2f6" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">磁盘账：开第二棵树到底多花了多少</text>
+    <text x="34" y="62" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11.5" fill="#7c93aa">du -sh 实测，同一台机器、同一份仓库（App 站，78 页构建规模）</text>
+
+    <!-- axis -->
+    <line x1="150" y1="100" x2="150" y2="384" stroke="#24374d" stroke-width="1.2"/>
+    <g font-family="JetBrains Mono, 'PingFang SC', monospace" font-size="10" fill="#5f7a8f">
+      <text x="150" y="400" text-anchor="middle">0</text>
+      <text x="280" y="400" text-anchor="middle">100M</text>
+      <text x="410" y="400" text-anchor="middle">200M</text>
+      <text x="540" y="400" text-anchor="middle">300M</text>
+      <text x="670" y="400" text-anchor="middle">400M</text>
+      <text x="800" y="400" text-anchor="middle">500M</text>
+    </g>
+
+    <!-- bars: scale 1M = 1.3px -->
+    <g font-family="JetBrains Mono, 'PingFang SC', monospace" font-size="11">
+      <!-- .git objects (shared) -->
+      <text x="142" y="126" text-anchor="end" fill="#c4b5fd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">.git/objects 共享</text>
+      <rect x="150" y="112" width="651" height="22" rx="5" fill="#3b2f66" stroke="#6d5aa8"/>
+      <text x="812" y="128" fill="#c4b5fd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">501 MiB · 只一份</text>
+
+      <!-- worktrees meta -->
+      <text x="142" y="160" text-anchor="end" fill="#93c5fd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">.git/worktrees 元数据</text>
+      <rect x="150" y="146" width="1" height="22" rx="1" fill="#38bdf8"/>
+      <text x="162" y="162" fill="#93c5fd">156K</text>
+
+      <!-- node_modules A -->
+      <text x="142" y="194" text-anchor="end" fill="#a7f3d0" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">树 A node_modules</text>
+      <rect x="150" y="180" width="367" height="22" rx="5" fill="#155449" stroke="#2b8a75"/>
+      <text x="528" y="196" fill="#a7f3d0">282M</text>
+
+      <!-- node_modules B -->
+      <text x="142" y="228" text-anchor="end" fill="#a7f3d0" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">树 B node_modules</text>
+      <rect x="150" y="214" width="308" height="22" rx="5" fill="#155449" stroke="#2b8a75"/>
+      <text x="468" y="230" fill="#a7f3d0">237M</text>
+
+      <!-- dist A -->
+      <text x="142" y="262" text-anchor="end" fill="#fdba74" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">树 A dist</text>
+      <rect x="150" y="248" width="127" height="22" rx="5" fill="#4a2f16" stroke="#8a5a26"/>
+      <text x="288" y="264" fill="#fdba74">98M</text>
+
+      <!-- dist B -->
+      <text x="142" y="296" text-anchor="end" fill="#fdba74" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">树 B dist</text>
+      <rect x="150" y="282" width="124" height="22" rx="5" fill="#4a2f16" stroke="#8a5a26"/>
+      <text x="286" y="298" fill="#fdba74">96M</text>
+
+      <!-- source -->
+      <text x="142" y="330" text-anchor="end" fill="#cbd5e1" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">源码 + public</text>
+      <rect x="150" y="316" width="80" height="22" rx="5" fill="#1b2637" stroke="#33465c"/>
+      <text x="242" y="332" fill="#cbd5e1">≈62M</text>
+
+      <!-- incremental -->
+      <text x="142" y="364" text-anchor="end" fill="#f0abfc" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">开第二棵树净增</text>
+      <rect x="150" y="350" width="431" height="22" rx="5" fill="#4c2b52" stroke="#8a4f95"/>
+      <text x="592" y="366" fill="#f0abfc" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">≈333M（依赖 237M + 产物 96M）</text>
+    </g>
+
+    <!-- verdict -->
+    <rect x="34" y="410" width="892" height="36" rx="10" fill="#1b1416" stroke="#6d3a2c"/>
+    <text x="52" y="433" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" fill="#fdba74">结论：worktree 省的是 git 历史（501 MiB），不是工作区。并行的价格按"每树一份依赖"结账。</text>
+  </g>
+</svg>
