@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bgT1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05080e"/>
+      <stop offset="52%" stop-color="#0a1420"/>
+      <stop offset="100%" stop-color="#05070c"/>
+    </linearGradient>
+    <radialGradient id="glowT1" cx="76%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titleT1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#67e8f9"/>
+      <stop offset="50%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <pattern id="gridT1" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#132030" stroke-width="1" opacity="0.72"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bgT1)"/>
+  <rect width="1200" height="630" fill="url(#gridT1)"/>
+  <rect width="1200" height="630" fill="url(#glowT1)"/>
+  <rect x="42" y="42" width="1116" height="546" rx="20" fill="none" stroke="#1e2d42" stroke-width="2" stroke-dasharray="10,7"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">
+    <rect x="84" y="78" width="386" height="36" rx="8" fill="#0b1622" stroke="#25455e"/>
+    <circle cx="106" cy="96" r="6" fill="#22d3ee"/>
+    <text x="122" y="101" font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="13" font-weight="700" fill="#9fb5c4" letter-spacing="2">SESSION LEDGER · TOKEN ACCOUNTING</text>
+
+    <text x="84" y="196" font-size="54" font-weight="800" fill="#eef2f6" letter-spacing="-1" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">一台工作机的 12 月</text>
+    <text x="84" y="272" font-size="62" font-weight="800" fill="url(#titleT1)" letter-spacing="-2" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">7.14 亿 token 的账</text>
+    <text x="84" y="326" font-size="21" font-weight="500" fill="#cbd5e1" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">3,955 次模型调用 · 46 个会话 · 93.9% 的输入来自缓存读</text>
+    <text x="84" y="358" font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="14" fill="#7c93aa">134 TRANSCRIPTS · 3,955 CALLS · 714,539,133 TOKENS · 2026-12-07 → 12-27</text>
+
+    <g transform="translate(84, 410)">
+      <rect x="0" y="0" width="212" height="108" rx="14" fill="#0b121e" stroke="#26374b"/>
+      <text x="22" y="56" font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="34" font-weight="800" fill="#22d3ee">93.93%</text>
+      <text x="22" y="86" font-size="15" fill="#9fb0c2" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">缓存命中（cache_read）</text>
+
+      <rect x="232" y="0" width="212" height="108" rx="14" fill="#0b121e" stroke="#26374b"/>
+      <text x="254" y="56" font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="34" font-weight="800" fill="#a78bfa">0.66%</text>
+      <text x="254" y="86" font-size="15" fill="#9fb0c2" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">output 占总 token</text>
+
+      <rect x="464" y="0" width="212" height="108" rx="14" fill="#0b121e" stroke="#26374b"/>
+      <text x="486" y="56" font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="34" font-weight="800" fill="#fb923c">142×</text>
+      <text x="486" y="86" font-size="15" fill="#9fb0c2" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">每 1 output 的 cache_read</text>
+    </g>
+
+    <g transform="translate(824, 128)">
+      <rect x="0" y="0" width="294" height="330" rx="18" fill="#08101a" stroke="#23374f" stroke-width="1.5"/>
+      <text x="147" y="36" font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="12" font-weight="700" fill="#7c93aa" text-anchor="middle" letter-spacing="2">TOKEN COMPOSITION</text>
+
+      <!-- stacked bar -->
+      <rect x="40" y="70" width="214" height="46" rx="8" fill="#0c2130" stroke="#22d3ee"/>
+      <rect x="40" y="70" width="14" height="46" rx="4" fill="#22d3ee"/>
+      <text x="72" y="99" font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="12" fill="#67e8f9">cache_read 666.7M</text>
+
+      <rect x="40" y="128" width="214" height="30" rx="8" fill="#141020" stroke="#7c5bd6"/>
+      <text x="56" y="148" font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="11" fill="#c4b5fd">input 43.1M</text>
+
+      <rect x="40" y="170" width="214" height="14" rx="5" fill="#1a1224" stroke="#8a6ad6"/>
+      <text x="56" y="200" font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="10.5" fill="#a78bfa">output 4.7M</text>
+
+      <!-- three stats -->
+      <g font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="10.5">
+        <text x="40" y="240" fill="#7c93aa" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">3,955 次调用</text>
+        <text x="40" y="262" fill="#7c93aa" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">18 天有记录（12-07 → 12-27）</text>
+        <text x="40" y="284" fill="#7c93aa" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">峰值日 12-22 · 889 次调用</text>
+        <text x="40" y="306" fill="#7c93aa" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">单会话最高 2.74 亿 token</text>
+      </g>
+    </g>
+  </g>
+</svg>

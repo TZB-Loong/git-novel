@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500">
+  <defs>
+    <linearGradient id="bgN1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bgN1)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', sans-serif">
+    <text x="34" y="40" font-size="18" font-weight="700" fill="#eef2f6" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">数据在哪：一份记录在这个目录里存了四遍</text>
+    <text x="34" y="62" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11.5" fill="#7c93aa">52 个会话根目录 · 134 个 brain 子目录 · 906 个 jsonl · 直接遍历会得到 4 倍虚高的数字</text>
+
+    <!-- tree -->
+    <rect x="34" y="84" width="452" height="308" rx="12" fill="#0d1522" stroke="#1e2d42"/>
+    <g font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="11" fill="#cbd5e1">
+      <text x="52" y="112" fill="#67e8f9">~/Library/…/orca/agy-sessions/</text>
+      <text x="65" y="134" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">├─ &lt;session-id&gt;/ · 52 个会话根</text>
+      <text x="65" y="156" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">│   └─ brain/&lt;conv-id&gt;/ · 134 个会话</text>
+      <text x="80" y="178" fill="#8fa8bd">│       └─ .system_generated/logs/</text>
+      <text x="95" y="200" fill="#67e8f9" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">│           ├─ transcript.jsonl · 134 份</text>
+      <text x="95" y="222" fill="#67e8f9" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">│           ├─ transcript_full.jsonl · 134 份</text>
+      <text x="95" y="244" fill="#67e8f9">│           └─ chunks/</text>
+      <text x="95" y="266" fill="#67e8f9">│               ├─ transcript/*.jsonl</text>
+      <text x="95" y="288" fill="#67e8f9">│               └─ transcript_full/*.jsonl</text>
+      <text x="65" y="316" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">└─ 其它：conversations/*.db · cache/ · log/</text>
+      <text x="52" y="346" fill="#fdba74" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">合计 906 个 jsonl · 1.1G</text>
+      <text x="52" y="370" fill="#fdba74" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">token 记录只在 transcript*.jsonl 里</text>
+    </g>
+
+    <!-- four copies -->
+    <rect x="502" y="84" width="424" height="150" rx="12" fill="#120f22" stroke="#4c3b7a"/>
+    <text x="520" y="110" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#c4b5fd">同一行记录 × 4</text>
+    <g font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="10.5" fill="#a9a0c9">
+      <text x="520" y="136">transcript.jsonl</text><text x="760" y="136" fill="#67e8f9" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">1 份</text>
+      <text x="520" y="158">transcript_full.jsonl</text><text x="760" y="158" fill="#67e8f9" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">1 份</text>
+      <text x="520" y="180">chunks/transcript/*</text><text x="760" y="180" fill="#67e8f9" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">1 份</text>
+      <text x="520" y="202">chunks/transcript_full/*</text><text x="760" y="202" fill="#67e8f9" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">1 份</text>
+      <text x="520" y="224" fill="#fdba74" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">实测：15,653 条 ÷ 3,955 条 ≈ 3.96</text>
+    </g>
+
+    <!-- dedup table -->
+    <rect x="502" y="248" width="424" height="144" rx="12" fill="#0b1a17" stroke="#2b5c4e"/>
+    <text x="520" y="274" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#a7f3d0">去重前后（同一份数据）</text>
+    <g font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="10.5">
+      <text x="520" y="300" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">口径</text>
+      <text x="640" y="300" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">记录数</text>
+      <text x="730" y="300" fill="#8fa8bd">input</text>
+      <text x="830" y="300" fill="#8fa8bd">cache_read</text>
+      <text x="520" y="326" fill="#fdba74" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">遍历 906 个文件</text>
+      <text x="640" y="326" fill="#fdba74">15,653</text>
+      <text x="730" y="326" fill="#fdba74" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">1.71 亿</text>
+      <text x="830" y="326" fill="#fdba74" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">26.33 亿</text>
+      <text x="520" y="352" fill="#a7f3d0" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">只取 transcript.jsonl</text>
+      <text x="640" y="352" fill="#a7f3d0">3,955</text>
+      <text x="730" y="352" fill="#a7f3d0" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">0.43 亿</text>
+      <text x="830" y="352" fill="#a7f3d0" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">6.67 亿</text>
+      <text x="520" y="376" fill="#6ee7b7" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">倍数：3.96× — 每一个总量数字都要先除以它</text>
+    </g>
+
+    <!-- verdict -->
+    <rect x="34" y="404" width="892" height="74" rx="11" fill="#1b1416" stroke="#6d3a2c"/>
+    <text x="52" y="428" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#fdba74">口径声明（本文全部数字都按这一条）</text>
+    <g font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="11" fill="#e8c9a6">
+      <text x="52" y="452" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">只读 134 个 transcript.jsonl；每条含 input_tokens / output_tokens / cache_read_tokens 三个整数。</text>
+      <text x="52" y="470" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">命中率 = cache_read / (cache_read + input)；三者相加 = 总 token。</text>
+    </g>
+  </g>
+</svg>
