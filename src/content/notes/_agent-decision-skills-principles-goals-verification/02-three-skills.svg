@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520">
+  <defs>
+    <linearGradient id="bgQ2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="520" rx="18" fill="url(#bgQ2)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', sans-serif">
+    <text x="34" y="40" font-size="18" font-weight="700" fill="#eef2f6" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">三个技能：原则 → 目标 → 验收</text>
+    <text x="34" y="62" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11.5" fill="#7c93aa">每个技能一句话模板 + 一个例子 · 从「怎么做」转向「冲突时选谁」</text>
+
+    <!-- card 1 -->
+    <rect x="34" y="88" width="286" height="244" rx="14" fill="#120c16" stroke="#5b2c46"/>
+    <text x="54" y="118" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#f9a8d4">01 · 原则 design-principles</text>
+    <text x="54" y="146" font-size="13.5" fill="#e2e8f0" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">用来做决定的、经得起时间的原则</text>
+    <text x="54" y="176" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11.5" fill="#fbcfe8">当 A 和 B 冲突的时候，</text>
+    <text x="54" y="196" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11.5" fill="#fbcfe8">选 A，因为什么。</text>
+    <line x1="54" y1="216" x2="300" y2="216" stroke="#3d2233"/>
+    <text x="54" y="242" font-size="11.5" fill="#94a3b8" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">例：当上传速度和照片安全冲突，</text>
+    <text x="54" y="262" font-size="11.5" fill="#94a3b8" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">选安全——丢掉一张宝宝的照片，</text>
+    <text x="54" y="282" font-size="11.5" fill="#94a3b8" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">用户就再也不会回来了。</text>
+    <text x="54" y="308" font-size="11" fill="#fb7185" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">反例：「我们要重视质量」——没人反对，也没用。</text>
+
+    <!-- card 2 -->
+    <rect x="337" y="88" width="286" height="244" rx="14" fill="#0c1a24" stroke="#0c4a6e"/>
+    <text x="357" y="118" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#7dd3fc">02 · 目标 project-goals</text>
+    <text x="357" y="146" font-size="13.5" fill="#e2e8f0" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">怎么衡量算成功，什么不能变差</text>
+    <text x="357" y="176" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11.5" fill="#bae6fd">看哪个数 · 现在多少</text>
+    <text x="357" y="196" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11.5" fill="#bae6fd">要到多少 · 什么不能下降</text>
+    <line x1="357" y1="216" x2="603" y2="216" stroke="#1c3a52"/>
+    <text x="357" y="242" font-size="11.5" fill="#94a3b8" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">例：点击率 6.5% → 8%；</text>
+    <text x="357" y="262" font-size="11.5" fill="#94a3b8" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">观看时长不能下降——否则它会</text>
+    <text x="357" y="282" font-size="11.5" fill="#94a3b8" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">给你写个标题党。</text>
+    <text x="357" y="308" font-size="11" fill="#fb7185" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">第四件事（护栏）最容易被忽略。</text>
+
+    <!-- card 3 -->
+    <rect x="640" y="88" width="286" height="244" rx="14" fill="#0d1a14" stroke="#3f6212"/>
+    <text x="660" y="118" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#bef264">03 · 验收 empirical-research</text>
+    <text x="660" y="146" font-size="13.5" fill="#e2e8f0" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">动手之前，这个想法能不能通过</text>
+    <text x="660" y="176" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11.5" fill="#d9f99d">先别动手，对照原则和目标，</text>
+    <text x="660" y="196" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11.5" fill="#d9f99d">告诉我这个想法能不能通过</text>
+    <line x1="660" y1="216" x2="906" y2="216" stroke="#2c3d1a"/>
+    <text x="660" y="242" font-size="11.5" fill="#94a3b8" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">例：只放大字不放人物 → 撞原则 →</text>
+    <text x="660" y="262" font-size="11.5" fill="#94a3b8" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">不通过；换表情 → 过原则 → 还要</text>
+    <text x="660" y="282" font-size="11.5" fill="#94a3b8" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">两版封面随机分组看真实点击率。</text>
+    <text x="660" y="308" font-size="11" fill="#a3e635" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">通过 / 改完再做 / 不通过；拿不准再来问你。</text>
+
+    <!-- bottom flow -->
+    <rect x="34" y="352" width="892" height="146" rx="14" fill="#0d1522" stroke="#22344d"/>
+    <text x="54" y="380" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#e2e8f0">一个新想法进来，怎么走</text>
+
+    <g font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="11">
+      <rect x="54" y="398" width="150" height="46" rx="9" fill="#101b2b" stroke="#2a435f"/>
+      <text x="129" y="425" fill="#dbe6ef" text-anchor="middle" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">新想法</text>
+
+      <path d="M 208 421 L 240 421" stroke="#38bdf8" stroke-width="2"/><polygon points="236,415 236,427 244,421" fill="#38bdf8"/>
+
+      <rect x="246" y="398" width="196" height="46" rx="9" fill="#120c16" stroke="#5b2c46"/>
+      <text x="344" y="417" fill="#f9a8d4" text-anchor="middle" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">过原则</text>
+      <text x="344" y="435" fill="#94a3b8" text-anchor="middle" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">相悖 → 不通过，结束</text>
+
+      <path d="M 446 421 L 478 421" stroke="#38bdf8" stroke-width="2"/><polygon points="474,415 474,427 482,421" fill="#38bdf8"/>
+
+      <rect x="484" y="398" width="196" height="46" rx="9" fill="#0c1a24" stroke="#0c4a6e"/>
+      <text x="582" y="417" fill="#7dd3fc" text-anchor="middle" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">过目标</text>
+      <text x="582" y="435" fill="#94a3b8" text-anchor="middle" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">护栏会破 → 改完再验</text>
+
+      <path d="M 684 421 L 716 421" stroke="#38bdf8" stroke-width="2"/><polygon points="712,415 712,427 720,421" fill="#38bdf8"/>
+
+      <rect x="722" y="398" width="184" height="46" rx="9" fill="#0d1a14" stroke="#3f6212"/>
+      <text x="814" y="417" fill="#bef264" text-anchor="middle" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">通过 / 改 / 不通过</text>
+      <text x="814" y="435" fill="#94a3b8" text-anchor="middle" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">三选一 + 依据</text>
+    </g>
+
+    <text x="54" y="476" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="10.5" fill="#7c93aa">要看真实结果，不能 AI 说好就是好。大部分事情 AI 自己就能往前推进，只有真正需要你决定的，才会来找你。</text>
+  </g>
+</svg>

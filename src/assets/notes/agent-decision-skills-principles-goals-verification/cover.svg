@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bgP1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05080e"/>
+      <stop offset="52%" stop-color="#0a1420"/>
+      <stop offset="100%" stop-color="#05070c"/>
+    </linearGradient>
+    <radialGradient id="glowP1" cx="76%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#f472b6" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#f472b6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titleP1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f9a8d4"/>
+      <stop offset="52%" stop-color="#f472b6"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <pattern id="gridP1" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#152030" stroke-width="1" opacity="0.7"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bgP1)"/>
+  <rect width="1200" height="630" fill="url(#gridP1)"/>
+  <rect width="1200" height="630" fill="url(#glowP1)"/>
+  <rect x="42" y="42" width="1116" height="546" rx="20" fill="none" stroke="#1e2d42" stroke-width="2" stroke-dasharray="10,7"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">
+    <rect x="84" y="78" width="392" height="36" rx="8" fill="#0b1622" stroke="#5b2c46"/>
+    <circle cx="106" cy="96" r="6" fill="#f472b6"/>
+    <text x="122" y="101" font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="13" font-weight="700" fill="#9fb5c4" letter-spacing="2">AGENT SKILLS · 2027 FORECAST</text>
+
+    <text x="84" y="196" font-size="54" font-weight="800" fill="#eef2f6" letter-spacing="-1" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">从 60 个技能，到 3 个</text>
+    <text x="84" y="272" font-size="60" font-weight="800" fill="url(#titleP1)" letter-spacing="-2" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">原则 · 目标 · 验收</text>
+    <text x="84" y="326" font-size="21" font-weight="500" fill="#cbd5e1" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">AI 缺的不是干活的方法，是做决定的依据</text>
+    <text x="84" y="358" font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="14" fill="#7c93aa">DESIGN-PRINCIPLES · PROJECT-GOALS · EMPIRICAL-RESEARCH</text>
+
+    <g transform="translate(84, 410)">
+      <rect x="0" y="0" width="212" height="108" rx="14" fill="#0b121e" stroke="#26374b"/>
+      <text x="22" y="56" font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="34" font-weight="800" fill="#f472b6">60 → 3</text>
+      <text x="22" y="86" font-size="15" fill="#9fb0c2" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">技能包砍到只剩三个</text>
+
+      <rect x="232" y="0" width="212" height="108" rx="14" fill="#0b121e" stroke="#26374b"/>
+      <text x="254" y="56" font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="34" font-weight="800" fill="#38bdf8">7 / 8</text>
+      <text x="254" y="86" font-size="15" fill="#9fb0c2" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">8 题对照里答案相同的题</text>
+
+      <rect x="464" y="0" width="212" height="108" rx="14" fill="#0b121e" stroke="#26374b"/>
+      <text x="486" y="56" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="34" font-weight="800" fill="#fb923c">3 句</text>
+      <text x="486" y="86" font-size="15" fill="#9fb0c2" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">不写代码也能用的模板</text>
+    </g>
+
+    <g transform="translate(824, 128)">
+      <rect x="0" y="0" width="294" height="330" rx="18" fill="#08101a" stroke="#23374f" stroke-width="1.5"/>
+      <text x="147" y="36" font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="12" font-weight="700" fill="#7c93aa" text-anchor="middle" letter-spacing="2">THE THREE SKILLS</text>
+
+      <rect x="22" y="58" width="250" height="74" rx="10" fill="#120c16" stroke="#5b2c46"/>
+      <text x="38" y="82" font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="11" font-weight="700" fill="#f9a8d4">01 design-principles</text>
+      <text x="38" y="104" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="10" fill="#cbd5e1">当 A 和 B 冲突时，选 A，因为…</text>
+
+      <rect x="22" y="142" width="250" height="74" rx="10" fill="#0c1a24" stroke="#0c4a6e"/>
+      <text x="38" y="166" font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="11" font-weight="700" fill="#7dd3fc">02 project-goals</text>
+      <text x="38" y="188" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="10" fill="#cbd5e1">看哪个数 · 到多少 · 什么不能差</text>
+
+      <rect x="22" y="226" width="250" height="74" rx="10" fill="#0d1a14" stroke="#3f6212"/>
+      <text x="38" y="250" font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="11" font-weight="700" fill="#bef264">03 empirical-research</text>
+      <text x="38" y="272" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="10" fill="#cbd5e1">先别动手，对照原则和目标过一遍</text>
+    </g>
+  </g>
+</svg>

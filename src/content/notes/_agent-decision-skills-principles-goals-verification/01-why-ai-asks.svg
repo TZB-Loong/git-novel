@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500">
+  <defs>
+    <linearGradient id="bgQ1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bgQ1)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', sans-serif">
+    <text x="34" y="40" font-size="18" font-weight="700" fill="#eef2f6" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">AI 为什么总来问你：它缺的不是方法，是做决定的依据</text>
+    <text x="34" y="62" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11.5" fill="#7c93aa">技能 = 一份写给 AI 的工作说明书；有了它，AI 还是会停下来问 A 还是 B</text>
+
+    <!-- flow -->
+    <g font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="11">
+      <rect x="34" y="88" width="196" height="70" rx="12" fill="#0d1522" stroke="#22344d"/>
+      <text x="132" y="118" fill="#e2e8f0" text-anchor="middle" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">技能 = 工作说明书</text>
+      <text x="132" y="140" fill="#7c93aa" text-anchor="middle" font-size="10" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">告诉 AI 怎么做</text>
+
+      <path d="M 234 123 L 268 123" stroke="#38bdf8" stroke-width="2"/><polygon points="264,117 264,129 272,123" fill="#38bdf8"/>
+
+      <rect x="274" y="88" width="196" height="70" rx="12" fill="#0c1a24" stroke="#0c4a6e"/>
+      <text x="372" y="118" fill="#7dd3fc" text-anchor="middle" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">干着干着停下来问</text>
+      <text x="372" y="140" fill="#7c93aa" text-anchor="middle" font-size="10" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">要 A 还是 B？做还是不做？</text>
+
+      <path d="M 474 123 L 508 123" stroke="#38bdf8" stroke-width="2"/><polygon points="504,117 504,129 512,123" fill="#38bdf8"/>
+
+      <rect x="514" y="88" width="196" height="70" rx="12" fill="#1b1416" stroke="#6d3a2c"/>
+      <text x="612" y="118" fill="#fdba74" text-anchor="middle" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">你不在，它只能等</text>
+      <text x="612" y="140" fill="#7c93aa" text-anchor="middle" font-size="10" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">或自己选一个 → 选错就返工</text>
+
+      <path d="M 714 123 L 748 123" stroke="#38bdf8" stroke-width="2"/><polygon points="744,117 744,129 752,123" fill="#38bdf8"/>
+
+      <rect x="754" y="88" width="172" height="70" rx="12" fill="#120c16" stroke="#5b2c46"/>
+      <text x="840" y="118" fill="#f9a8d4" text-anchor="middle" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">缺的是决策依据</text>
+      <text x="840" y="140" fill="#7c93aa" text-anchor="middle" font-size="10" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">这 3 个技能来解决</text>
+    </g>
+
+    <!-- decide row -->
+    <rect x="34" y="182" width="892" height="130" rx="12" fill="#0d1522" stroke="#1e2d42"/>
+    <text x="54" y="208" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#e2e8f0">第 7 张图第一行：Decide（做决定）这一行，正好是这 3 个</text>
+
+    <g font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="10.5">
+      <rect x="54" y="222" width="280" height="34" rx="8" fill="#120c16" stroke="#f472b6"/>
+      <text x="70" y="244" fill="#f9a8d4" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">design-principles · 原则</text>
+
+      <rect x="346" y="222" width="280" height="34" rx="8" fill="#0c1a24" stroke="#38bdf8"/>
+      <text x="362" y="244" fill="#7dd3fc" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">project-goals · 目标</text>
+
+      <rect x="638" y="222" width="280" height="34" rx="8" fill="#0d1a14" stroke="#a3e635"/>
+      <text x="654" y="244" fill="#bef264" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">empirical-research · 验收</text>
+
+      <text x="54" y="280" fill="#5f7a8f" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">再往下：代码审查 · 性能分析 · 创建新技能的技能</text>
+      <text x="54" y="300" fill="#5f7a8f" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">现在这 3 个管的是「怎么做决定」；「以后只需要这 3 个」是对 2027 年的预测。</text>
+    </g>
+
+    <!-- bottom -->
+    <rect x="34" y="330" width="892" height="140" rx="12" fill="#101018" stroke="#2f3654"/>
+    <text x="54" y="358" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#c4b5fd">从 60 个技能到 3 个</text>
+    <g font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="11" fill="#cbd5e1">
+      <text x="54" y="386" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">· 她之前开源过一套 60 个技能的包；这次做新项目，只用了 3 个。</text>
+      <text x="54" y="410" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">· 帖子发出不到一天，浏览量 60 多万；不到 3 小时，就有人照着做出来了。</text>
+      <text x="54" y="434" fill="#a78bfa" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">· 为什么砍得掉：AI 越来越会干活；「你看重什么、什么算好」只有你知道。</text>
+      <text x="54" y="458" fill="#a78bfa" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">· 能让程序按固定规则检查的，交给程序；技能里只留经得起时间考验的判断。</text>
+    </g>
+  </g>
+</svg>

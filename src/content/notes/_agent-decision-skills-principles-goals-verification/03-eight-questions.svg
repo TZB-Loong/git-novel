@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+  <defs>
+    <linearGradient id="bgQ3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="480" rx="18" fill="url(#bgQ3)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', sans-serif">
+    <text x="34" y="40" font-size="18" font-weight="700" fill="#eef2f6" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">8 题对照：7 题答案一样，只有 1 题不同</text>
+    <text x="34" y="62" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11.5" fill="#7c93aa">8 个问题 · 6 个 AI：3 个看过原则和目标，3 个没看过</text>
+
+    <!-- 8 boxes -->
+    <g font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="13">
+      <rect x="34" y="90" width="100" height="50" rx="10" fill="#0d1a14" stroke="#3f6212"/><text x="84" y="121" fill="#bef264" text-anchor="middle" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">同</text>
+      <rect x="144" y="90" width="100" height="50" rx="10" fill="#0d1a14" stroke="#3f6212"/><text x="194" y="121" fill="#bef264" text-anchor="middle" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">同</text>
+      <rect x="254" y="90" width="100" height="50" rx="10" fill="#0d1a14" stroke="#3f6212"/><text x="304" y="121" fill="#bef264" text-anchor="middle" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">同</text>
+      <rect x="364" y="90" width="100" height="50" rx="10" fill="#0d1a14" stroke="#3f6212"/><text x="414" y="121" fill="#bef264" text-anchor="middle" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">同</text>
+      <rect x="474" y="90" width="100" height="50" rx="10" fill="#0d1a14" stroke="#3f6212"/><text x="524" y="121" fill="#bef264" text-anchor="middle" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">同</text>
+      <rect x="584" y="90" width="100" height="50" rx="10" fill="#0d1a14" stroke="#3f6212"/><text x="634" y="121" fill="#bef264" text-anchor="middle" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">同</text>
+      <rect x="694" y="90" width="100" height="50" rx="10" fill="#0d1a14" stroke="#3f6212"/><text x="744" y="121" fill="#bef264" text-anchor="middle" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">同</text>
+      <rect x="804" y="90" width="100" height="50" rx="10" fill="#120c16" stroke="#f472b6"/><text x="854" y="121" fill="#f9a8d4" text-anchor="middle" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">异</text>
+    </g>
+
+    <!-- the one difference -->
+    <rect x="34" y="160" width="892" height="118" rx="12" fill="#120c16" stroke="#5b2c46"/>
+    <text x="54" y="190" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#f9a8d4">唯一不同的那一题</text>
+    <text x="54" y="220" font-size="14" fill="#e2e8f0" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">「遇到一段拿不准的代码，是先放行，还是先拦截下来？」</text>
+    <text x="54" y="248" font-size="12.5" fill="#94a3b8" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">看过的 3 个：全选放行　　·　　没看过的 3 个：没有一个选放行</text>
+    <text x="54" y="270" font-size="12" fill="#fb7185" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">→ 你不写，它就不知道你想要什么。</text>
+
+    <!-- conclusion -->
+    <rect x="34" y="292" width="892" height="160" rx="12" fill="#0d1522" stroke="#22344d"/>
+    <text x="54" y="320" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#e2e8f0">什么该写，什么不该写</text>
+
+    <g font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="11.5">
+      <text x="54" y="352" fill="#bef264" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">该写</text>
+      <text x="54" y="376" fill="#cbd5e1" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">只有你自己才知道的取舍（冲突句）· 数字目标 + 护栏 · 先验后做的判据</text>
+      <text x="54" y="406" fill="#fb7185" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">不用写</text>
+      <text x="54" y="430" fill="#cbd5e1" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">AI 本来就会的（那 7 题）—— 写不写，它都能做好</text>
+    </g>
+  </g>
+</svg>

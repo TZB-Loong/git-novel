@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500">
+  <defs>
+    <linearGradient id="bgQ4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bgQ4)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', sans-serif">
+    <text x="34" y="40" font-size="18" font-weight="700" fill="#eef2f6" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">验收这 3 个技能本身 + 不写代码的三句话</text>
+    <text x="34" y="62" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11.5" fill="#7c93aa">改技能要做 A/B 盲测；没带来改善的规则就删；「AI 有没有照做」≠「规矩有没有用」</text>
+
+    <!-- A/B blind test -->
+    <rect x="34" y="86" width="432" height="176" rx="12" fill="#0d1522" stroke="#22344d"/>
+    <text x="54" y="114" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#e2e8f0">每次改技能：A/B 盲测</text>
+    <g font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="11">
+      <rect x="54" y="130" width="180" height="40" rx="8" fill="#101b2b" stroke="#2a435f"/>
+      <text x="144" y="155" fill="#dbe6ef" text-anchor="middle" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">旧版（遮住名字）</text>
+      <rect x="54" y="178" width="180" height="40" rx="8" fill="#101b2b" stroke="#2a435f"/>
+      <text x="144" y="203" fill="#dbe6ef" text-anchor="middle" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">新版（遮住名字）</text>
+      <path d="M 240 168 L 270 168" stroke="#38bdf8" stroke-width="2"/>
+      <text x="280" y="150" fill="#7dd3fc" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">同一道题各做一遍</text>
+      <text x="280" y="174" fill="#7dd3fc" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">→ 哪份结果更好</text>
+      <text x="280" y="204" fill="#fb7185" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">没改善的规则 → 删掉</text>
+    </g>
+
+    <!-- two questions -->
+    <rect x="492" y="86" width="434" height="176" rx="12" fill="#101018" stroke="#2f3654"/>
+    <text x="512" y="114" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#c4b5fd">两个问题，别混在一起</text>
+    <g font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="11.5" fill="#cbd5e1">
+      <text x="512" y="146" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">① AI 有没有照我的规矩做？ → 看输出就知道</text>
+      <text x="512" y="176" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">② 我这条规矩到底有没有用？ → 只能拿真实结果比</text>
+    </g>
+    <line x1="512" y1="196" x2="906" y2="196" stroke="#2f3654"/>
+    <text x="512" y="222" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="10.5" fill="#8fa8bd">例：那一期 3% 的点击率，就一定是因为封面没放人吗？</text>
+    <text x="512" y="244" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="10.5" fill="#8fa8bd">拿同一条视频做两张封面，一张有人一张没有，分给不同观众看，多试几期。</text>
+
+    <!-- three lines -->
+    <rect x="34" y="278" width="892" height="196" rx="12" fill="#0d1a14" stroke="#3f6212"/>
+    <text x="54" y="306" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#bef264">不写代码、不想安装：记住三句话</text>
+
+    <g font-family="JetBrains Mono, SF Mono, Menlo, 'PingFang SC', monospace" font-size="12">
+      <text x="54" y="342" fill="#d9f99d" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">1 · 讲原则</text>
+      <text x="54" y="364" fill="#cbd5e1" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">　当 A 和 B 冲突的时候，选 A，因为什么。</text>
+
+      <text x="54" y="400" fill="#d9f99d" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">2 · 讲目标</text>
+      <text x="54" y="422" fill="#cbd5e1" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">　我要提高什么，同时，什么不能变差。</text>
+
+      <text x="54" y="452" fill="#d9f99d" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">3 · 讲验收</text>
+      <text x="140" y="452" fill="#cbd5e1" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">　先别动手，对照我的原则和目标，告诉我这个想法能不能通过，为什么。</text>
+    </g>
+  </g>
+</svg>
