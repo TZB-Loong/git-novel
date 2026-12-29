@@ -13,7 +13,11 @@ const escapeXml = (value: string): string =>
     .replace(/'/g, '&apos;');
 
 export async function GET(context: APIContext) {
-  const site = context.site ?? new URL(SITE_CONFIG.site);
+  const siteRoot = context.site ?? new URL(SITE_CONFIG.site);
+  const basePath = import.meta.env.BASE_URL.endsWith('/')
+    ? import.meta.env.BASE_URL
+    : `${import.meta.env.BASE_URL}/`;
+  const site = new URL(basePath, siteRoot);
   const notes = await getCollection('notes');
   const visible = notes.filter((entry) => !entry.data.draft);
   const sorted = sortByDateDesc(visible).slice(0, 20);

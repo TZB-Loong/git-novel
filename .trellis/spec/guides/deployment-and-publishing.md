@@ -12,10 +12,11 @@
 
 ## Base Path
 
-- `astro.config.ts` 配置 `site = 'https://tzb-loong.github.io/git-novel'`、`base: '/'`、
-  `trailingSlash: 'always'`；自定义域名由 `public/CNAME` 承载。
-- 内部链接、静态资源、RSS、sitemap 路径一律用根路径（如 `/notes/<slug>/`），
-  **禁止**再带 `/git-novel/` 前缀——站点已不在 `/<repo>/` 子路径下部署。
+- `astro.config.ts` 配置 `site = 'https://tzb-loong.github.io/git-novel'`、`base: '/git-novel'`、
+  `trailingSlash: 'always'`；不保留 `public/CNAME`，站点走 GitHub Pages 原生地址。
+- markdown 里的绝对内链（`/notes/...`）由 `astro.config.ts` 的 `rehypeBasePaths` 统一补 `/git-novel` 前缀，正文不写死前缀。
+- 源码里的内部链接、静态资源、RSS、sitemap 一律写站点根相对路径（如 `/notes/<slug>/`），
+  由 `BASE_URL` / `rehypeBasePaths` 统一补 `/git-novel` 前缀；**禁止**在源码里手写 `/git-novel/`。
 - canonical 与 `og:url` 输出绝对 URL（`BaseHead.astro` 基于 `Astro.site` 构造）。
   注意：HTTPS 证书由 GitHub Pages 侧签发，若 `https_certificate.state` 非
   `approved`，绝对 URL 会指向浏览器不可达的 https 地址；这是平台侧问题，
