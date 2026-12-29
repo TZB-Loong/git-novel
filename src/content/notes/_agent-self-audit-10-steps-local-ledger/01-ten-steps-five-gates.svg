@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="584" viewBox="0 0 960 584">
+  <defs>
+    <linearGradient id="bgSa" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="584" rx="18" fill="url(#bgSa)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', sans-serif">
+    <text x="34" y="40" font-size="18" font-weight="700" fill="#eef2f6" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">十步的骨架：从"有历史"到"改 CI"，中间是五道闸</text>
+    <text x="34" y="62" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11.5" fill="#7c93aa">左边数字是原清单编号；右侧每格标注本机能否验证</text>
+
+    <!-- Phase 1 -->
+    <rect x="34" y="84" width="892" height="72" rx="12" fill="#0d1a14" stroke="#3f6212"/>
+    <text x="52" y="110" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#bef264">预备 · 历史</text>
+    <text x="200" y="110" font-size="13" fill="#e2e8f0" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">01 保留全部机器上每个 agent 的会话历史（原要求：至少 6 个月）</text>
+    <text x="200" y="134" font-size="11.5" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">本机：52 个会话根 / 134 份 transcript / 10,529 条记录 / 21 天 —— 够算，但不够 6 个月</text>
+    <rect x="812" y="94" width="100" height="24" rx="6" fill="#3f6212" stroke="#a3e635"/>
+    <text x="862" y="111" font-size="11" fill="#d9f99d" text-anchor="middle" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">可验证</text>
+
+    <!-- Phase 2 -->
+    <rect x="34" y="164" width="892" height="92" rx="12" fill="#0c1a24" stroke="#0c4a6e"/>
+    <text x="52" y="190" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#7dd3fc">02 瓶颈</text>
+    <text x="200" y="190" font-size="13" fill="#e2e8f0" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">02 审计 CPU / RAM / 算力：哪里拖慢了并行 → PR 标 COMPUTE WINS</text>
+    <text x="200" y="214" font-size="13" fill="#e2e8f0" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">03 审计慢工具调用：等待多久、什么能快 10 倍 → PR 标 TOOL CALL WINS</text>
+    <text x="200" y="238" font-size="11.5" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">本机：run_command 2,215 次 + read_file 1,364 次 = 全部调用的 67.0%</text>
+    <rect x="812" y="174" width="100" height="24" rx="6" fill="#0c4a6e" stroke="#38bdf8"/>
+    <text x="862" y="191" font-size="11" fill="#bae6fd" text-anchor="middle" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">可验证</text>
+
+    <!-- Phase 3 -->
+    <rect x="34" y="264" width="892" height="92" rx="12" fill="#171022" stroke="#4c1d95"/>
+    <text x="52" y="290" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#c4b5fd">03 挖掘</text>
+    <text x="200" y="290" font-size="13" fill="#e2e8f0" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">04 开新会话循环找"隐藏的 10 倍收益"：先测量再下结论，标 10WH；每 1–2 小时回看</text>
+    <text x="200" y="314" font-size="11.5" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">本机：无任何基线与对照，这条只能当目标、不能当结果</text>
+    <rect x="812" y="274" width="100" height="24" rx="6" fill="#4c1d95" stroke="#a78bfa"/>
+    <text x="862" y="291" font-size="11" fill="#ddd6fe" text-anchor="middle" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">不可验证</text>
+
+    <!-- Phase 4 -->
+    <rect x="34" y="364" width="892" height="92" rx="12" fill="#1a140c" stroke="#5c3a1a"/>
+    <text x="52" y="390" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#fde68a">04 审计</text>
+    <text x="200" y="390" font-size="13" fill="#e2e8f0" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">05 把反复失败转成评估：复现、跑分、改 prompt / 技能 / 工具</text>
+    <text x="200" y="414" font-size="13" fill="#e2e8f0" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">06 冗余代码审计：大模型读遍全库，发现者 + 辩护者双角色，只报告不改码</text>
+    <text x="200" y="438" font-size="11.5" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">本机：非零退出 104 条 · error 字段 288 条 · 截断 1,694 条 —— 失败样本够建一批评估</text>
+    <rect x="812" y="374" width="100" height="24" rx="6" fill="#3f6212" stroke="#a3e635"/>
+    <text x="862" y="391" font-size="11" fill="#d9f99d" text-anchor="middle" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">可验证</text>
+
+    <!-- Phase 5 -->
+    <rect x="34" y="464" width="892" height="82" rx="12" fill="#0d1522" stroke="#22344d"/>
+    <text x="52" y="490" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#94a3b8">05 收尾</text>
+    <text x="200" y="490" font-size="12.5" fill="#e2e8f0" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">07 成本与等待（两轮无改进即停） · 08 PR/issue 清理（约 30 agent 并发）</text>
+    <text x="200" y="514" font-size="12.5" fill="#e2e8f0" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">09 无用测试清理（跑 10 次看 30 天 CI 失败） · 10 CI 加速（2×–4×）</text>
+    <text x="200" y="536" font-size="11.5" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">本机：无 PR 流、无 CI 失败历史 —— 这三条要先有仓库协作才谈得上</text>
+    <rect x="812" y="474" width="100" height="24" rx="6" fill="#1e293b" stroke="#475569"/>
+    <text x="862" y="491" font-size="11" fill="#cbd5e1" text-anchor="middle" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">本机不适用</text>
+
+    <text x="34" y="570" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="10" fill="#5f7a8f">仅 01 / 02 / 03 / 05 / 06 有本机数据可核；04 / 07 / 08 / 09 / 10 需要团队仓库与 CI 才能验证</text>
+  </g>
+</svg>

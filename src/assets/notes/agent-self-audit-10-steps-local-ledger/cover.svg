@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bgS1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05080e"/>
+      <stop offset="52%" stop-color="#0b1219"/>
+      <stop offset="100%" stop-color="#05070c"/>
+    </linearGradient>
+    <radialGradient id="glowS1" cx="76%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#a3e635" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#a3e635" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titleS1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#bef264"/>
+      <stop offset="55%" stop-color="#a3e635"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <pattern id="gridS1" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#16212b" stroke-width="1" opacity="0.72"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bgS1)"/>
+  <rect width="1200" height="630" fill="url(#gridS1)"/>
+  <rect width="1200" height="630" fill="url(#glowS1)"/>
+  <rect x="42" y="42" width="1116" height="546" rx="20" fill="none" stroke="#1e2d42" stroke-width="2" stroke-dasharray="10,7"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">
+    <rect x="84" y="78" width="404" height="36" rx="8" fill="#0b1622" stroke="#2d4a35"/>
+    <circle cx="106" cy="96" r="6" fill="#a3e635"/>
+    <text x="122" y="101" font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="13" font-weight="700" fill="#9fb5c4" letter-spacing="2">AGENT SELF-AUDIT · LOCAL VERIFICATION</text>
+
+    <text x="84" y="196" font-size="54" font-weight="800" fill="#eef2f6" letter-spacing="-1" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">十步自审计，先拿</text>
+    <text x="84" y="272" font-size="62" font-weight="800" fill="url(#titleS1)" letter-spacing="-2" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">自己的账本对一遍</text>
+    <text x="84" y="326" font-size="21" font-weight="500" fill="#cbd5e1" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">5,348 次工具调用 · 104 条非零退出 · 1,694 条截断记录的核对结果</text>
+    <text x="84" y="358" font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="14" fill="#7c93aa">10,529 RECORDS · 134 TRANSCRIPTS · 52 SESSIONS · 2026-12-07 → 12-27</text>
+
+    <g transform="translate(84, 410)">
+      <rect x="0" y="0" width="212" height="108" rx="14" fill="#0b121e" stroke="#26374b"/>
+      <text x="22" y="56" font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="34" font-weight="800" fill="#a3e635">5,348</text>
+      <text x="22" y="86" font-size="15" fill="#9fb0c2" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">工具调用（全量）</text>
+
+      <rect x="232" y="0" width="212" height="108" rx="14" fill="#0b121e" stroke="#26374b"/>
+      <text x="254" y="56" font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="34" font-weight="800" fill="#fb923c">7.2%</text>
+      <text x="254" y="86" font-size="15" fill="#9fb0c2" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">命令退出码非零</text>
+
+      <rect x="464" y="0" width="212" height="108" rx="14" fill="#0b121e" stroke="#26374b"/>
+      <text x="486" y="56" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="34" font-weight="800" fill="#38bdf8">21 天</text>
+      <text x="486" y="86" font-size="15" fill="#9fb0c2" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">实测历史跨度（要 6 个月）</text>
+    </g>
+
+    <g transform="translate(838, 126)">
+      <rect x="0" y="0" width="280" height="334" rx="18" fill="#08101a" stroke="#23374f" stroke-width="1.5"/>
+      <text x="140" y="36" font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="12" font-weight="700" fill="#7c93aa" text-anchor="middle" letter-spacing="2">TOP TOOLS · 5,348 CALLS</text>
+
+      <g font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="10.5">
+        <text x="22" y="68" fill="#bef264">run_command</text>
+        <rect x="120" y="58" width="100" height="12" rx="3" fill="#3f6212" stroke="#a3e635"/>
+        <text x="228" y="68" fill="#d9f99d">2,215</text>
+
+        <text x="22" y="98" fill="#7dd3fc">read_file</text>
+        <rect x="120" y="88" width="62" height="12" rx="3" fill="#0c4a6e" stroke="#38bdf8"/>
+        <text x="228" y="98" fill="#bae6fd">1,364</text>
+
+        <text x="22" y="128" fill="#94a3b8">update_steps</text>
+        <rect x="120" y="118" width="17" height="12" rx="3" fill="#1e293b" stroke="#475569"/>
+        <text x="228" y="128" fill="#cbd5e1">378</text>
+
+        <text x="22" y="158" fill="#94a3b8">call_mcp_tool</text>
+        <rect x="120" y="148" width="16" height="12" rx="3" fill="#1e293b" stroke="#475569"/>
+        <text x="228" y="158" fill="#cbd5e1">358</text>
+
+        <text x="22" y="188" fill="#94a3b8">write_file</text>
+        <rect x="120" y="178" width="15" height="12" rx="3" fill="#1e293b" stroke="#475569"/>
+        <text x="228" y="188" fill="#cbd5e1">325</text>
+
+        <text x="22" y="218" fill="#94a3b8">edit_file</text>
+        <rect x="120" y="208" width="10" height="12" rx="3" fill="#1e293b" stroke="#475569"/>
+        <text x="228" y="218" fill="#cbd5e1">232</text>
+
+        <text x="22" y="248" fill="#64748b" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">其余 8 种</text>
+        <text x="228" y="248" fill="#94a3b8">476</text>
+      </g>
+
+      <line x1="22" y1="266" x2="258" y2="266" stroke="#23374f"/>
+      <text x="22" y="290" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="9.5" fill="#8fa8bd">前两名合计 67.0%</text>
+      <text x="22" y="310" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="9.5" fill="#8fa8bd">读/写/改 三类合计 35.9%</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500">
+  <defs>
+    <linearGradient id="bgSc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bgSc)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', sans-serif">
+    <text x="34" y="40" font-size="18" font-weight="700" fill="#eef2f6" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">失败不是印象，是四种可数的库存</text>
+    <text x="34" y="62" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11.5" fill="#7c93aa">10,529 条记录里能直接抓出来的"失败样本"，够建第一批评估用例</text>
+
+    <!-- 4 cards -->
+    <rect x="34" y="86" width="212" height="120" rx="12" fill="#1b1416" stroke="#6d3a2c"/>
+    <text x="52" y="114" font-family="JetBrains Mono, monospace" font-size="11" fill="#fdba74">exit_code ≠ 0</text>
+    <text x="52" y="152" font-family="JetBrains Mono, monospace" font-size="34" font-weight="800" fill="#fb923c">104</text>
+    <text x="52" y="178" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" fill="#e8c9a6">/ 1,451 条退出码 = 7.2%</text>
+
+    <rect x="262" y="86" width="212" height="120" rx="12" fill="#1b1416" stroke="#6d3a2c"/>
+    <text x="280" y="114" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" fill="#fdba74">error 字段非空</text>
+    <text x="280" y="152" font-family="JetBrains Mono, monospace" font-size="34" font-weight="800" fill="#fb923c">288</text>
+    <text x="280" y="178" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" fill="#e8c9a6">/ 10,529 条记录 = 2.7%</text>
+
+    <rect x="490" y="86" width="212" height="120" rx="12" fill="#171022" stroke="#4c1b95"/>
+    <text x="508" y="114" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" fill="#c4b5fd">ERROR_MESSAGE 类型</text>
+    <text x="508" y="152" font-family="JetBrains Mono, monospace" font-size="34" font-weight="800" fill="#a78bfa">160</text>
+    <text x="508" y="178" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" fill="#ddd6fe">/ 10,529 条 = 1.5%</text>
+
+    <rect x="718" y="86" width="208" height="120" rx="12" fill="#0c1a24" stroke="#0c4a6e"/>
+    <text x="736" y="114" font-family="JetBrains Mono, monospace" font-size="11" fill="#7dd3fc">truncated_fields</text>
+    <text x="736" y="152" font-family="JetBrains Mono, monospace" font-size="34" font-weight="800" fill="#38bdf8">1,694</text>
+    <text x="736" y="178" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" fill="#bae6fd">/ 10,529 条 = 16.1%</text>
+
+    <!-- exit code detail -->
+    <rect x="34" y="222" width="446" height="136" rx="12" fill="#0d1522" stroke="#22344d"/>
+    <text x="52" y="248" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#e2e8f0">退出码分布（1,451 条）</text>
+    <g font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="11">
+      <text x="52" y="276" fill="#a7f3d0">0</text>
+      <rect x="90" y="266" width="310" height="16" rx="4" fill="#155449" stroke="#2b8a75"/>
+      <text x="410" y="280" fill="#a7f3d0">1,347</text>
+
+      <text x="52" y="302" fill="#fdba74">1</text>
+      <rect x="90" y="292" width="24" height="16" rx="4" fill="#5c3a1a" stroke="#fb923c"/>
+      <text x="124" y="306" fill="#fdba74">101</text>
+
+      <text x="52" y="328" fill="#cbd5e1">128</text>
+      <rect x="90" y="318" width="3" height="16" rx="1" fill="#33465c"/>
+      <text x="104" y="332" fill="#94a3b8">1</text>
+
+      <text x="52" y="352" fill="#cbd5e1">8 · 2</text>
+      <rect x="90" y="342" width="3" height="16" rx="1" fill="#33465c"/>
+      <text x="104" y="356" fill="#94a3b8" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">各 1</text>
+    </g>
+
+    <!-- interpretation -->
+    <rect x="496" y="222" width="430" height="136" rx="12" fill="#0d1a14" stroke="#3f6212"/>
+    <text x="514" y="248" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#bef264">怎么读这四个数</text>
+    <g font-family="Inter, sans-serif" font-size="11.5" fill="#c8e6c0">
+      <text x="514" y="274" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">· 104 条非零退出里，101 条都是 1 —— 同一类失败，不是随机噪声。</text>
+      <text x="514" y="296" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">· 1,694 条截断比失败多 16 倍 —— "被截断"比"报错"更常见，更阴。</text>
+      <text x="514" y="318" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">· 288 条 error 与 160 条 ERROR_MESSAGE 重叠，合并要去重。</text>
+      <text x="514" y="340" fill="#a3e635" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">· 能转成评估的总量：104 + 288 ≈ 392 条（去重后更少）</text>
+    </g>
+
+    <!-- bottom -->
+    <rect x="34" y="374" width="892" height="104" rx="12" fill="#0d1522" stroke="#1e2d42"/>
+    <text x="52" y="400" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" font-weight="700" fill="#e2e8f0">"把历史转成评估"这一步的原材料，就是上面四个数</text>
+    <g font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="11" fill="#9fb0c2">
+      <text x="52" y="426" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">做法：筛出 exit_code≠0 与 error 非空的记录 → 把当时的命令与输入抽出来 → 写成可复现的用例（输入/期望/实际）</text>
+      <text x="52" y="448" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">判据：复现时同样的失败是否还能触发。能 → 进评估集；不能 → 是环境问题，单独归档。</text>
+      <text x="52" y="468" fill="#fdba74" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">本机没有现成评估集：这 392 条是唯一还没被利用的失败素材。</text>
+    </g>
+  </g>
+</svg>

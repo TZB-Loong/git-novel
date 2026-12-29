@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520">
+  <defs>
+    <linearGradient id="bgSb" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="520" rx="18" fill="url(#bgSb)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', sans-serif">
+    <text x="34" y="40" font-size="18" font-weight="700" fill="#eef2f6" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">5,348 次工具调用：两种调用吃掉三分之二</text>
+    <text x="34" y="62" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11.5" fill="#7c93aa">10529 条 transcript 记录 × tool_calls 字段全量统计（已去重，只读 transcript.jsonl）</text>
+
+    <!-- bar chart: scale 2215 -> 520px -->
+    <g font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="11">
+      <text x="150" y="108" text-anchor="end" fill="#bef264">run_command</text>
+      <rect x="160" y="94" width="440" height="22" rx="5" fill="#3f6212" stroke="#a3e635"/>
+      <text x="608" y="110" fill="#d9f99d">2,215 · 41.4%</text>
+
+      <text x="150" y="146" text-anchor="end" fill="#7dd3fc">read_file</text>
+      <rect x="160" y="132" width="271" height="22" rx="5" fill="#0c4a6e" stroke="#38bdf8"/>
+      <text x="439" y="148" fill="#bae6fd">1,364 · 25.5%</text>
+
+      <text x="150" y="184" text-anchor="end" fill="#cbd5e1">update_steps</text>
+      <rect x="160" y="170" width="75" height="22" rx="5" fill="#1e293b" stroke="#475569"/>
+      <text x="243" y="186" fill="#cbd5e1">378 · 7.1%</text>
+
+      <text x="150" y="222" text-anchor="end" fill="#cbd5e1">call_mcp_tool</text>
+      <rect x="160" y="208" width="71" height="22" rx="5" fill="#1e293b" stroke="#475569"/>
+      <text x="239" y="224" fill="#cbd5e1">358 · 6.7%</text>
+
+      <text x="150" y="260" text-anchor="end" fill="#cbd5e1">write_file</text>
+      <rect x="160" y="246" width="64" height="22" rx="5" fill="#1e293b" stroke="#475569"/>
+      <text x="232" y="262" fill="#cbd5e1">325 · 6.1%</text>
+
+      <text x="150" y="298" text-anchor="end" fill="#cbd5e1">edit_file</text>
+      <rect x="160" y="284" width="46" height="22" rx="5" fill="#1e293b" stroke="#475569"/>
+      <text x="214" y="300" fill="#cbd5e1">232 · 4.3%</text>
+
+      <text x="150" y="336" text-anchor="end" fill="#94a3b8">send_message</text>
+      <rect x="160" y="322" width="19" height="22" rx="5" fill="#1e293b" stroke="#475569"/>
+      <text x="187" y="338" fill="#94a3b8">97 · 1.8%</text>
+
+      <text x="150" y="374" text-anchor="end" fill="#94a3b8">search_web</text>
+      <rect x="160" y="360" width="18" height="22" rx="5" fill="#1e293b" stroke="#475569"/>
+      <text x="186" y="376" fill="#94a3b8">88 · 1.6%</text>
+
+      <text x="150" y="412" text-anchor="end" fill="#94a3b8">generate_image</text>
+      <rect x="160" y="398" width="17" height="22" rx="5" fill="#1e293b" stroke="#475569"/>
+      <text x="185" y="414" fill="#94a3b8">86 · 1.6%</text>
+
+      <text x="150" y="450" text-anchor="end" fill="#94a3b8">invoke_subagent</text>
+      <rect x="160" y="436" width="14" height="22" rx="5" fill="#1e293b" stroke="#475569"/>
+      <text x="182" y="452" fill="#94a3b8">70 · 1.3%</text>
+
+      <text x="150" y="488" text-anchor="end" fill="#64748b" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">其余 5 种</text>
+      <rect x="160" y="474" width="27" height="22" rx="5" fill="#1e293b" stroke="#475569"/>
+      <text x="195" y="490" fill="#94a3b8">135 · 2.5%</text>
+    </g>
+
+    <!-- side notes -->
+    <g>
+      <rect x="754" y="90" width="172" height="128" rx="10" fill="#0d1a14" stroke="#3f6212"/>
+      <text x="770" y="114" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="10.5" fill="#bef264">前两名 = 67.0%</text>
+      <text x="770" y="138" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11.5" fill="#cbd5e1">命令执行 + 读文件</text>
+      <text x="770" y="158" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11.5" fill="#cbd5e1">是真正的摩擦面</text>
+      <text x="770" y="182" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" fill="#8fa8bd">先审这两类，其余 8 种</text>
+      <text x="770" y="200" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" fill="#8fa8bd">加起来不到 1/3。</text>
+    </g>
+    <g>
+      <rect x="754" y="230" width="172" height="128" rx="10" fill="#0c1a24" stroke="#0c4a6e"/>
+      <text x="770" y="254" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="10.5" fill="#7dd3fc">读/写/改 三类</text>
+      <text x="770" y="278" font-family="Inter, sans-serif" font-size="11.5" fill="#cbd5e1">read 1,364</text>
+      <text x="770" y="298" font-family="Inter, sans-serif" font-size="11.5" fill="#cbd5e1">write 325 · edit 232</text>
+      <text x="770" y="322" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" fill="#8fa8bd">合计 1,921 次 = 35.9%</text>
+      <text x="770" y="342" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" fill="#8fa8bd">同一文件反复读最可疑</text>
+    </g>
+    <g>
+      <rect x="754" y="370" width="172" height="124" rx="10" fill="#171022" stroke="#4c1d95"/>
+      <text x="770" y="394" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="10.5" fill="#c4b5fd">摊到每次模型响应</text>
+      <text x="770" y="420" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11.5" fill="#cbd5e1">3,948 条响应</text>
+      <text x="770" y="440" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11.5" fill="#cbd5e1">配 5,348 次调用</text>
+      <text x="770" y="464" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" fill="#a9a0c9">1.35 次 / 响应 ——</text>
+      <text x="770" y="482" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11" fill="#a9a0c9">还没到"批量并行"</text>
+    </g>
+  </g>
+</svg>

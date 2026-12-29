@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <linearGradient id="bgSd" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" rx="18" fill="url(#bgSd)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', sans-serif">
+    <text x="34" y="40" font-size="18" font-weight="700" fill="#eef2f6" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">声称与本机实测：十条里只有五条能被数字检验</text>
+    <text x="34" y="62" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="11.5" fill="#7c93aa">左列是清单里的主张，右列是本机账本能给出的回答</text>
+
+    <g font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#7c93aa">
+      <text x="34" y="92" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">清单条目</text>
+      <text x="190" y="92" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">它的主张</text>
+      <text x="470" y="92" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">本机能给什么</text>
+      <text x="760" y="92" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">结论</text>
+    </g>
+    <line x1="34" y1="100" x2="926" y2="100" stroke="#24374d"/>
+
+    <g font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="10.5">
+      <rect x="28" y="106" width="904" height="38" rx="8" fill="#0d1522" stroke="#1b2b3f"/>
+      <text x="34" y="130" fill="#cbd5e1" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">01 保留历史 6 个月</text>
+      <text x="190" y="130" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">审计的前提</text>
+      <text x="470" y="130" fill="#67e8f9" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">本机只有 21 天、10,529 条</text>
+      <text x="760" y="130" fill="#a3e635" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">够用，不够 6 个月</text>
+
+      <rect x="28" y="148" width="904" height="38" rx="8" fill="#0d1522" stroke="#1b2b3f"/>
+      <text x="34" y="172" fill="#cbd5e1" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">02 找计算瓶颈</text>
+      <text x="190" y="172" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">减少算力消耗</text>
+      <text x="470" y="172" fill="#67e8f9">run_command 2,215 + read 1,364</text>
+      <text x="760" y="172" fill="#a3e635" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">有 67.0% 的靶子</text>
+
+      <rect x="28" y="190" width="904" height="38" rx="8" fill="#0d1522" stroke="#1b2b3f"/>
+      <text x="34" y="214" fill="#cbd5e1" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">03 慢工具审计</text>
+      <text x="190" y="214" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">等待时间可测</text>
+      <text x="470" y="214" fill="#67e8f9" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">日志无耗时字段 → 需另埋点</text>
+      <text x="760" y="214" fill="#fdba74" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">有工具没数据</text>
+
+      <rect x="28" y="232" width="904" height="38" rx="8" fill="#0d1522" stroke="#1b2b3f"/>
+      <text x="34" y="256" fill="#cbd5e1" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">04 找 10 倍收益</text>
+      <text x="190" y="256" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">提速 4 倍</text>
+      <text x="470" y="256" fill="#fdba74" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">无基线，无对照，无复测</text>
+      <text x="760" y="256" fill="#fb923c" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">是目标不是结果</text>
+
+      <rect x="28" y="274" width="904" height="38" rx="8" fill="#0d1522" stroke="#1b2b3f"/>
+      <text x="34" y="298" fill="#cbd5e1" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">05 失败转评估</text>
+      <text x="190" y="298" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">反复失败变用例</text>
+      <text x="470" y="298" fill="#67e8f9" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">exit≠0 104 · error 288 · 截断 1,694</text>
+      <text x="760" y="298" fill="#a3e635" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">392 条现成样本</text>
+
+      <rect x="28" y="316" width="904" height="38" rx="8" fill="#0d1522" stroke="#1b2b3f"/>
+      <text x="34" y="340" fill="#cbd5e1" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">06 冗余代码审计</text>
+      <text x="190" y="340" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">只报告不改码</text>
+      <text x="470" y="340" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">本仓库 79 篇 md + 单测 65 条</text>
+      <text x="760" y="340" fill="#fdba74" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">要单独试一次</text>
+
+      <rect x="28" y="358" width="904" height="38" rx="8" fill="#0d1522" stroke="#1b2b3f"/>
+      <text x="34" y="382" fill="#cbd5e1" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">07 成本与等待</text>
+      <text x="190" y="382" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">两轮无改进即停</text>
+      <text x="470" y="382" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">token 账已有（93.9% 缓存读）</text>
+      <text x="760" y="382" fill="#a3e635" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">口径可套用</text>
+
+      <rect x="28" y="400" width="904" height="38" rx="8" fill="#0d1522" stroke="#1b2b3f"/>
+      <text x="34" y="424" fill="#cbd5e1" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">08 PR/issue 清理</text>
+      <text x="190" y="424" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">30 并发审</text>
+      <text x="470" y="424" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">本机无 PR 流（单人直推 main）</text>
+      <text x="760" y="424" fill="#64748b" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">不适用</text>
+
+      <rect x="28" y="442" width="904" height="38" rx="8" fill="#0d1522" stroke="#1b2b3f"/>
+      <text x="34" y="466" fill="#cbd5e1" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">09 清无用测试</text>
+      <text x="190" y="466" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">跑 10 次看 30 天 CI</text>
+      <text x="470" y="466" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">无常驻 CI 失败库</text>
+      <text x="760" y="466" fill="#64748b" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">不适用</text>
+
+      <rect x="28" y="484" width="904" height="38" rx="8" fill="#0d1522" stroke="#1b2b3f"/>
+      <text x="34" y="508" fill="#cbd5e1" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">10 CI 加速 2–4×</text>
+      <text x="190" y="508" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">并行化 + 换平台</text>
+      <text x="470" y="508" fill="#8fa8bd" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">本机构建 1.8s（热）/ 14.6s（冷）</text>
+      <text x="760" y="508" fill="#64748b" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">目标已达成</text>
+    </g>
+  </g>
+</svg>
