@@ -134,6 +134,13 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Author `display` rules (.poster-card, .entry-row, ...) outrank the UA
+   `[hidden] { display: none }` rule, so `el.hidden = true` silently kept
+   filtered cards on screen. Force it here once, for every element. */
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -593,6 +600,30 @@ select {
   grid-template-rows: 1fr 1fr;
   gap: 1.1rem;
   min-width: 0;
+}
+
+/* Filters hide individual cards; the grid then has to reflow instead of
+   leaving an empty 1.56fr column or an empty second side row. */
+.bento-grid[data-visible="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.bento-grid[data-lead-visible="0"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.bento-grid[data-lead-visible="0"] .bento-side {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: 1fr;
+}
+
+.bento-grid[data-lead-visible="0"] .bento-side[data-visible="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.bento-side[data-visible="1"] {
+  grid-template-rows: 1fr;
 }
 
 .gallery-grid {

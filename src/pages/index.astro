@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import NoteCard from '../components/NoteCard.astro';
 import { sortByDateDesc } from '../lib/date';
-import { collectTagCounts } from '../lib/archive';
+import { collectTagCounts, pickWindowTags } from '../lib/archive';
 import { excerptFromBody } from '../lib/excerpt';
 import { SITE_CONFIG } from '../lib/config';
 
@@ -18,7 +18,15 @@ const galleryEntries = sortedNotes.slice(3, 12);
 const leadExcerpt = lead ? excerptFromBody(lead.body ?? '', 92) : '';
 
 const allTagCounts = collectTagCounts(visibleNotes);
-const topTags = allTagCounts.slice(0, 8);
+const globalTagTotals = new Map(allTagCounts);
+// 首页只渲染最新 12 篇（lead + 2 张侧栏 + 9 张画廊），所以筛选页签必须取自
+// 这 12 篇本身：否则「架构设计 7」这类页签点下去一个卡片也匹配不到。
+const windowEntries = [
+  ...(lead ? [lead] : []),
+  ...sideFeatured,
+  ...galleryEntries,
+];
+const topTags = pickWindowTags(windowEntries, 8);
 
 const years = visibleNotes.map((n) => n.data.pubDate.getUTCFullYear());
 const startYear = years.length > 0 ? Math.min(...years) : 2026;
@@ -60,8 +68,10 @@ const baseURL = import.meta.env.BASE_URL.endsWith('/')
           type="button"
           class="chip"
           data-home-tag={tag}
-          data-tag-total={String(count)}
+          data-tag-total={String(globalTagTotals.get(tag) ?? count)}
+          data-tag-window={String(count)}
           aria-pressed="false"
+          title={`本页 ${count} 篇 · 站内共 ${globalTagTotals.get(tag) ?? count} 篇`}
         >
           {tag}
           <small>{count}</small>
@@ -119,76 +129,99 @@ const baseURL = import.meta.env.BASE_URL.endsWith('/')
     const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-home-tag]'));
     if (chips.length === 0) return;
     if (chips[0].dataset.bound === '1') return;
+    chips.forEach((chip) => {
+      chip.dataset.bound = '1';
+    });
 
     const bento = document.querySelector<HTMLElement>('[data-home-bento]');
+    const bentoSide = document.querySelector<HTMLElement>('.bento-side');
+    const leadCard = bento?.querySelector<HTMLElement>('.poster-card.is-lead') ?? null;
     const galleryHead = document.querySelector<HTMLElement>('[data-home-gallery-head]');
+    const galleryHeadCount = galleryHead?.querySelector<HTMLElement>('span') ?? null;
     const gallery = document.querySelector<HTMLElement>('[data-home-gallery]');
     const empty = document.querySelector<HTMLElement>('[data-home-empty]');
     const emptyLink = document.querySelector<HTMLAnchorElement>('[data-home-empty-link]');
     const cta = document.querySelector<HTMLAnchorElement>('[data-home-cta]');
     const cards = Array.from(document.querySelectorAll<HTMLElement>('.home-showcase .poster-card'));
     const baseURL = document.documentElement.dataset.base || '/';
-    const totalCount = cards.length;
     const defaultCtaText = cta?.textContent?.trim() ?? '';
+    const defaultHeadText = galleryHeadCount?.textContent?.trim() ?? '';
 
-    const apply = (tag: string, totalForTag: string) => {
+    const countVisible = (root: HTMLElement | null) =>
+      root ? Array.from(root.querySelectorAll<HTMLElement>('.poster-card')).filter((el) => !el.hidden).length : 0;
+
+    const apply = (tag: string) => {
+      const chip = chips.find((c) => c.dataset.homeTag === tag);
+      const resolvedTag = chip ? tag : 'all';
+      const globalTotal = chip?.dataset.tagTotal ?? '';
       let visible = 0;
+
       cards.forEach((card) => {
         const cardTags = (card.dataset.tags ?? '').split('|').filter(Boolean);
-        const match = tag === 'all' || cardTags.includes(tag);
+        const match = resolvedTag === 'all' || cardTags.includes(resolvedTag);
         card.hidden = !match;
         if (match) visible += 1;
       });
 
-      chips.forEach((chip) => {
-        const active = chip.dataset.homeTag === tag;
-        chip.classList.toggle('is-active', active);
-        chip.setAttribute('aria-pressed', String(active));
+      chips.forEach((c) => {
+        const active = c.dataset.homeTag === resolvedTag;
+        c.classList.toggle('is-active', active);
+        c.setAttribute('aria-pressed', String(active));
       });
 
-      if (tag === 'all') {
-        if (bento) bento.hidden = false;
-        if (galleryHead) galleryHead.hidden = false;
-        if (gallery) gallery.hidden = false;
-        if (empty) empty.hidden = true;
-        if (cta) {
-          cta.href = `${baseURL}notes/`;
-          cta.textContent = defaultCtaText;
-        }
-        return;
+      const bentoVisible = countVisible(bento);
+      const sideVisible = countVisible(bentoSide);
+      const galleryVisible = countVisible(gallery);
+
+      if (bento) {
+        bento.dataset.visible = String(bentoVisible);
+        bento.dataset.leadVisible = leadCard && !leadCard.hidden ? '1' : '0';
+        bento.hidden = bentoVisible === 0;
       }
-
-      const bentoVisible = bento
-        ? Array.from(bento.querySelectorAll<HTMLElement>('.poster-card')).some((el) => !el.hidden)
-        : false;
-      const galleryVisible = gallery
-        ? Array.from(gallery.querySelectorAll<HTMLElement>('.poster-card')).some((el) => !el.hidden)
-        : false;
-
-      if (bento) bento.hidden = !bentoVisible;
-      if (galleryHead) galleryHead.hidden = !galleryVisible;
-      if (gallery) gallery.hidden = !galleryVisible;
-      if (empty) empty.hidden = visible > 0;
+      if (bentoSide) {
+        bentoSide.dataset.visible = String(sideVisible);
+        bentoSide.hidden = sideVisible === 0;
+      }
+      if (gallery) gallery.hidden = galleryVisible === 0;
+      if (galleryHead) galleryHead.hidden = galleryVisible === 0;
+      if (galleryHeadCount) {
+        galleryHeadCount.textContent =
+          resolvedTag === 'all' ? defaultHeadText : `${galleryVisible} 篇匹配「${resolvedTag}」`;
+      }
+      if (empty) empty.hidden = visible !== 0;
       if (emptyLink) {
-        emptyLink.href = `${baseURL}notes/?tag=${encodeURIComponent(tag)}`;
-        emptyLink.textContent = `查看全部 #${tag}（${totalForTag} 篇）→`;
+        emptyLink.href = `${baseURL}notes/?tag=${encodeURIComponent(resolvedTag)}`;
+        emptyLink.textContent = globalTotal
+          ? `查看全部 #${resolvedTag}（${globalTotal} 篇）→`
+          : `查看全部 #${resolvedTag} →`;
       }
       if (cta) {
-        cta.href = `${baseURL}notes/?tag=${encodeURIComponent(tag)}`;
-        cta.textContent =
-          totalForTag && Number(totalForTag) > visible
-            ? `查看全部 #${tag}（${totalForTag} 篇）→`
-            : `在索引中打开 #${tag} →`;
+        if (resolvedTag === 'all') {
+          cta.href = `${baseURL}notes/`;
+          cta.textContent = defaultCtaText;
+        } else {
+          cta.href = `${baseURL}notes/?tag=${encodeURIComponent(resolvedTag)}`;
+          cta.textContent =
+            globalTotal && Number(globalTotal) > visible
+              ? `查看全部 #${resolvedTag}（${globalTotal} 篇）→`
+              : `在索引中打开 #${resolvedTag} →`;
+        }
       }
-      if (visible === totalCount && galleryHead) galleryHead.hidden = false;
+
+      const url = new URL(window.location.href);
+      if (resolvedTag === 'all') url.searchParams.delete('tag');
+      else url.searchParams.set('tag', resolvedTag);
+      window.history.replaceState(null, '', url);
     };
 
     chips.forEach((chip) => {
-      chip.dataset.bound = '1';
       chip.addEventListener('click', () => {
-        apply(chip.dataset.homeTag ?? 'all', chip.dataset.tagTotal ?? '');
+        apply(chip.dataset.homeTag ?? 'all');
       });
     });
+
+    const initial = new URLSearchParams(window.location.search).get('tag') ?? 'all';
+    apply(initial);
   };
 
   document.addEventListener('astro:page-load', initHomeFilters);

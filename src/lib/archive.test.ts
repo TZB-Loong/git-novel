@@ -1,6 +1,6 @@
 // src/lib/archive.test.ts
 import { describe, it, expect } from 'vitest';
-import { collectTagCounts, groupByYear } from './archive';
+import { collectTagCounts, groupByYear, pickWindowTags } from './archive';
 
 const make = (id: string, date: string, tags: string[] = []) => ({
   id,
@@ -69,5 +69,35 @@ describe('collectTagCounts', () => {
   it('ignores empty tag strings', () => {
     const entries = [make('a', '2026-01-01', ['', 'AI'])];
     expect(collectTagCounts(entries)).toEqual([['AI', 1]]);
+  });
+});
+
+describe('pickWindowTags', () => {
+  const entries = [
+    make('a', '2026-01-04', ['工程实践', '一手实测']),
+    make('b', '2026-01-03', ['工程实践', 'AI Agent']),
+    make('c', '2026-01-02', ['工程实践']),
+    make('d', '2026-01-01', ['一手实测', 'AI Agent']),
+  ];
+
+  it('counts only the entries it is given, so every chip has matches', () => {
+    const chips = pickWindowTags(entries.slice(0, 2));
+    expect(chips[0]).toEqual(['工程实践', 2]);
+    expect(Object.fromEntries(chips)).toEqual({
+      工程实践: 2,
+      'AI Agent': 1,
+      一手实测: 1,
+    });
+  });
+
+  it('caps the number of chips', () => {
+    const chips = pickWindowTags(entries, 2);
+    expect(chips).toHaveLength(2);
+    expect(chips[0]).toEqual(['工程实践', 3]);
+  });
+
+  it('returns nothing for an empty window or a non-positive limit', () => {
+    expect(pickWindowTags([], 8)).toEqual([]);
+    expect(pickWindowTags(entries, 0)).toEqual([]);
   });
 });

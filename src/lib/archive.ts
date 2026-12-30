@@ -53,3 +53,19 @@ export function collectTagCounts<T extends ArchiveEntry>(
     (a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh'),
   );
 }
+
+/**
+ * Pick the quick-filter chips for a page that renders only a window of the
+ * collection (the home page shows the newest N posts). The chips must come
+ * from that same window, otherwise a chip advertises a site-wide count while
+ * having zero cards to reveal. Badges therefore equal visible matches.
+ */
+export function pickWindowTags<T extends ArchiveEntry>(
+  entries: T[],
+  limit = 8,
+): Array<[string, number]> {
+  if (limit <= 0) return [];
+  return collectTagCounts(entries)
+    .filter(([, count]) => count > 0)
+    .slice(0, limit);
+}
