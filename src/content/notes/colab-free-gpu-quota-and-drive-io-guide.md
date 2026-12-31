@@ -2,7 +2,8 @@
 title: 告别黑盒封锁：Google Colab 免费 T4 算力分配机制、动态配额复苏与 Google Drive I/O 避坑指南
 pubDate: 2026-11-12
 cover: notes/colab-free-gpu-quota-and-drive-io-guide/cover.svg
-tags: [Google Colab, GPU算力, 云端算力, T4, 深度学习, PyTorch, Google Drive, I/O优化]
+tags: [深度学习]
+keywords: [Google Colab, GPU算力, 云端算力, T4, PyTorch, Google Drive, I/O优化]
 draft: false
 ---
 

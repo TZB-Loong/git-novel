@@ -2,7 +2,8 @@
 title: Chunked Prefill 与 PagedAttention 的吞吐博弈：为什么生产级推理依然逃不过首字与吞吐的互斥诅咒？
 pubDate: 2026-11-11
 cover: notes/chunked-prefill-pagedattention-vllm-benchmark/cover.svg
-tags: [Chunked Prefill, PagedAttention, vLLM, 大模型推理, Qwen2.5, 性能压测, 帕累托前沿, 系统工程]
+tags: [系统工程, 一手实测, 大模型推理, vLLM]
+keywords: [Chunked Prefill, PagedAttention, Qwen2.5, 帕累托前沿]
 draft: false
 ---
 

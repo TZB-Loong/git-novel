@@ -2,7 +2,8 @@
 title: 「无限免费」的社媒 API：Monid 免费层的真实额度与 Agent 接入账
 pubDate: 2026-12-10
 cover: notes/monid-free-social-api/cover.svg
-tags: [AI Agent, 社媒数据, Reddit, 限流, 成本控制, 工程实践]
+tags: [AI Agent, 工程实践, TokenOps]
+keywords: [社媒数据, Reddit, 限流]
 draft: false
 ---
 

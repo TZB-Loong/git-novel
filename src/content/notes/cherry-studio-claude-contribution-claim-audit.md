@@ -2,7 +2,8 @@
 title: "「代码贡献第一名是 Claude」站得住吗？——拿 Cherry Studio 的 1,146 条 co-author 提交实测一遍"
 pubDate: 2026-11-18
 cover: notes/cherry-studio-claude-contribution-claim-audit/cover.svg
-tags: [GitHub, 开源治理, AI 编程, Claude Code, Co-Authored-By, 播客笔记, 一手实测, Cherry Studio]
+tags: [Coding Agent, 一手实测, Claude Code]
+keywords: [GitHub, 开源治理, Co-Authored-By, 播客笔记, Cherry Studio]
 draft: false
 ---
 

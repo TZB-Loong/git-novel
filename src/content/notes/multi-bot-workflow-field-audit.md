@@ -2,7 +2,8 @@
 title: 1.28% 的人类在场：5.2 万条台账实测 18 Bot 协同的真实工作模式
 pubDate: 2026-11-18
 cover: notes/multi-bot-workflow-field-audit/cover.svg
-tags: [Multi-Agent, Bot 协作, 工作模式, OpenMausBot, 实测数据, 运维台账, 系统工程]
+tags: [多 Agent, 系统工程, 一手实测]
+keywords: [工作模式, OpenMausBot, 运维台账]
 draft: false
 ---
 

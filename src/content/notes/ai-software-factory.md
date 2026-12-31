@@ -2,7 +2,8 @@
 title: AI Software Factory — 工业化 AI 编程流水线
 pubDate: 2026-06-26
 cover: notes/ai-factory/cover.png
-tags: [AI, Agent, Comet, OpenSpec, Superpowers, TDD, 架构]
+tags: [AI Agent, 架构设计, Comet]
+keywords: [AI, OpenSpec, Superpowers, TDD]
 ---
 
 将野生的 AI 驯化为企业级开发团队。告别"许愿式"对话编程，搭建属于你的数字化流水线。

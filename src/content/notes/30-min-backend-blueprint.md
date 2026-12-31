@@ -2,7 +2,8 @@
 title: 30分钟后端速成蓝图：后端开发完整学习路线
 pubDate: 2026-07-17
 cover: notes/backend-blueprint/cover.png
-tags: [后端, 编程, 学习路线, 技术栈, Web开发]
+tags: [架构设计, 软件工程]
+keywords: [Web开发, HTTP, 架构模式]
 ---
 
 > 一份浓缩的后端开发速成蓝图，从核心概念到技术栈选择，从 HTTP 协议到架构模式，30 分钟带你建立后端开发的完整知识框架。

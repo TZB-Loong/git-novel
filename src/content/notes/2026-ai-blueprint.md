@@ -2,7 +2,8 @@
 title: 2026 AI 战略蓝图：全球人工智能生态全景解读
 pubDate: 2026-06-25
 cover: notes/ai-blueprint/title.png
-tags: [AI, 战略, 人工智能, 生态全景, 技术趋势]
+tags: [AI Agent, 大模型推理, 模型路由, 安全]
+keywords: [AI, 战略]
 ---
 
 > 这是一份 2026 年全球人工智能生态的战略简报，涵盖模型能力跃迁、多模型路由架构、AI Agent 全面接管软件工程、算力硬件军备竞赛、能源危机与 SMR 核反应堆方案、地缘合规与 AI 安全熔断等核心议题。

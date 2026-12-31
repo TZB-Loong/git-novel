@@ -2,7 +2,8 @@
 title: NotebookLM 数字神经中枢：从零散信息到智能体的知识管理革命
 pubDate: 2026-07-07
 cover: notes/_notebooklm/cover.png
-tags: [NotebookLM, AI, 知识管理, 信息处理, 数字智能体, Google]
+tags: [AI Agent, 知识工程]
+keywords: [NotebookLM, AI, Google]
 ---
 
 > 从被动搜索到主动认知，从零散文件夹到神经中枢。NotebookLM 重新定义了"知识工作"：它不只是另一个 AI 笔记工具，而是一个以你上传的专属语料库为核心、100% 忠于原始资料、具备完整知识转化飞轮的数字智能体。本文深入拆解这套从输入到创造的自动化引擎。

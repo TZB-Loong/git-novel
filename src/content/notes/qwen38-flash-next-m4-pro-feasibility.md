@@ -2,7 +2,8 @@
 title: Qwen3.8-Flash-Next 125B 本地落地评估：M4 Pro 48GB 上“硬盘来凑”为何不值得
 pubDate: 2026-08-31
 cover: notes/qwen38-flash-next-m4-pro/cover.svg
-tags: [Qwen, Qwen3.8-Flash-Next, Qwen4, 大模型, 本地部署, Apple Silicon, M4 Pro, 量化, MoE, 评估]
+tags: [评测, 大模型推理, 量化, MoE, Apple Silicon, M4 Pro, Qwen4]
+keywords: [Qwen, Qwen3.8-Flash-Next, 本地部署]
 ---
 
 一篇题为《125B 模型本地运行，显存不够硬盘来凑，居然真能跑》的文章在圈内流传，矛头指向阿里新放出的 Qwen3.8-Flash-Next。标题很有煽动力，恰好本机是 Mac mini M4 Pro 48GB，已验证过 SenseNova U1.5 35G 在 MPS 上的拦截与 Qwen 27B Q4 的可跑边界，有必要把这篇的说法逐项核实，再算一笔本地账。

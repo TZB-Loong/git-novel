@@ -2,7 +2,8 @@
 title: 终端 Coding Agent 补齐视觉之眼：Claude Code + ego lite 打造真机端到端测试与自愈闭环
 pubDate: 2026-11-12
 cover: notes/claude-code-and-ego-lite-e2e-testing-guide/cover.svg
-tags: [Claude Code, ego-lite, AI Agent, Web 自动化, 端到端测试, 运行时自愈, 浏览器架构]
+tags: [AI Agent, Claude Code]
+keywords: [ego-lite, Web 自动化, 端到端测试, 运行时自愈, 浏览器架构]
 draft: false
 ---
 

@@ -15,6 +15,8 @@ export interface SearchNoteItem {
   year: number;
   mins: number;
   tags: string[];
+  /** 自由关键词（非受控标签），只参与搜索匹配，不参与标签统计。 */
+  keywords?: string[];
   excerpt: string;
   cover: string;
   py: string;

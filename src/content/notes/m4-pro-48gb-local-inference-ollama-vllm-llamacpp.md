@@ -2,7 +2,8 @@
 title: 48GB M4 Pro 本地推理横评：Ollama vs vLLM-Metal vs llama.cpp，哪些数字能信？
 pubDate: 2026-12-07
 cover: notes/m4-pro-48gb-local-inference-ollama-vllm-llamacpp/cover.svg
-tags: [Apple Silicon, M4 Pro, Ollama, vLLM-Metal, llama.cpp, 本地推理]
+tags: [本地推理, Apple Silicon, M4 Pro, llama.cpp]
+keywords: [Ollama, vLLM-Metal]
 draft: true
 ---
 

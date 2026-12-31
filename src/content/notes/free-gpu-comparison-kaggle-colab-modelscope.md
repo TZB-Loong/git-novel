@@ -2,7 +2,8 @@
 title: 免费 GPU 横向对比总表：Kaggle、Colab、ModelScope 与免费额度的真实条款
 pubDate: 2026-12-07
 cover: notes/free-gpu-comparison-kaggle-colab-modelscope/cover.svg
-tags: [免费算力, Kaggle, Colab, ModelScope, GPU, 配额]
+tags: [Kaggle]
+keywords: [免费算力, Colab, ModelScope, GPU, 配额]
 draft: true
 ---
 

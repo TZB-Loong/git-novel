@@ -2,7 +2,8 @@
 title: "别为保真付费"
 pubDate: 2026-09-02
 cover: notes/2026-codexhost-qingyan/cover.png
-tags: ["CodexHost", "干货"]
+tags: [Coding Agent, 架构设计, Claude Code]
+keywords: [CodexHost, Harness, ACP]
 description: "同一段对话提炼的 3 个反常识，带 15 分钟清单"
 ---
 

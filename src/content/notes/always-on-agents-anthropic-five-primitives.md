@@ -2,7 +2,8 @@
 title: 常驻 Agent 的工程真相：拆解 Anthropic 五组件架构——收件箱、计时器、记忆、权限与发件箱
 pubDate: 2026-11-22
 cover: notes/always-on-agents-anthropic-five-primitives/cover.svg
-tags: [AI Agent, 架构设计, Anthropic, 常驻智能体, 事件驱动, 权限设计]
+tags: [AI Agent, 架构设计]
+keywords: [Anthropic, 事件驱动, 权限设计]
 draft: false
 ---
 

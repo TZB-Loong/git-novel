@@ -2,7 +2,8 @@
 title: 从玩具协议到企业中枢：Model Context Protocol (MCP) 规模化落地——动态工具路由（Tool-RAG）、FastMCP 微服务化与权限防逃逸
 pubDate: 2026-11-12
 cover: notes/mcp-enterprise-scale-tool-rag-and-security-guide/cover.svg
-tags: [MCP, Model Context Protocol, FastMCP, Tool-RAG, 动态路由, Agent安全, 协议架构]
+tags: [架构设计, 安全, MCP, RAG]
+keywords: [动态路由]
 draft: false
 ---
 

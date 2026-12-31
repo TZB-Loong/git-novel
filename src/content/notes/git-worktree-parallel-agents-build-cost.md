@@ -2,7 +2,8 @@
 title: 两棵树并行跑 Agent：git worktree 共享 501 MiB 对象库，代价是每棵树一份依赖
 pubDate: 2026-12-24
 cover: notes/git-worktree-parallel-agents-build-cost/cover.svg
-tags: [git, worktree, 并行, 多 Agent, 构建成本, 磁盘账本, 工程实践, 一手实测]
+tags: [多 Agent, 工程实践, 一手实测]
+keywords: [git, worktree, 并行, 构建成本, 磁盘账本]
 draft: false
 ---
 

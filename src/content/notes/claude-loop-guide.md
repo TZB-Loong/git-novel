@@ -2,7 +2,8 @@
 title: 构建无人值守的 AI 软件工厂
 pubDate: 2026-06-26
 cover: notes/unattended-factory/cover.png
-tags: [AI, Claude, /loop, Comet, 自动化, 架构]
+tags: [架构设计, 自动化, Comet]
+keywords: [AI, Claude, /loop]
 ---
 
 基于 Claude Code `/loop` 与 Comet 框架的自动化架构设计与实战指南。

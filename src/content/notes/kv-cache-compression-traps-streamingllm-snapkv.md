@@ -2,7 +2,8 @@
 title: KV Cache 的显存压缩陷阱：从 StreamingLLM 到 SnapKV，我们在丢掉长文本的哪些注意力？
 pubDate: 2026-11-10
 cover: notes/kv-cache-compression-traps-streamingllm-snapkv/cover.svg
-tags: [KV Cache, 显存优化, 大模型推理, StreamingLLM, SnapKV, Attention, 性能评测]
+tags: [一手实测, 大模型推理, 性能优化]
+keywords: [KV Cache, StreamingLLM, SnapKV, Attention]
 draft: false
 ---
 

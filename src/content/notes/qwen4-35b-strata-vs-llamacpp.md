@@ -2,7 +2,7 @@
 title: 同一台 M4 Pro 跑 Qwen4-35B：Strata 输给 llama.cpp，输在读题慢
 pubDate: 2026-12-12
 cover: notes/qwen4-35b-strata-vs-llamacpp/cover.svg
-tags: [Qwen4, llama.cpp, Apple Silicon, M4 Pro, MoE, 本地推理, 推测解码, 一手实测]
+tags: [一手实测, 本地推理, 推测解码, MoE, Apple Silicon, M4 Pro, llama.cpp, Qwen4]
 draft: false
 ---
 

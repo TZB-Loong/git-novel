@@ -2,7 +2,8 @@
 title: Agent 记忆：记得越多不一定越好——IBM 在 AppWorld 上踩过的七个坑
 pubDate: 2026-12-03
 cover: notes/agent-memory-dose/cover.svg
-tags: [AI Agent, 记忆, 上下文工程, 评测, AppWorld, 工程实践]
+tags: [AI Agent, 工程实践, 评测, 上下文管理]
+keywords: [AppWorld]
 draft: false
 ---
 

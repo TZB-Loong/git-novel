@@ -2,7 +2,8 @@
 title: 6GB 显存跑 MiniMax-H3：能跑，但省下的是 CUDA 依赖，不是等待时间
 pubDate: 2026-12-19
 cover: notes/h3-ncnn-vulkan-6gb-minimax-h3/cover.svg
-tags: [MiniMax-H3, ncnn, Vulkan, 本地推理, AI 视频, 低显存, 开源项目]
+tags: [本地推理]
+keywords: [MiniMax-H3, ncnn, Vulkan, AI 视频, 低显存, 开源项目]
 draft: false
 ---
 

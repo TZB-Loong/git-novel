@@ -2,7 +2,8 @@
 title: 企业接入大模型前先算三笔账：计价、网关与私有化边界
 pubDate: 2026-11-30
 cover: notes/enterprise-llm-three-bills/cover.svg
-tags: [企业AI, 成本治理, 大模型网关, TCO, 云平台, FinOps]
+tags: [系统工程, TokenOps, 模型路由]
+keywords: [企业AI]
 draft: false
 ---
 

@@ -2,7 +2,8 @@
 title: 白嫖 50 小时加速卡：Kaggle 免费 GPU/TPU 配额机制、手机防风控与 2× T4 显存最大化实战
 pubDate: 2026-11-12
 cover: notes/kaggle-free-gpu-tpu-quota-maximization/cover.svg
-tags: [Kaggle, GPU算力, TPU, PyTorch, 双卡训练, 算力优化, 深度学习, 机器学习]
+tags: [性能优化, 深度学习, Kaggle]
+keywords: [GPU算力, TPU, PyTorch, 双卡训练]
 draft: false
 ---
 

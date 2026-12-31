@@ -2,7 +2,8 @@
 title: DFlash2 本机实测：Apple M4 Pro 能跑，但没有加速
 pubDate: 2026-08-21
 cover: notes/dflash2-m4-test/cover.svg
-tags: [DFlash2, llama.cpp, Qwen3.8, Apple Silicon, 本地推理, 性能测试]
+tags: [一手实测, 本地推理, Apple Silicon, llama.cpp]
+keywords: [DFlash2, Qwen3.8]
 ---
 
 最近看到一篇关于 llama.cpp DFlash2 的文章：通过 draft model 先猜一段 token，再让主模型批量验证，Qwen3.8-27B 理论上可能获得 3～4 倍的解码加速。

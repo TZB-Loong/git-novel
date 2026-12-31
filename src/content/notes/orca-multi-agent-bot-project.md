@@ -2,7 +2,7 @@
 title: 多 Agent 团队不是多开窗口：Orca 的 Bot / Project 分工与成本闸门
 pubDate: 2026-12-20
 cover: notes/orca-multi-agent-bot-project/cover.svg
-tags: [Orca, 多 Agent, AI Agent, 工作流, 上下文管理, Token 成本, 本地优先]
+tags: [AI Agent, 多 Agent, 本地优先, TokenOps, 上下文管理, 自动化, Orca]
 draft: false
 ---
 

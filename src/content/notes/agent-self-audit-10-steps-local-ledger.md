@@ -2,7 +2,8 @@
 title: 十步 Agent 自审计：先拿本机 5,348 次工具调用对一遍账
 pubDate: 2026-12-29
 cover: notes/agent-self-audit-10-steps-local-ledger/cover.svg
-tags: [Agent 自审计, 工具调用, 会话历史, 失败样本, 成本账, 工程实践, 一手实测]
+tags: [工程实践, 一手实测]
+keywords: [Agent 自审计, 工具调用, 会话历史, 失败样本, 成本账]
 draft: false
 ---
 

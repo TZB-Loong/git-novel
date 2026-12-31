@@ -2,7 +2,8 @@
 title: Magpie 实战评测：43 个 Agent、一个本地网关，和它真正没做好的地方
 pubDate: 2026-11-26
 cover: notes/magpie-model-gateway-guide/cover.svg
-tags: [Magpie, AI Gateway, 模型路由, Claude Code, Codex, 开发者工具, 开源]
+tags: [模型路由, Claude Code, Codex, Magpie]
+keywords: [开发者工具, 开源]
 draft: false
 ---
 

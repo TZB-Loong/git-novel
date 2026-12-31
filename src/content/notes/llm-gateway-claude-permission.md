@@ -2,7 +2,8 @@
 title: IDE 的 AI 觉醒 — ACP 协议与 Claude Code 深度集成
 pubDate: 2026-06-26
 cover: notes/acp-ide/cover.png
-tags: [AI, ACP, Claude, IDE, IntelliJ, 架构]
+tags: [架构设计]
+keywords: [AI, ACP, Claude, IDE, IntelliJ]
 ---
 
 面向资深开发者与架构师的技术蓝图：打破终端壁垒，将顶级 AI 智能体无缝接入你的开发工作流。现代软件工程正从静态的代码编辑器进化为具备上下文感知的智能协作平台。

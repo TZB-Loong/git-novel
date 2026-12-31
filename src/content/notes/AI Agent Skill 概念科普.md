@@ -2,7 +2,8 @@
 title: AI Agent Skill 工程化蓝皮书 — 从提示词到结构化能力包
 pubDate: 2026-06-27
 cover: notes/skill-blueprint/cover.png
-tags: [AI, Agent, Skill, 架构, 工程化, 综述]
+tags: [AI Agent, 架构设计, 工程实践, Skill]
+keywords: [AI]
 ---
 
 深度解析、核心架构与最佳实践指南。

@@ -2,7 +2,8 @@
 title: 给 AI 编码 agent 装一个代码索引：GNU Global 在本机的实测
 pubDate: 2026-12-06
 cover: notes/gnu-global-code-index-for-agents/cover.svg
-tags: [AI 编码, GNU Global, 代码索引, Agent, 工具链, 工程实践]
+tags: [AI Agent, Coding Agent, 工程实践]
+keywords: [GNU Global, 代码索引, 工具链]
 draft: false
 ---
 

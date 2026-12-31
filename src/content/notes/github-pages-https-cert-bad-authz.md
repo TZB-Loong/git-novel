@@ -2,7 +2,8 @@
 title: 免费域名撞上 HTTPS 死锁：GitHub Pages 证书卡在 bad_authz 的完整排查与回退记录
 pubDate: 2026-11-24
 cover: notes/github-pages-https-cert-bad-authz/cover.svg
-tags: [GitHub Pages, HTTPS, 证书, DNSSEC, 免费域名, 故障排查]
+tags: [故障排查]
+keywords: [GitHub Pages, HTTPS, 证书, DNSSEC, 免费域名]
 draft: false
 ---
 

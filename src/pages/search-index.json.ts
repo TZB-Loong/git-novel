@@ -21,6 +21,7 @@ export async function GET(): Promise<Response> {
   const searchNotes: SearchNoteItem[] = await Promise.all(
     visible.map(async (entry) => {
       const tags = entry.data.tags ?? [];
+      const keywords = entry.data.keywords ?? [];
       const body = entry.body ?? '';
       const coverKey = entry.data.cover ? `/src/assets/${entry.data.cover}` : '';
       const mod = coverModules[coverKey]?.default;
@@ -46,9 +47,10 @@ export async function GET(): Promise<Response> {
         year,
         mins: estimateReadingMinutes(body),
         tags,
+        keywords,
         excerpt: excerptFromBody(body, 78),
         cover: coverUrl,
-        py: buildPinyinBlob(`${entry.data.title} ${tags.join(' ')}`),
+        py: buildPinyinBlob(`${entry.data.title} ${tags.join(' ')} ${keywords.join(' ')}`),
       };
     }),
   );

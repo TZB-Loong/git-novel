@@ -2,7 +2,8 @@
 title: 让开源 Devin 进企业生产：OpenHands 深度架构、Docker 双向沙盒隔离与长任务自愈实战
 pubDate: 2026-11-12
 cover: notes/openhands-enterprise-sandbox-and-eventstream-guide/cover.svg
-tags: [OpenHands, Devin, AI Agent, Docker 沙盒, 软件工程自动化, SWE-bench, 架构设计]
+tags: [AI Agent, 架构设计, 软件工程]
+keywords: [OpenHands, Devin, Docker 沙盒, SWE-bench]
 draft: false
 ---
 

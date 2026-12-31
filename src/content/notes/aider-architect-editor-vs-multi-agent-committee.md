@@ -2,7 +2,8 @@
 title: 为什么极简脚手架能吊打 Agent 委员会？从 Aider 架构看代码 Bot 的工程去魅
 pubDate: 2026-11-11
 cover: notes/aider-architect-editor-vs-multi-agent-committee/cover.svg
-tags: [Aider, 代码智能体, SWE-bench, Multi-Agent, 软件工程, Tree-sitter, Git Diff, 架构设计]
+tags: [多 Agent, Coding Agent, 架构设计, 软件工程]
+keywords: [Aider, SWE-bench, Tree-sitter, Git Diff]
 draft: false
 ---
 

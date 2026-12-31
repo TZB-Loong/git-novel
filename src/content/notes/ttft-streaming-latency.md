@@ -2,7 +2,8 @@
 title: 流式开了，用户还在等：首字延迟的七段账
 pubDate: 2026-12-04
 cover: notes/ttft-streaming-latency/cover.svg
-tags: [AI 应用, 流式输出, TTFT, 性能优化, SSE, 工程实践]
+tags: [工程实践, 性能优化]
+keywords: [AI 应用, 流式输出, TTFT, SSE]
 draft: false
 ---
 

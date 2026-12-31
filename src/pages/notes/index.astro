@@ -1,5 +1,5 @@
 ---
-// src/pages/notes/index.astro — dual-view archive with searchable 310-tag combobox & hover peek
+// src/pages/notes/index.astro — dual-view archive with searchable controlled-tag combobox & hover peek
 import { getCollection } from 'astro:content';
 import { getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -150,15 +150,17 @@ const baseURL = import.meta.env.BASE_URL.endsWith('/')
         <ol class="entry-list">
           {group.entries.map((entry) => {
             const tags = entry.data.tags ?? [];
+            const keywords = entry.data.keywords ?? [];
             const mins = estimateReadingMinutes(entry.body ?? '');
             const coverSrc = coverUrlMap.get(entry.id) ?? '';
-            const py = buildPinyinBlob(`${entry.data.title} ${tags.join(' ')}`);
+            const py = buildPinyinBlob(`${entry.data.title} ${tags.join(' ')} ${keywords.join(' ')}`);
             return (
               <li
                 class="entry-row"
                 data-note-id={entry.id}
                 data-year={String(group.year)}
                 data-tags={tags.join('|')}
+                data-keywords={keywords.join('|')}
                 data-title={entry.data.title}
                 data-py={py}
                 data-cover={coverSrc}
@@ -295,11 +297,12 @@ const baseURL = import.meta.env.BASE_URL.endsWith('/')
 
       rows.forEach((row) => {
         const tags = (row.dataset.tags ?? '').split('|').filter(Boolean);
+        const keywords = (row.dataset.keywords ?? '').split('|').filter(Boolean);
         const id = row.dataset.noteId ?? '';
         const matchesYear = activeYear === 'all' || row.dataset.year === activeYear;
         const matchesTag = activeTag === 'all' || tags.includes(activeTag);
         const matchesSaved = !savedOnly || bookmarks.has(id);
-        const haystack = `${row.dataset.title ?? ''} ${tags.join(' ')} ${row.dataset.py ?? ''}`.toLowerCase();
+        const haystack = `${row.dataset.title ?? ''} ${tags.join(' ')} ${keywords.join(' ')} ${row.dataset.py ?? ''}`.toLowerCase();
         const matchesQuery = tokens.every((tok) => haystack.includes(tok));
         const show = matchesYear && matchesTag && matchesSaved && matchesQuery;
         row.hidden = !show;

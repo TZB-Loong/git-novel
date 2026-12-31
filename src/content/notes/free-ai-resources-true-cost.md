@@ -2,7 +2,8 @@
 title: 「免费」的真实价签：把「无限免费」推文逐条拆到官方条款与一手实测
 pubDate: 2026-11-13
 cover: notes/free-ai-resources-true-cost/cover.svg
-tags: [免费额度, TokenOps, 云主机, 官方条款, 一手实测, 通行密钥]
+tags: [一手实测, TokenOps]
+keywords: [免费额度, 云主机, 官方条款, 通行密钥]
 draft: false
 ---
 

@@ -2,6 +2,7 @@
 export interface MatchableNote {
   title: string;
   tags: string[];
+  keywords?: string[];
   excerpt: string;
   py: string;
 }
@@ -22,6 +23,7 @@ export function matchesSearchNote(item: MatchableNote, rawQuery: string): boolea
   const haystack = [
     item.title.toLowerCase(),
     item.tags.join(' ').toLowerCase(),
+    (item.keywords ?? []).join(' ').toLowerCase(),
     item.excerpt.toLowerCase(),
     item.py.toLowerCase(),
   ].join(' ');

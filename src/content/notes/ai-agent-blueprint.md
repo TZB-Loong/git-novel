@@ -2,7 +2,8 @@
 title: 2026 AI Agent 工程化蓝皮书：从架构解构到生产治理
 pubDate: 2026-07-04
 cover: notes/agent-blueprint/title.png
-tags: [AI, Agent, 架构, 工程化, MCP, 多智能体]
+tags: [AI Agent, 多 Agent, 架构设计, 工程实践, MCP]
+keywords: [AI]
 ---
 
 > 这是一份面向 CTO / AI 架构师 / 高级开发者的 2026 AI Agent 工程化蓝皮书，系统解构 Agent 架构的核心范式、框架选型与生产治理策略。

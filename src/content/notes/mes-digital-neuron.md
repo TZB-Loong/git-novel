@@ -2,7 +2,8 @@
 title: "MES 数字神经元：基于 BFO 本体的全生命周期动态知识图谱架构"
 pubDate: 2026-07-15
 cover: notes/mes-digital-neuron/cover.png
-tags: [MES, 知识图谱, BFO本体, 数字孪生, 工业4.0, GraphRAG, 数据血缘, ISA-95]
+tags: [GraphRAG, 知识图谱]
+keywords: [MES, 数字孪生, 工业4.0, 数据血缘, ISA-95]
 ---
 
 > 需求文档、执行代码与底层数据表严重脱节是 MES 系统变更管理的核心困境——一次变更可能引发难以追溯的连锁故障。本文提出基于 BFO 本体与 D2K 引擎的架构蓝图，在语义层与物理层之间构建精准映射管道，实现从业务动作到每一列物理字段的 100% 全生命周期动态追溯。

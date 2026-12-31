@@ -2,7 +2,7 @@
 title: 用两张免费 T4 跑 256K 上下文：Qwen4-35B 的 Kaggle 免编译实战
 pubDate: 2026-12-07
 cover: notes/qwen4-35b-kaggle-t4x2-256k/cover.svg
-tags: [Qwen4, llama.cpp, Kaggle, 长上下文, 量化, 推理部署]
+tags: [大模型推理, 性能优化, 量化, Kaggle, llama.cpp, Qwen4]
 draft: false
 ---
 

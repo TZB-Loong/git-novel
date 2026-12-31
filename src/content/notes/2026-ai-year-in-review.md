@@ -2,7 +2,8 @@
 title: 2026 AI 年度对账：五个被数据推翻的叙事
 pubDate: 2026-12-15
 cover: notes/2026-ai-year-in-review/cover.svg
-tags: [AI, 年度复盘, 企业落地, Token 经济, AI Agent, 开源模型, 数据核对]
+tags: [AI Agent, TokenOps]
+keywords: [AI, 年度复盘, 企业落地, 开源模型, 数据核对]
 draft: false
 ---
 

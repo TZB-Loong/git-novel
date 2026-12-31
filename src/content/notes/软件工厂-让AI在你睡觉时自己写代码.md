@@ -2,7 +2,7 @@
 title: 软件工厂：让 AI 在你睡觉时自己写代码
 pubDate: 2026-07-29
 cover: notes/software-factory/cover.png
-tags: [AI软件工厂, 自动化编码, Agent工作流]
+tags: [AI Agent, Coding Agent]
 ---
 
 Cursor 和 Claude Code 让写代码变得前所未有的容易。但真正难的问题不是让 AI 写代码——是怎么让 AI 自己管自己。

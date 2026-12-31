@@ -2,7 +2,8 @@
 title: AI 3D 数字孪生实战：AI Agent + Blender MCP 从三视图到产线级 GLB 的全流程自动化
 pubDate: 2026-11-16
 cover: notes/ai-agent-blender-mcp-digital-twin-pipeline/cover.svg
-tags: [AI Agent, Blender MCP, 数字孪生, three.js, glTF, bpy, 建模 SOP]
+tags: [AI Agent, MCP]
+keywords: [数字孪生, three.js, glTF, bpy, 建模 SOP]
 draft: false
 ---
 

@@ -2,7 +2,8 @@
 title: 本地 Coding Agent 的透明代理：Magpie Gateway 统一路由、隐私脱敏与降本实战
 pubDate: 2026-11-12
 cover: notes/magpie-gateway-local-coding-agents-routing-and-privacy/cover.svg
-tags: [Magpie, Coding Agent, AI Gateway, 模型路由, 隐私脱敏, 本地大模型, 成本优化, 开发者工具]
+tags: [Coding Agent, 本地推理, TokenOps, 模型路由, 隐私安全, Magpie]
+keywords: [开发者工具]
 draft: false
 ---
 

@@ -2,7 +2,8 @@
 title: Thoughtworks 把 Text-to-SQL 打到 Hold：企业缺的不是模型，是语义层
 pubDate: 2026-12-01
 cover: notes/text-to-sql-enterprise-semantic-layer/cover.svg
-tags: [Text-to-SQL, 语义层, 数据分析, AI 应用, 评测, 企业落地]
+tags: [评测, 数据分析]
+keywords: [Text-to-SQL, 语义层, AI 应用, 企业落地]
 draft: false
 ---
 

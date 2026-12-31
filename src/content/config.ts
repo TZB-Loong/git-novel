@@ -6,7 +6,10 @@ export const notesSchema = z.object({
   title: z.string(),
   pubDate: z.coerce.date(),
   cover: z.string().optional(),
+  /** 受控主题标签（见 src/lib/taxonomy.ts），用于页签、筛选与相关推荐。 */
   tags: z.array(z.string()).optional(),
+  /** 自由关键词：只进搜索与文章页，不计入站内「标签」统计。 */
+  keywords: z.array(z.string()).optional(),
   draft: z.boolean().default(false),
 });
 

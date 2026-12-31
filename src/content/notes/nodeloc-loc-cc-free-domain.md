@@ -2,7 +2,8 @@
 title: "零成本，但不是你的资产：免费 .loc.cc 二级域名领取实录与四条硬约束"
 pubDate: 2026-11-16
 cover: notes/nodeloc-loc-cc-free-domain/cover.svg
-tags: [免费额度, 免费域名, 官方条款, 一手实测, 优惠码]
+tags: [一手实测]
+keywords: [免费额度, 免费域名, 官方条款, 优惠码]
 draft: false
 ---
 

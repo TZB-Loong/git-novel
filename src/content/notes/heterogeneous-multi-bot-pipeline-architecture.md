@@ -2,7 +2,8 @@
 title: 跨越基础设施孤岛：多 Bot 异构接力架构实战
 pubDate: 2026-11-11
 cover: notes/heterogeneous-multi-bot-pipeline-architecture/cover.svg
-tags: [Multi-Agent, Bot 协作, 基础设施, 异构算力, Kaggle, 沙盒隔离, 系统工程, 架构实战]
+tags: [多 Agent, 架构设计, 系统工程, Kaggle]
+keywords: [异构算力, 沙盒隔离]
 draft: false
 ---
 

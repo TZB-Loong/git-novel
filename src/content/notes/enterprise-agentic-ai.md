@@ -2,7 +2,8 @@
 title: 2026 企业级智能体架构蓝皮书：从 Copilot 到自治系统
 pubDate: 2026-06-25
 cover: notes/enterprise-ai/cover.png
-tags: [AI, Agent, 企业架构, 智能体, 自动化]
+tags: [AI Agent, 架构设计, 自动化]
+keywords: [AI]
 ---
 
 > 这是一份面向企业领导层的机密级战略简报，系统阐述了 2026 年企业级智能体（Agentic AI）从概念到落地的完整架构蓝图。

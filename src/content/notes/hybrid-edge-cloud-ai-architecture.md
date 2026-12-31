@@ -2,7 +2,7 @@
 title: 本地 Mac 与云端大模型的混合账本：用 7B 小模型做“脏活过滤”的端云协同架构
 pubDate: 2026-11-10
 cover: notes/hybrid-edge-cloud-ai-architecture/cover.svg
-tags: [端侧算力, TokenOps, 架构设计, 隐私安全, 混合架构]
+tags: [架构设计, 本地推理, TokenOps, 隐私安全]
 draft: false
 ---
 

@@ -2,7 +2,8 @@
 title: 打破自证闭环：为什么 AI 软件工程必须将“编码”与“验证”物理隔离？
 pubDate: 2026-11-10
 cover: notes/breaking-agent-validation-loop/cover.svg
-tags: [AI Agent, 软件工程, 自动化测试, 对抗性审查, 架构设计]
+tags: [AI Agent, 架构设计, 软件工程]
+keywords: [自动化测试, 对抗性审查]
 draft: false
 ---
 

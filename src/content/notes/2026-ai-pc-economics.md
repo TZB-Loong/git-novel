@@ -2,7 +2,8 @@
 title: 2026 AI PC 架构蓝图：算力经济学与端云智能路由
 pubDate: 2026-06-29
 cover: notes/_image/pc-economics-title.png
-tags: [AI, 算力经济学, AI PC, 端云协同, 硬件架构, 智能路由]
+tags: [TokenOps, 模型路由]
+keywords: [AI, AI PC, 端云协同, 硬件架构]
 ---
 
 > 云端 API 成本正在反弹，本地 NPU 算力日渐充裕，2026 年的算力架构决策已不再是「上云还是本地」的二元选择，而是构建 **智能路由与任务编排的混合架构**。本文深入分析 Token 级经济学、硬件准入门槛、内存供应链危机，以及端云协同的终极答案。

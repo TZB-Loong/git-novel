@@ -2,7 +2,7 @@
 title: Agent 上线前的两条曲线：评测通过率与单任务成本
 pubDate: 2026-12-01
 cover: notes/agent-preflight-two-curves/cover.svg
-tags: [AI Agent, 评测, 成本工程, Token, 可观测性, 工程实践]
+tags: [AI Agent, 工程实践, 评测, TokenOps, 可观测性]
 draft: false
 ---
 

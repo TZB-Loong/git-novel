@@ -2,7 +2,8 @@
 title: 从向量检索到因果排障：制造业 GraphRAG 如何终结“报警关联与 FMEA 根因分析”的语义断层
 pubDate: 2026-11-12
 cover: notes/industrial-graphrag-fmea-root-cause-analysis/cover.svg
-tags: [制造业, GraphRAG, 工业知识库, FMEA, 故障诊断, 根因分析, 知识图谱, 工业AI]
+tags: [故障排查, GraphRAG, 知识工程, 知识图谱]
+keywords: [制造业, FMEA, 工业AI]
 draft: false
 ---
 

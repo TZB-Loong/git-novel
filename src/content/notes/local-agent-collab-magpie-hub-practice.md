@@ -2,7 +2,8 @@
 title: 十个本地 Agent 共用一个底座：Magpie Hub、技能路由与共享记忆实战
 pubDate: 2026-12-22
 cover: notes/local-agent-collab-magpie-hub-practice/cover.svg
-tags: [Magpie, CC-Switch, 多 Agent, MCP, Skill Router, 共享记忆, 上下文管理, 工程实践, 一手实测]
+tags: [多 Agent, 工程实践, 一手实测, 上下文管理, MCP, Magpie]
+keywords: [CC-Switch, Skill Router, 共享记忆]
 draft: false
 ---
 

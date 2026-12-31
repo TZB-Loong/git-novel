@@ -2,7 +2,8 @@
 title: 从 Comet 换到 Trellis：轻量 Agent 编排方案迁移实测
 pubDate: 2026-08-04
 cover: notes/trellis-vs-comet/cover.png
-tags: [Trellis, Comet, Agent, Workflow, 迁移]
+tags: [AI Agent, 自动化, Comet]
+keywords: [Trellis, 迁移]
 ---
 
 Comet 0.3.9 在我的博客项目里跑一套状态机工作流：Open、Design、Build、Verify、Archive 五个阶段，靠注入式技能驱动，每次操作写审计日志。这个项目只有我一个人维护，多数任务是写一篇笔记、跑构建、推送。状态机、子代理调度、审计追踪用不上，配置和上下文开销却一直背着。

@@ -2,7 +2,8 @@
 title: Codex 推理中断排查：Responses API 与 Chat Completions 之间的 thinking 丢失
 pubDate: 2026-08-05
 cover: notes/codex-thinking-interrupt/cover.png
-tags: [Codex, LLM, API, 代理, 推理模型, 故障排查]
+tags: [大模型推理, 故障排查, Codex]
+keywords: [API, 代理, 推理模型]
 ---
 
 推理模型（DeepSeek V4 Flash、Kimi K2 等）在生成正式回答前会先输出一段思考内容。这段内容在 API 层有专门的字段承载：OpenAI 风格接口叫 `reasoning_content`，Responses API 里以 `response.reasoning_summary_text.delta` 事件流式下发。当客户端与上游服务使用不同协议时，思考内容的跨协议透传就成了一个隐蔽的断点。

@@ -2,7 +2,8 @@
 title: 长上下文的“智商断崖”：Router-Worker 架构如何拯救被 1M Token 拖垮的 Agent？
 pubDate: 2026-11-10
 cover: notes/router-worker-defeating-context-cliff/cover.svg
-tags: [AI Agent, TokenOps, 架构设计, 状态机, 性能优化]
+tags: [AI Agent, 架构设计, 性能优化, TokenOps]
+keywords: [状态机]
 draft: false
 ---
 

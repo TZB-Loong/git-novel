@@ -2,7 +2,8 @@
 title: 告别闭源 Agent 垄断：从 @milindlabs 的 OpenMausBot 看“本地优先通讯录（Chat Roster）”多智能体架构
 pubDate: 2026-11-12
 cover: notes/openmausbot-local-first-chat-roster-architecture/cover.svg
-tags: [OpenMausBot, 多智能体, Local-First, 本地优先, Chat Roster, Agent 架构, 开源生态, 权限沙盒]
+tags: [AI Agent, 多 Agent, 本地优先]
+keywords: [OpenMausBot, Chat Roster, 开源生态, 权限沙盒]
 draft: false
 ---
 

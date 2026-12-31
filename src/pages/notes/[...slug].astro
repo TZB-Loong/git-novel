@@ -109,6 +109,16 @@ const baseURL = import.meta.env.BASE_URL.endsWith('/')
           ))}
         </div>
       )}
+      {entry.data.keywords && entry.data.keywords.length > 0 && (
+        <p class="keyword-line">
+          <span class="keyword-line-label">关键词</span>
+          {entry.data.keywords.map((word) => (
+            <a class="keyword-chip" href={`${baseURL}notes/?q=${encodeURIComponent(word)}`}>
+              {word}
+            </a>
+          ))}
+        </p>
+      )}
     </header>
 
     {coverHref && (

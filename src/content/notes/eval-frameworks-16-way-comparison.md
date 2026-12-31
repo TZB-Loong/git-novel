@@ -2,7 +2,8 @@
 title: 16 个评测框架的横评真相：先选层级，再选品牌——Data、Target、Judgment、Run 四件套与判分器自身的可信度
 pubDate: 2026-11-23
 cover: notes/eval-frameworks-16-way-comparison/cover.svg
-tags: [AI Agent, 评测, Eval, RAG, 工程质量, 框架选型]
+tags: [AI Agent, 工程实践, 评测, RAG]
+keywords: [框架选型]
 draft: false
 ---
 

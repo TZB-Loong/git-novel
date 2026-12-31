@@ -2,7 +2,8 @@
 title: Hermes Agent 无缝对接 NotebookLM 实践记录
 pubDate: 2026-07-30
 cover: notes/hermes-notebooklm/cover.png
-tags: [Hermes Agent, NotebookLM, 知识库, AI集成]
+tags: [知识工程]
+keywords: [Hermes Agent, NotebookLM, AI集成]
 ---
 
 Hermes Agent 和 NotebookLM 的集成在社区里讨论了一段时间。核心工具是 `notebooklm-py`，一个非官方的 NotebookLM Python API 和 CLI。网上有不少教程，但实际走一遍会发现认证环节有几个坑需要绕过去。

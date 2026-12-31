@@ -2,7 +2,8 @@
 title: 真实 Web 不是玩具靶场：Browser-Use 生产级落地——可访问性树剪枝、会话保活与防死循环实战
 pubDate: 2026-11-12
 cover: notes/browser-use-production-web-agent-guide/cover.svg
-tags: [Browser-Use, AI Agent, Playwright, Chrome DevTools Protocol, 可访问性树, 网页自动化, 生产级工程]
+tags: [AI Agent, 工程实践]
+keywords: [Browser-Use, Playwright, Chrome DevTools Protocol, 可访问性树, 网页自动化]
 draft: false
 ---
 

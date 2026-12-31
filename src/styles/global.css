@@ -1533,6 +1533,38 @@ select {
   color: var(--accent-ink);
 }
 
+/* 受控标签之外的自由关键词：比标签弱一档，点击进入搜索而不是标签筛选 */
+.keyword-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.7rem 0 0;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.keyword-line-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.keyword-chip {
+  padding: 0.16rem 0.5rem;
+  border-radius: var(--radius-pill);
+  border: 1px dashed var(--line-subtle);
+  color: var(--ink-muted);
+  transition: color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.keyword-chip:hover {
+  color: var(--accent-ink);
+  border-color: var(--accent-ink);
+}
+
 .cover-figure {
   max-width: 960px;
   margin: 0 auto 2.8rem;

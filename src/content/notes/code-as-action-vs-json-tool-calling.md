@@ -2,7 +2,8 @@
 title: 告别 50 个 JSON Schema：为什么“以代码为动作空间”正在终结传统 Tool Calling？
 pubDate: 2026-11-11
 cover: notes/code-as-action-vs-json-tool-calling/cover.svg
-tags: [Code-as-Action, Tool Calling, 智能体架构, REPL, Python 沙盒, 动作空间, Token 优化, 工程去魅]
+tags: [AI Agent, 工程实践, TokenOps]
+keywords: [Code-as-Action, Tool Calling, REPL, Python 沙盒, 动作空间]
 draft: false
 ---
 

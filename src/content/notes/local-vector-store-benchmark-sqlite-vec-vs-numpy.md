@@ -2,7 +2,8 @@
 title: 本地向量存储三选一：sqlite-vec 比 NumPy 慢 19 倍，但召回率一样
 pubDate: 2026-12-25
 cover: notes/local-vector-store-benchmark-sqlite-vec-vs-numpy/cover.svg
-tags: [向量检索, sqlite-vec, NumPy, 本地优先, 性能实测, 嵌入, 工程实践, 一手实测]
+tags: [工程实践, 一手实测, 本地优先]
+keywords: [向量检索, sqlite-vec, NumPy, 嵌入]
 draft: false
 ---
 

@@ -2,7 +2,8 @@
 title: 2027 年，你可能只需要这 3 个 Skill：原则、目标、验收
 pubDate: 2026-12-29
 cover: notes/agent-decision-skills-principles-goals-verification/cover.svg
-tags: [AI Agent, Skill, 原则, 目标, 验收, 决策, 工程实践]
+tags: [AI Agent, 工程实践, Skill]
+keywords: [原则, 目标, 验收, 决策]
 draft: false
 ---
 

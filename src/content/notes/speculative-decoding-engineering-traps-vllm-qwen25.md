@@ -2,7 +2,8 @@
 title: 推测解码的工程真相：为什么官方宣称的 2~3 倍提速在生产中成了吞吐负优化？
 pubDate: 2026-11-11
 cover: notes/speculative-decoding-engineering-traps-vllm-qwen25/cover.svg
-tags: [推测解码, vLLM, 大模型推理, Speculative Decoding, Qwen2.5, 性能评测, KV Cache]
+tags: [一手实测, 大模型推理, 推测解码, vLLM]
+keywords: [Qwen2.5, KV Cache]
 draft: false
 ---
 

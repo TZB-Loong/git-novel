@@ -2,7 +2,8 @@
 title: 多 Agent 是架构跃迁还是微服务倒退？从 X 论战看 Bot 系统的通信拓扑与死锁破局
 pubDate: 2026-11-11
 cover: notes/multi-agent-microservices-anti-pattern-and-event-orchestration/cover.svg
-tags: [Multi-Agent, AI Agent, 软件架构, 微服务, LangGraph, 通信拓扑, 分布式死锁, 系统工程]
+tags: [AI Agent, 多 Agent, 架构设计, 系统工程]
+keywords: [微服务, LangGraph, 通信拓扑, 分布式死锁]
 draft: false
 ---
 

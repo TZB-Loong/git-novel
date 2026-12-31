@@ -49,6 +49,12 @@
 
 **Schema 契约**：所有 frontmatter 的 schema 定义在 `src/content/config.ts`，有单测覆盖。
 
+**标签两层制**：`tags` 是受控标签（`src/lib/tag-taxonomy.json` 的 `canonical`，43 个），
+用于首页页签、索引页筛选、卡片主题与相关推荐；其余自由写法写进 `keywords`，只参与
+搜索与文章页展示，不计入「N 个标签」。同义写法由 `aliases` 折到受控标签上
+（`Agent → AI Agent`、`软件架构 → 架构设计`）。新增或改写标签后跑
+`node scripts/split-tags.mjs`（预演）/ `--write`（落盘），脚本幂等。
+
 ---
 
 ## 四、文档目录（docs/）

@@ -2,7 +2,8 @@
 title: SenseNova U1(.5) 本机部署实录：33G 真开源在 M4 Pro 上被 CUDA 拦住
 pubDate: 2026-08-29
 cover: notes/sensenova-u1-m4-pro/cover.svg
-tags: [SenseNova, 商汤, 文生图, Apple Silicon, M4 Pro, ComfyUI, 开源模型, 部署实录]
+tags: [一手实测, Apple Silicon, M4 Pro]
+keywords: [SenseNova, 商汤, 文生图, ComfyUI, 开源模型]
 ---
 
 商汤 SenseNova U1(.5) 以 35G 的 8B MoT 权重和 Apache 2.0 真开源在生图赛道引起关注。传言“本地可跑、显存友好、中文海报强”，恰好本机是一台 Mac mini M4 Pro 48G，已在 ComfyUI 跑通 Z-Image-Turbo + FLUX schnell 双引擎，于是做了一次从零拉权到冒烟的完整部署，记录每个卡点。

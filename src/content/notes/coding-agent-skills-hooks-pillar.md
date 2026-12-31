@@ -2,7 +2,8 @@
 title: Claude Code / Coding Agent 的技能与钩子：六篇实测的导航图
 pubDate: 2026-12-07
 cover: notes/coding-agent-skills-hooks-pillar/cover.svg
-tags: [Coding Agent, Claude Code, Skills, Hooks, MCP, 导航]
+tags: [Coding Agent, MCP, Skill, Claude Code]
+keywords: [Hooks, 导航]
 draft: true
 ---
 

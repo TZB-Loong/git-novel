@@ -2,7 +2,8 @@
 title: 国产免费算力天花板：ModelScope 魔搭 36h GPU、创空间免流镜像与零成本跑通 Qwen/DeepSeek 实战
 pubDate: 2026-11-12
 cover: notes/modelscope-free-gpu-and-space-guide/cover.svg
-tags: [ModelScope, 魔搭, GPU算力, Qwen, DeepSeek, 创空间, 深度学习, 大模型微调]
+tags: [深度学习]
+keywords: [ModelScope, 魔搭, GPU算力, Qwen, DeepSeek, 创空间, 大模型微调]
 draft: false
 ---
 

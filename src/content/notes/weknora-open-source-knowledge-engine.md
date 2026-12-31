@@ -2,7 +2,8 @@
 title: WeKnora：腾讯开源的企业级知识引擎，把死文档变成 RAG、Agent 与自演化 Wiki
 pubDate: 2026-09-16
 cover: notes/weknora/cover.png
-tags: [WeKnora, 腾讯开源, RAG, ReAct, Auto-Wiki, 知识管理, 企业级AI]
+tags: [RAG, 知识工程]
+keywords: [WeKnora, 腾讯开源, ReAct, Auto-Wiki, 企业级AI]
 ---
 
 > 这篇笔记的素材有三份：一份 14 页的 WeKnora 产品 PPT、一条 2026-09-15 出自 @shao__meng 的 X 推文，以及我在 2026-09-16 从 [Tencent/WeKnora](https://github.com/Tencent/WeKnora) 仓库拉下来的 GitHub API 快照。我的处理方式是：PPT 看它想讲的产品叙事，推文看它对外传播的卖点，仓库则当成判断“哪些说法当下成立”的底稿。下面把三者并排着看，凡是 PPT 或推文里的宣传口径、以及跟 README 对不上的数字，我都会单独标出来，不替它圆场。

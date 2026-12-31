@@ -2,7 +2,8 @@
 title: “Prompt 调优已死，运行时约束当立”：为什么顶级 Agent 团队正在逃离 Prompt Engineering？
 pubDate: 2026-11-10
 cover: notes/runtime-harness-over-prompt-engineering/cover.svg
-tags: [AI Agent, 架构设计, Harness, 编译器技术, 软件工程]
+tags: [AI Agent, 架构设计, 软件工程]
+keywords: [Harness, 编译器技术]
 draft: false
 ---
 

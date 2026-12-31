@@ -2,7 +2,8 @@
 title: 5000 个 Skill、每月 100 万次调用：Uber 把企业级 Agent 评测做成了什么样
 pubDate: 2026-11-27
 cover: notes/uber-agent-skills-at-enterprise-scale/cover.svg
-tags: [AI Agent, Skill, 企业级落地, 评测, OpenTelemetry, 工程治理]
+tags: [AI Agent, 工程实践, 评测, 可观测性, Skill]
+keywords: [企业级落地]
 draft: false
 ---
 

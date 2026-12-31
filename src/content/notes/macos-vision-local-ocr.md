@@ -2,7 +2,8 @@
 title: macOS Vision 本地读图：macvision skill 实践记录
 pubDate: 2026-08-03
 cover: notes/macos-vision/cover.png
-tags: [macOS, Vision, OCR, Skill, 本地优先]
+tags: [本地优先, Skill]
+keywords: [macOS, Vision, OCR]
 ---
 
 模型看不到图片时，读图通常要借云端 API。macOS 自带 Apple Vision.framework，OCR、场景识别、显著性分析都能在本机完成。o98k-ok/macvision-skill 把这个能力封装成 agent skill，上游是 ljh-sh/macvision（Apache-2.0）。本文记录从安装、自检到实测的完整过程。

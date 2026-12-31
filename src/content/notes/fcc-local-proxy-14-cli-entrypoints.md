@@ -2,7 +2,8 @@
 title: 14 个入口、20 家供应商、一个 8082 端口：本机 CLI 代理家族的实测解剖
 pubDate: 2026-12-23
 cover: notes/fcc-local-proxy-14-cli-entrypoints/cover.svg
-tags: [本地代理, Coding Agent, CLI, 协议转换, 流式续接, 环境变量, 工程实践, 一手实测]
+tags: [Coding Agent, 工程实践, 一手实测]
+keywords: [本地代理, CLI, 协议转换, 流式续接, 环境变量]
 draft: false
 ---
 

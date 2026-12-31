@@ -2,7 +2,8 @@
 title: LLMWiki 知识运行时：从 RAG 到"越用越值钱"的知识资产引擎
 pubDate: 2026-07-13
 cover: notes/llmwiki/cover.png
-tags: [LLMWiki, RAG, GraphRAG, 知识管理, AI架构, 知识工程]
+tags: [架构设计, RAG, GraphRAG, 知识工程]
+keywords: [LLMWiki]
 ---
 
 > 从 RAG 到 GraphRAG，再到 LLMWiki——每一次知识管理范式的跃迁，都在回答同一个问题：如何让每一次对话的洞见，不随聊天窗口关闭而消散？LLMWiki 将 LLM 从一个每次都重来的回答器，升级为一个越用越聪明、越用越值钱的知识运行时。

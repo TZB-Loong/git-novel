@@ -2,7 +2,8 @@
 title: 推理引擎开始自己改自己：Inferact 的自治推理系统，与 vLLM 开源边界的真实张力
 pubDate: 2026-11-25
 cover: notes/inferact-autonomous-inference-system/cover.svg
-tags: [vLLM, 推理优化, AI Agent, 开源治理, 商业模式, 推理基础设施]
+tags: [AI Agent, 系统工程, 性能优化, vLLM]
+keywords: [开源治理, 商业模式]
 draft: false
 ---
 

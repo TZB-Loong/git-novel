@@ -2,7 +2,8 @@
 title: MiniMax-H3 本地实测：33B 全模态模型在 48GB Mac 上的三条落地路线与真实耗时账本
 pubDate: 2026-11-13
 cover: notes/minimax-h3-local-benchmark-48gb-mac/cover.svg
-tags: [MiniMax-H3, 视频生成, 本地部署, Apple Silicon, GGUF, 量化, 全模态]
+tags: [量化, Apple Silicon]
+keywords: [MiniMax-H3, 视频生成, 本地部署, 全模态]
 draft: false
 ---
 

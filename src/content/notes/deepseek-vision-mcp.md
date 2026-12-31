@@ -2,7 +2,8 @@
 title: 给 DeepSeek 装上眼睛：Codex + GLM-4.6V-Flash 多模态集成
 pubDate: 2026-08-04
 cover: notes/deepseek-vision-mcp/cover.png
-tags: [DeepSeek, GLM-4.6V, MCP, 多模态, Codex]
+tags: [MCP, Codex]
+keywords: [DeepSeek, GLM-4.6V, 多模态]
 ---
 
 DeepSeek 擅长写代码，看不见图。Codex 拿它当推理模型时，截图、UI、报错弹窗都只能靠猜。解决办法是 MCP：把 GLM-4.6V-Flash 包装成工具，DeepSeek 调用它看图，拿回文字再推理。整套链路免费。

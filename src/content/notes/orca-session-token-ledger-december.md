@@ -2,7 +2,8 @@
 title: 一台工作机的 12 月 token 账：7.14 亿里 93.9% 是缓存读
 pubDate: 2026-12-28
 cover: notes/orca-session-token-ledger-december/cover.svg
-tags: [Token 账本, 会话存储, Orca, 缓存命中, 数据分析, 工程实践, 一手实测]
+tags: [工程实践, 一手实测, TokenOps, 数据分析, Orca]
+keywords: [会话存储, 缓存命中]
 draft: false
 ---
 
