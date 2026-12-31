@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500">
+  <defs>
+    <linearGradient id="bgP1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bgP1)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">
+    <text x="34" y="40" font-size="18" font-weight="700" fill="#eef2f6">三种摆法：同样的请求，换的只是「谁和谁住一张卡」</text>
+    <text x="34" y="62" font-size="11.5" fill="#7c93aa">每个矩形 = 一个 DP rank（模型副本 + 一块 KV 缓存）；组内 Agent 共享实例与步长</text>
+
+    <!-- 面板 1 -->
+    <g>
+      <rect x="34" y="84" width="286" height="360" rx="14" fill="#0d1522" stroke="#22344d"/>
+      <text x="54" y="114" font-size="14" font-weight="700" fill="#eef2f6">① 全混</text>
+      <text x="54" y="136" font-size="10.5" fill="#7c93aa">按到达顺序往里塞</text>
+
+      <rect x="54" y="154" width="246" height="112" rx="10" fill="#101b2b" stroke="#1e3a52"/>
+      <text x="66" y="176" font-size="10" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#5f7891">DP rank 0</text>
+      <rect x="66" y="188" width="66" height="26" rx="7" fill="#1e3a52"/><text x="99" y="205" text-anchor="middle" font-size="10" fill="#cfe6f7">A</text>
+      <rect x="140" y="188" width="66" height="26" rx="7" fill="#1e3a52"/><text x="173" y="205" text-anchor="middle" font-size="10" fill="#cfe6f7">B</text>
+      <rect x="214" y="188" width="66" height="26" rx="7" fill="#1e3a52"/><text x="247" y="205" text-anchor="middle" font-size="10" fill="#cfe6f7">C</text>
+      <rect x="66" y="224" width="140" height="26" rx="7" fill="#1e3a52"/><text x="136" y="241" text-anchor="middle" font-size="10" fill="#cfe6f7">D（prefill 重）</text>
+
+      <rect x="54" y="278" width="246" height="74" rx="10" fill="#101b2b" stroke="#1e3a52"/>
+      <text x="66" y="300" font-size="10" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#5f7891">DP rank 1</text>
+      <rect x="66" y="310" width="66" height="26" rx="7" fill="#1e3a52"/><text x="99" y="327" text-anchor="middle" font-size="10" fill="#cfe6f7">E</text>
+      <rect x="140" y="310" width="66" height="26" rx="7" fill="#1e3a52"/><text x="173" y="327" text-anchor="middle" font-size="10" fill="#cfe6f7">F</text>
+
+      <text x="54" y="382" font-size="11" fill="#fdba74">前缀互相挤 · 步长互相拖</text>
+      <text x="54" y="404" font-size="10.5" fill="#7c93aa">命中率低，但负载最平均</text>
+      <text x="54" y="424" font-size="10.5" fill="#7c93aa">没人被保护，也没人被牺牲</text>
+    </g>
+
+    <!-- 面板 2 -->
+    <g>
+      <rect x="337" y="84" width="286" height="360" rx="14" fill="#0d1522" stroke="#22344d"/>
+      <text x="357" y="114" font-size="14" font-weight="700" fill="#eef2f6">② 按缓存聚合</text>
+      <text x="357" y="136" font-size="10.5" fill="#7c93aa">链路尽量回到同 rank</text>
+
+      <rect x="357" y="154" width="246" height="112" rx="10" fill="#101b2b" stroke="#1e3a52"/>
+      <text x="369" y="176" font-size="10" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#5f7891">DP rank 0</text>
+      <rect x="369" y="188" width="66" height="26" rx="7" fill="#134e4a"/><text x="402" y="205" text-anchor="middle" font-size="10" fill="#a7f3d0">A</text>
+      <rect x="443" y="188" width="66" height="26" rx="7" fill="#134e4a"/><text x="476" y="205" text-anchor="middle" font-size="10" fill="#a7f3d0">B</text>
+      <rect x="517" y="188" width="66" height="26" rx="7" fill="#134e4a"/><text x="550" y="205" text-anchor="middle" font-size="10" fill="#a7f3d0">C</text>
+
+      <rect x="357" y="278" width="246" height="74" rx="10" fill="#101b2b" stroke="#1e3a52"/>
+      <text x="369" y="300" font-size="10" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#5f7891">DP rank 1</text>
+      <rect x="369" y="310" width="66" height="26" rx="7" fill="#134e4a"/><text x="402" y="327" text-anchor="middle" font-size="10" fill="#a7f3d0">D</text>
+      <rect x="443" y="310" width="66" height="26" rx="7" fill="#134e4a"/><text x="476" y="327" text-anchor="middle" font-size="10" fill="#a7f3d0">E</text>
+
+      <text x="357" y="382" font-size="11" fill="#34d399">前缀活得更久 · 邻居更稳定</text>
+      <text x="357" y="404" font-size="10.5" fill="#7c93aa">但把输入重的 D 和长输出的 A</text>
+      <text x="357" y="424" font-size="10.5" fill="#7c93aa">放一起，D 的 prefill 会拖慢 A</text>
+    </g>
+
+    <!-- 面板 3 -->
+    <g>
+      <rect x="640" y="84" width="286" height="360" rx="14" fill="#0d1522" stroke="#22344d"/>
+      <text x="660" y="114" font-size="14" font-weight="700" fill="#eef2f6">③ 按负载分离</text>
+      <text x="660" y="136" font-size="10.5" fill="#7c93aa">prefill 重与 decode 重分居</text>
+
+      <rect x="660" y="154" width="246" height="112" rx="10" fill="#101b2b" stroke="#1e3a52"/>
+      <text x="672" y="176" font-size="10" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#5f7891">DP rank 0 · prefill 重</text>
+      <rect x="672" y="188" width="88" height="26" rx="7" fill="#1b1416" stroke="#6d3a2c"/><text x="716" y="205" text-anchor="middle" font-size="10" fill="#fdba74">D</text>
+      <rect x="768" y="188" width="88" height="26" rx="7" fill="#1b1416" stroke="#6d3a2c"/><text x="812" y="205" text-anchor="middle" font-size="10" fill="#fdba74">E</text>
+
+      <rect x="660" y="278" width="246" height="74" rx="10" fill="#101b2b" stroke="#1e3a52"/>
+      <text x="672" y="300" font-size="10" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#5f7891">DP rank 1 · 长输出</text>
+      <rect x="672" y="310" width="76" height="26" rx="7" fill="#0c1a24" stroke="#0c4a6e"/><text x="710" y="327" text-anchor="middle" font-size="10" fill="#7dd3fc">A</text>
+      <rect x="756" y="310" width="76" height="26" rx="7" fill="#0c1a24" stroke="#0c4a6e"/><text x="794" y="327" text-anchor="middle" font-size="10" fill="#7dd3fc">B</text>
+      <rect x="840" y="310" width="46" height="26" rx="7" fill="#0c1a24" stroke="#0c4a6e"/><text x="863" y="327" text-anchor="middle" font-size="10" fill="#7dd3fc">C</text>
+
+      <text x="660" y="382" font-size="11" fill="#7dd3fc">解码不再被别人的 prefill 按停</text>
+      <text x="660" y="404" font-size="10.5" fill="#7c93aa">代价：缓存聚合被打散，命中率</text>
+      <text x="660" y="424" font-size="10.5" fill="#7c93aa">下降；prefill 池可能被压满</text>
+    </g>
+  </g>
+</svg>

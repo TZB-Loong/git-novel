@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500">
+  <defs>
+    <linearGradient id="bgR4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+    <marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bgR4)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">
+    <text x="34" y="40" font-size="18" font-weight="700" fill="#eef2f6">从画像到摆法：先预测再比较，装完还要盯着改</text>
+    <text x="34" y="62" font-size="11.5" fill="#7c93aa">离线画像 + 硬件常数 → 代价模型（迭代到不动点）→ 选最小代价摆法 → 运行期按窗口重评、迁移、回收</text>
+
+    <!-- 1 画像 -->
+    <rect x="34" y="90" width="206" height="150" rx="14" fill="#0d1522" stroke="#22344d"/>
+    <text x="52" y="118" font-size="12.5" font-weight="700" fill="#7dd3fc">① 可复用画像</text>
+    <text x="52" y="144" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#9fb3c8">P 平均 prompt 长</text>
+    <text x="52" y="166" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#9fb3c8">O 平均输出长</text>
+    <text x="52" y="188" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#9fb3c8">r 调用速率</text>
+    <text x="52" y="210" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#9fb3c8">H(t) 复用曲线</text>
+    <text x="52" y="230" font-size="10" fill="#5f7891">专家选择（每层每 token）</text>
+
+    <!-- 2 代价模型 -->
+    <rect x="270" y="90" width="250" height="150" rx="14" fill="#0d1522" stroke="#22344d"/>
+    <text x="288" y="118" font-size="12.5" font-weight="700" fill="#34d399">② 代价模型</text>
+    <text x="288" y="144" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#9fb3c8">τ = (M − R)/L</text>
+    <text x="288" y="166" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#9fb3c8">m = P − H(τ)</text>
+    <text x="288" y="188" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#9fb3c8">T = t_dec/(1 − F·c_pre)</text>
+    <text x="288" y="210" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#9fb3c8">Cost = Σ (D·T + Q)</text>
+    <text x="288" y="230" font-size="10" fill="#5f7891">M_k / t_wt / c_KV / c_dec / c_pre 来自硬件画像</text>
+
+    <!-- 3 选摆法 -->
+    <rect x="550" y="90" width="176" height="150" rx="14" fill="#0d1522" stroke="#22344d"/>
+    <text x="568" y="118" font-size="12.5" font-weight="700" fill="#fdba74">③ 选摆法</text>
+    <text x="568" y="146" font-size="10.5" fill="#9fb3c8">遍历候选分组</text>
+    <text x="568" y="168" font-size="10.5" fill="#9fb3c8">取 Cost 最小</text>
+    <text x="568" y="196" font-size="10.5" fill="#fdba74">降幅 ≥5% 才换</text>
+    <text x="568" y="216" font-size="10" fill="#5f7891">否则保持现状，避免抖</text>
+
+    <!-- 4 运行时 -->
+    <rect x="756" y="90" width="170" height="150" rx="14" fill="#0d1522" stroke="#22344d"/>
+    <text x="774" y="118" font-size="12.5" font-weight="700" fill="#a78bfa">④ 运行时</text>
+    <text x="774" y="146" font-size="10.5" fill="#9fb3c8">路由器（亲和优先）</text>
+    <text x="774" y="168" font-size="10.5" fill="#9fb3c8">监控器（刷画像）</text>
+    <text x="774" y="190" font-size="10.5" fill="#9fb3c8">KV 迁移</text>
+    <text x="774" y="212" font-size="10.5" fill="#9fb3c8">前缀 GC</text>
+
+    <!-- 箭头 -->
+    <line x1="242" y1="165" x2="264" y2="165" stroke="#38bdf8" stroke-width="2" marker-end="url(#ar4)"/>
+    <line x1="522" y1="165" x2="544" y2="165" stroke="#38bdf8" stroke-width="2" marker-end="url(#ar4)"/>
+    <line x1="728" y1="165" x2="750" y2="165" stroke="#38bdf8" stroke-width="2" marker-end="url(#ar4)"/>
+
+    <!-- 回路 -->
+    <path d="M 841 244 L 841 300 L 136 300 L 136 246" fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar4)"/>
+    <text x="480" y="290" text-anchor="middle" font-size="10.5" fill="#a78bfa">近期窗口的实测调用 → 刷新画像 → 重跑 ②③</text>
+
+    <!-- 数字条 -->
+    <rect x="34" y="330" width="892" height="140" rx="14" fill="#0c131f" stroke="#1e2d42"/>
+    <text x="56" y="358" font-size="12" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#7dd3fc">公开结果里的数字（相对缓存亲和路由，2 / 4 DP rank）</text>
+
+    <text x="56" y="392" font-size="12" fill="#9fb3c8">平均调用延迟</text>
+    <text x="200" y="392" font-size="14" font-weight="700" fill="#34d399">−11% ~ −44%</text>
+    <text x="360" y="392" font-size="12" fill="#9fb3c8">P99 调用延迟</text>
+    <text x="470" y="392" font-size="14" font-weight="700" fill="#34d399">−29% ~ −64%</text>
+    <text x="620" y="392" font-size="12" fill="#9fb3c8">平均端到端 JCT</text>
+    <text x="740" y="392" font-size="14" font-weight="700" fill="#34d399">−11% ~ −42%</text>
+
+    <text x="56" y="424" font-size="11.5" fill="#7c93aa">4 DP rank 时收窄为 1–23% / 2–33% / 1–19%：机器越多，「摆错」的代价被摊薄。</text>
+    <text x="56" y="450" font-size="11.5" fill="#7c93aa">负载漂移 −19.2% · 统计漂移 −35.6% · 迁移期 −30.5% · 前缀 GC 让 ≥128 s 的命中率 6.2% → 27.3%</text>
+  </g>
+</svg>

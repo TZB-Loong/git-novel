@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500">
+  <defs>
+    <linearGradient id="bgC2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+    <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bgC2)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">
+    <text x="34" y="40" font-size="18" font-weight="700" fill="#eef2f6">三笔账是一个环：不能从前往后算一遍，要迭代到不动点</text>
+    <text x="34" y="62" font-size="11.5" fill="#7c93aa">点一下「共置」同时动四个量，其中任何一笔单独最优，都可能让另一笔变坏</text>
+
+    <!-- 节点 -->
+    <rect x="140" y="120" width="250" height="92" rx="14" fill="#0d1522" stroke="#22344d"/>
+    <text x="265" y="154" text-anchor="middle" font-size="14" font-weight="700" fill="#34d399">前缀留存 τ</text>
+    <text x="265" y="180" text-anchor="middle" font-size="11" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#7c93aa">τ = (M − R) / L</text>
+    <text x="265" y="200" text-anchor="middle" font-size="10.5" fill="#5f7891">可用 KV 容量 ÷ 周转速率</text>
+
+    <rect x="570" y="120" width="250" height="92" rx="14" fill="#0d1522" stroke="#22344d"/>
+    <text x="695" y="154" text-anchor="middle" font-size="14" font-weight="700" fill="#fdba74">未命中 prefill m</text>
+    <text x="695" y="180" text-anchor="middle" font-size="11" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#7c93aa">m = P − H(τ)</text>
+    <text x="695" y="200" text-anchor="middle" font-size="10.5" fill="#5f7891">H(τ)：能活 τ 秒时可复用的 token</text>
+
+    <rect x="570" y="300" width="250" height="92" rx="14" fill="#0d1522" stroke="#22344d"/>
+    <text x="695" y="334" text-anchor="middle" font-size="14" font-weight="700" fill="#7dd3fc">共享步长 T</text>
+    <text x="695" y="360" text-anchor="middle" font-size="11" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#7c93aa">T = t_dec / (1 − F·c_pre)</text>
+    <text x="695" y="380" text-anchor="middle" font-size="10.5" fill="#5f7891">重算的 prefill 拉长同组每步</text>
+
+    <rect x="140" y="300" width="250" height="92" rx="14" fill="#0d1522" stroke="#22344d"/>
+    <text x="265" y="334" text-anchor="middle" font-size="14" font-weight="700" fill="#fbbf24">运行中占用 R</text>
+    <text x="265" y="360" text-anchor="middle" font-size="11" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#7c93aa">R ∝ 调用数 × 步长 × 输出</text>
+    <text x="265" y="380" text-anchor="middle" font-size="10.5" fill="#5f7891">步长越长，KV 被占得越久</text>
+
+    <!-- 箭头 -->
+    <line x1="394" y1="166" x2="562" y2="166" stroke="#38bdf8" stroke-width="2" marker-end="url(#ar2)"/>
+    <text x="478" y="154" text-anchor="middle" font-size="10.5" fill="#7c93aa">能活越短</text>
+    <text x="478" y="188" text-anchor="middle" font-size="10.5" fill="#7c93aa">要重算越多</text>
+
+    <line x1="695" y1="216" x2="695" y2="292" stroke="#38bdf8" stroke-width="2" marker-end="url(#ar2)"/>
+    <text x="706" y="258" font-size="10.5" fill="#7c93aa">重算到达率 F ↑</text>
+
+    <line x1="566" y1="346" x2="398" y2="346" stroke="#38bdf8" stroke-width="2" marker-end="url(#ar2)"/>
+    <text x="482" y="336" text-anchor="middle" font-size="10.5" fill="#7c93aa">步长越长</text>
+    <text x="482" y="368" text-anchor="middle" font-size="10.5" fill="#7c93aa">占着 KV 越久</text>
+
+    <line x1="265" y1="296" x2="265" y2="220" stroke="#38bdf8" stroke-width="2" marker-end="url(#ar2)"/>
+    <text x="276" y="262" font-size="10.5" fill="#7c93aa">可用 M − R 越小</text>
+
+    <!-- 中心 -->
+    <rect x="410" y="232" width="140" height="36" rx="18" fill="#0c1a24" stroke="#0c4a6e"/>
+    <text x="480" y="255" text-anchor="middle" font-size="12" fill="#7dd3fc">迭代到不动点</text>
+
+    <!-- 底部结论 -->
+    <rect x="34" y="424" width="892" height="52" rx="12" fill="#0c131f" stroke="#1e2d42"/>
+    <text x="56" y="448" font-size="12" fill="#9fb3c8">实测排序一致度 ρ = 0.92–0.99（4 个工作负载 × 各 10 种摆法）：模型只用来「比大小」，不用来报绝对延迟。</text>
+    <text x="56" y="466" font-size="11" fill="#5f7891">预测代价越接近实测，路由与迁移的决策才敢自动化。</text>
+  </g>
+</svg>

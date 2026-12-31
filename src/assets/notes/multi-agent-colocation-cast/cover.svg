@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bgM" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" rx="20" fill="url(#bgM)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">
+    <rect x="64" y="56" width="300" height="30" rx="15" fill="#0c1a24" stroke="#0c4a6e"/>
+    <text x="82" y="76" font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="12" letter-spacing="1.2" fill="#7dd3fc">MULTI-AGENT · CO-LOCATION</text>
+
+    <text x="64" y="164" font-size="54" font-weight="800" fill="#eef2f6">同屋住谁，</text>
+    <text x="64" y="232" font-size="54" font-weight="800" fill="#38bdf8">决定缓存与延迟</text>
+
+    <text x="64" y="286" font-size="19" fill="#9fb3c8">多 Agent 推理先于路由的问题：哪些 Agent 该住在同一个实例上</text>
+    <text x="64" y="316" font-size="19" fill="#9fb3c8">一次共置同时改写三笔账：前缀留存 · prefill 干扰 · MoE 专家复用</text>
+
+    <!-- 三个小账本 -->
+    <g>
+      <rect x="64" y="366" width="250" height="120" rx="14" fill="#0d1522" stroke="#22344d"/>
+      <text x="84" y="398" font-size="12.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#7c93aa">前缀留存</text>
+      <text x="84" y="440" font-size="32" font-weight="800" fill="#34d399">8% → 62%</text>
+      <text x="84" y="468" font-size="11" fill="#7c93aa">128 s 以上复用距离的命中率</text>
+    </g>
+    <g>
+      <rect x="334" y="366" width="250" height="120" rx="14" fill="#0d1522" stroke="#22344d"/>
+      <text x="354" y="398" font-size="12.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#7c93aa">prefill 干扰</text>
+      <text x="354" y="440" font-size="32" font-weight="800" fill="#fdba74">42.6→17.7</text>
+      <text x="354" y="468" font-size="11" fill="#7c93aa">tok/s，本机实测（旁路解码）</text>
+    </g>
+    <g>
+      <rect x="604" y="366" width="250" height="120" rx="14" fill="#0d1522" stroke="#22344d"/>
+      <text x="624" y="398" font-size="12.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#7c93aa">端到端</text>
+      <text x="624" y="440" font-size="32" font-weight="800" fill="#7dd3fc">−44%</text>
+      <text x="624" y="468" font-size="11" fill="#7c93aa">平均调用延迟上限（2 DP rank）</text>
+    </g>
+
+    <!-- 示意：两个槽 -->
+    <g>
+      <rect x="884" y="366" width="252" height="120" rx="14" fill="#0c131f" stroke="#1e2d42"/>
+      <text x="904" y="392" font-size="11" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#7c93aa">DP rank 0</text>
+      <rect x="904" y="404" width="96" height="26" rx="7" fill="#1e3a52"/>
+      <text x="952" y="421" text-anchor="middle" font-size="10.5" fill="#cfe6f7">Agent A</text>
+      <rect x="1008" y="404" width="96" height="26" rx="7" fill="#1e3a52"/>
+      <text x="1056" y="421" text-anchor="middle" font-size="10.5" fill="#cfe6f7">Agent B</text>
+      <text x="904" y="452" font-size="10" fill="#7c93aa">同屋 → 共享步长、争 KV</text>
+      <text x="904" y="470" font-size="10" fill="#7c93aa">同 Agent 链 → 前缀可活</text>
+    </g>
+
+    <text x="1136" y="592" text-anchor="end" font-size="12" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#4a5d72">v1.0 · 2026-12-31</text>
+  </g>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500">
+  <defs>
+    <linearGradient id="bgI3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bgI3)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">
+    <text x="34" y="40" font-size="18" font-weight="700" fill="#eef2f6">同实例上另一个 Agent 的一次 prefill，把旁路的 200 token 输出拖慢 1.4 倍</text>
+    <text x="34" y="62" font-size="11.5" fill="#7c93aa">M4 Pro 48 GB · llama-server b13070 · Qwen4-35B-A3B Q4_K_M · -c 8192 -np 2（两槽各 4096）· 文本</text>
+
+    <!-- 图例 -->
+    <rect x="34" y="80" width="14" height="14" rx="4" fill="#1e3a52"/>
+    <text x="54" y="92" font-size="11" fill="#9fb3c8">A 自己跑完的时间（4.75 s）</text>
+    <rect x="250" y="80" width="14" height="14" rx="4" fill="#fb923c"/>
+    <text x="270" y="92" font-size="11" fill="#9fb3c8">被 B 的 prefill 拖出来的部分</text>
+
+    <!-- 第 1 行：单独 -->
+    <text x="34" y="150" font-size="13" font-weight="700" fill="#eef2f6">A 单独</text>
+    <text x="34" y="170" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#7c93aa">42.6 tok/s</text>
+    <rect x="250" y="136" width="217" height="34" rx="8" fill="#1e3a52"/>
+    <text x="475" y="158" font-size="12" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#cfe6f7">4.75 s</text>
+
+    <!-- 第 2 行 -->
+    <text x="34" y="230" font-size="13" font-weight="700" fill="#eef2f6">同实例 · B 1.2K</text>
+    <text x="34" y="250" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#fdba74">29.0 tok/s（−32%）</text>
+    <rect x="250" y="216" width="217" height="34" rx="8" fill="#1e3a52"/>
+    <rect x="467" y="216" width="101" height="34" rx="8" fill="#fb923c"/>
+    <text x="578" y="238" font-size="12" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#eef2f6">6.95 s</text>
+    <text x="640" y="238" font-size="10.5" fill="#7c93aa">B 的 prefill 2.29 s</text>
+
+    <!-- 第 3 行 -->
+    <text x="34" y="310" font-size="13" font-weight="700" fill="#eef2f6">同实例 · B 3.5K</text>
+    <text x="34" y="330" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#fdba74">17.7 tok/s（−58%）</text>
+    <rect x="250" y="296" width="217" height="34" rx="8" fill="#1e3a52"/>
+    <rect x="467" y="296" width="303" height="34" rx="8" fill="#fb923c"/>
+    <text x="780" y="318" font-size="12" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#eef2f6">11.37 s</text>
+    <text x="640" y="352" font-size="10.5" fill="#7c93aa">B 的 prefill 6.72 s</text>
+
+    <!-- 等式 -->
+    <rect x="34" y="384" width="892" height="52" rx="12" fill="#0c1a24" stroke="#0c4a6e"/>
+    <text x="56" y="408" font-size="12.5" fill="#7dd3fc">多出来的 6.62 s ≈ 对方 prefill 的 6.72 s：两个请求在同一张卡上排队共算力，B 的 prefill 把 A 的解码按住了。</text>
+    <text x="56" y="428" font-size="11" fill="#9fb3c8">A 的 200 个输出 token 一个没变；变的只是同屋住进了谁。</text>
+
+    <!-- 对照：容量挤出没发生 -->
+    <rect x="34" y="444" width="892" height="50" rx="10" fill="#0c131f" stroke="#1e2d42"/>
+    <text x="56" y="466" font-size="11.5" fill="#9fb3c8">对照：这台 server 两个槽的 KV 分开（kv_unified=false），插入 1.2K 异前缀请求后 A 的 142 token 前缀仍命中（cache_n=142）</text>
+    <text x="56" y="486" font-size="11.5" fill="#9fb3c8">也就是说：这里只发生「抢算力」，没发生「挤缓存」。</text>
+  </g>
+</svg>
