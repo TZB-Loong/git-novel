@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500">
+  <defs>
+    <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bg4)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">
+    <text x="34" y="40" font-size="18" font-weight="700" fill="#eef2f6">顺序决定断裂点：图放前面，换一张图就把后面全废掉</text>
+    <text x="34" y="62" font-size="11.5" fill="#7c93aa">同一台机器、同一视觉头；把 32×32 小图换成另一个颜色，看缓存从哪里开始失效</text>
+
+    <!-- 图例 -->
+    <rect x="34" y="80" width="14" height="14" rx="4" fill="#1e3a52"/>
+    <text x="54" y="92" font-size="11" fill="#9fb3c8">可复用前缀</text>
+    <rect x="150" y="80" width="14" height="14" rx="4" fill="#6d3a2c"/>
+    <text x="170" y="92" font-size="11" fill="#9fb3c8">换图后重算</text>
+
+    <!-- 轨道 A：文本在前 -->
+    <rect x="34" y="112" width="892" height="150" rx="14" fill="#0d1522" stroke="#22344d"/>
+    <text x="56" y="140" font-size="13" font-weight="700" fill="#eef2f6">A · 文本在前，图在后</text>
+    <text x="56" y="160" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#7c93aa">602 token · 首次 1401.9 ms → 同图再发 4 token / 51.1 ms</text>
+
+    <rect x="56" y="176" width="560" height="40" rx="9" fill="#1e3a52"/>
+    <text x="336" y="201" text-anchor="middle" font-size="12" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#cfe6f7">固定文本前缀（可直接命中）</text>
+    <rect x="624" y="176" width="160" height="40" rx="9" fill="#2a3b52"/>
+    <text x="704" y="201" text-anchor="middle" font-size="12" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#cfe6f7">图片 token</text>
+    <text x="800" y="201" font-size="11" fill="#7c93aa">← 易变放这里</text>
+
+    <!-- 轨道 B：图在前 -->
+    <rect x="34" y="278" width="892" height="150" rx="14" fill="#0d1522" stroke="#22344d"/>
+    <text x="56" y="306" font-size="13" font-weight="700" fill="#eef2f6">B · 图在前，文本在后</text>
+    <text x="56" y="326" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#7c93aa">410 token · 首次 916.0 ms → 同图再发 4 token / 47.5 ms → 换一张图 410 token / 885.8 ms</text>
+
+    <rect x="56" y="342" width="160" height="40" rx="9" fill="#6d3a2c"/>
+    <text x="136" y="367" text-anchor="middle" font-size="12" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#fbd5b5">图片 token</text>
+    <rect x="224" y="342" width="560" height="40" rx="9" fill="#6d3a2c"/>
+    <text x="504" y="367" text-anchor="middle" font-size="12" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#fbd5b5">固定文本：整段重算 410 token</text>
+    <path d="M 136 388 L 136 402" stroke="#fb923c" stroke-width="1.6"/>
+    <text x="146" y="416" font-size="10.5" fill="#fdba74">图变了 → 从这里开始断，后面的前缀全部作废</text>
+
+    <!-- 规则 -->
+    <rect x="34" y="444" width="892" height="40" rx="10" fill="#0c1a24" stroke="#0c4a6e"/>
+    <text x="56" y="469" font-size="12.5" fill="#7dd3fc">排序规则：system prompt → 固定示例 → 会话历史 → 本轮输入 → 图片/附件（稳定性从高到低）</text>
+  </g>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bg2)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">
+    <text x="34" y="40" font-size="18" font-weight="700" fill="#eef2f6">同一句提示连发三次：命中 671 token，prefill 从 1251.7 ms 掉到 45 ms</text>
+    <text x="34" y="62" font-size="11.5" fill="#7c93aa">M4 Pro 48 GB · llama-server b13070 · Qwen4-35B-A3B Q4_K_M · -c 4096 -np 1 · 纯文本 · cache_prompt=true</text>
+
+    <!-- 图例 -->
+    <rect x="34" y="82" width="14" height="14" rx="4" fill="#1e3a52"/>
+    <text x="54" y="94" font-size="11" fill="#9fb3c8">命中缓存</text>
+    <rect x="130" y="82" width="14" height="14" rx="4" fill="#34d399"/>
+    <text x="150" y="94" font-size="11" fill="#9fb3c8">本次实算</text>
+    <text x="926" y="94" text-anchor="end" font-size="11" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#7c93aa">prefill ms</text>
+
+    <!-- 行 1 -->
+    <g>
+      <text x="34" y="150" font-size="13" font-weight="700" fill="#eef2f6">第 1 次</text>
+      <text x="34" y="170" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#7c93aa">675 实算 · 0 命中</text>
+      <rect x="180" y="130" width="620" height="34" rx="9" fill="#34d399" opacity="0.9"/>
+      <text x="490" y="152" text-anchor="middle" font-size="12" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#06231a">675 token 全部重算</text>
+      <text x="926" y="152" text-anchor="end" font-size="16" font-weight="700" fill="#eef2f6">1251.7</text>
+    </g>
+
+    <!-- 行 2 -->
+    <g>
+      <text x="34" y="236" font-size="13" font-weight="700" fill="#eef2f6">第 2 次</text>
+      <text x="34" y="256" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#7c93aa">4 实算 · 671 命中</text>
+      <rect x="180" y="216" width="620" height="34" rx="9" fill="#1e3a52"/>
+      <rect x="180" y="216" width="616" height="34" rx="9" fill="#1e3a52"/>
+      <text x="486" y="238" text-anchor="middle" font-size="12" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#9fb3c8">671 token 直接来自缓存</text>
+      <rect x="796" y="216" width="4" height="34" rx="2" fill="#34d399"/>
+      <text x="926" y="238" text-anchor="end" font-size="16" font-weight="700" fill="#34d399">46.9</text>
+    </g>
+
+    <!-- 行 3 -->
+    <g>
+      <text x="34" y="322" font-size="13" font-weight="700" fill="#eef2f6">第 3 次</text>
+      <text x="34" y="342" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#7c93aa">4 实算 · 671 命中</text>
+      <rect x="180" y="302" width="620" height="34" rx="9" fill="#1e3a52"/>
+      <rect x="180" y="302" width="616" height="34" rx="9" fill="#1e3a52"/>
+      <text x="486" y="324" text-anchor="middle" font-size="12" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#9fb3c8">671 token 直接来自缓存</text>
+      <rect x="796" y="302" width="4" height="34" rx="2" fill="#34d399"/>
+      <text x="926" y="324" text-anchor="end" font-size="16" font-weight="700" fill="#34d399">44.3</text>
+    </g>
+
+    <!-- 底部结论 -->
+    <rect x="34" y="384" width="892" height="84" rx="12" fill="#0c1a24" stroke="#0c4a6e"/>
+    <text x="58" y="416" font-size="13.5" font-weight="700" fill="#7dd3fc">单价 = 1251.7 ms ÷ 675 token ≈ 1.854 ms/token</text>
+    <text x="58" y="444" font-size="12" fill="#9fb3c8">第 2 次起，引擎只算「最后一个不同 token」之后的 4 个——省掉的是重算，不是引擎本身变快。</text>
+  </g>
+</svg>
