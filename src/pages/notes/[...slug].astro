@@ -10,7 +10,10 @@ import { relatedByTags } from '../../lib/related';
 
 export async function getStaticPaths() {
   const notes = await getCollection('notes');
-  return notes.map((entry) => ({
+  // drafts are hidden from every listing; do not build their pages either
+  // (dev keeps them so a draft can be previewed while writing)
+  const visible = notes.filter((entry) => !entry.data.draft || import.meta.env.DEV);
+  return visible.map((entry) => ({
     params: { slug: entry.id },
     props: { entry },
   }));
