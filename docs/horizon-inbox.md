@@ -62,3 +62,28 @@ prefill 时间 **1251.7 ms → 45 ms（−96.4%）**，与条目宣称的「TTFT
 | #9 | [AWS 原文](https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/)：ml.g5.xlarge + SGLang DLC + RadixAttention，测 DeepSeek-R1-Distill-Qwen-1.5B / 7B；2,048 token 共享前缀 TTFT 530.3→72.6 ms（**−86.3%**），8,192 token 时 **−96.4%**；缓存开启后单端点 6.26 req/s vs 1.56（**4.0×**），$62.48 vs $251.17 / 百万请求 | 「最高 96%」= 8K 共享前缀下的 96.4%，2K 时只有 86.3%——**收益随共享前缀长度上升**，这句话必须写进正文，否则 96% 会被当成通用数字 |
 
 核验环境备注：NVD 页面对本机返回 403（Cloudflare 挑战），GHSA / GPUStack / AWS 三处均可直接取全文。
+
+## 2027-01-01 批（6 条，01-01 收到）
+
+| # | 条目 | 判定 | 原因 |
+|---|---|---|---|
+| 1 | llama.cpp v1.3.0：多模型支持 + MoE 磁盘宿主层 + 服务端持久化提示缓存 ⭐9.0 | **首选（可做「这一周 llama.cpp 在做什么」）** | 发布页已核：`--moe-cache-fit` 预热/自动适配、`server: add disk-cache` 持久化提示缓存、统一 KV 抢占、BF16 激活、稀疏 KV 卸载、`llama serve` 改服务模式、ggml 升 v1.4.0。接站内前缀缓存两篇（disk-cache 就是「缓存跨进程活着」）；本机是 MoE（Qwen4-35B-A3B），磁盘 MoE 缓存可测——但 brew 只有 1.2.0，要自建 v1.3.0，且要确认新版本认 `qwen4exp` 架构 |
+| 2 | Coda：长上下文无损 KV 卸载（自投机解码 + 分层 KV 协同）⭐7.0 | 备选（需 GPU，适合做解读专题） | arXiv 2612.22688 摘要已核：**标题是「Efficient Long-Context LLM Serving via Lossless KV Cache Offloading」**（不是「自投机解码与分层 KV 缓存」，那是方法）；数字：H100 NVL（PCIe）1.30–2.79×、GH200（NVLink-C2C）2.16–3.44× 于 vLLM；比 SOTA 无损卸载高 23–48%；含 log-structured KV、带宽感知调度、层流水预取。本机无 vLLM/H100，只能解读，接站内 `speculative-decoding-engineering-traps-vllm-qwen25` |
+| 3 | Xing4.1-Flash：286B MoE 代码模型（HF 页显示 286B，非 285B）、17B 激活、1M 上下文、Apache-2.0 ⭐7.0 | 不采 | 本机 48 GB 跑不动（286B 即使 4bit 也 ~150 GB）；Terminal-Bench 50 对 32.3 无评测细节、无独立复现；只够转述，增量为零 |
+| 4 | llama.cpp b13870 Vulkan MoE 缓存内部算子 ⭐6.0 | 不采（并入 #1 周报两行） | Vulkan 计算着色器 + bda，M4 Pro 走 Metal 无此路径；发布说明无性能数据 |
+| 5 | llama.cpp b13866 DFly2 投机解码支持量化 KV + mmproj ⭐6.0 | 不采（并入 #1 周报两行） | 需 HY4 Flash 权重（本机没有）；只是窄幅补丁，无基准 |
+| 6 | ora-vllm：vLLM 直接加载 GGUF / EXL3 ⭐6.0 | 不采 | 仓库 OraLLMCompress/ora-vllm（33 stars）自述是 **CUDA kernel 插件**；Mac 无 CUDA，装不上也测不了；216 tok/s @4090/30B 是厂商自测，且摘要写的是「厂商自报、无独立基准」 |
+
+**本批建议**：做 #1——一篇「llama.cpp v1.3.0 这一周」：主线 = MoE 磁盘宿主缓存 + 服务端持久化提示缓存（接站内前缀缓存两篇，可测），#4/#5 作为同一周的两个小改动各两行；#2 留作「长上下文 + 无损卸载」的解读专题，等有 GPU 环境再说。
+
+数据来源：admin ~/dev/Horizon/data/summaries/horizon-2027-01-01-zh.md 第 35–146 行「## git-novel · LLM 推理与 Agent」节。
+
+### 原文核验（01-01 二次，自查）
+
+| 条目 | 核到的原始口径 | 与初判的差异 |
+|---|---|---|
+| #1 | 发布页正文：Overview + API changes 逐条命中（`llama.h: add BF16 activation, host MoE-cache and sparse-KV offload context parameters`、`server: add disk-cache, unified-KV preemption and tool-choice prompt-hint options`、`service mode backs llama serve`、`ggml updated to v1.4.0`） | 无差异；确认「持久化提示缓存」= `server disk-cache`（#32303） |
+| #2 | arXiv 2612.22688：Coda: Efficient Long-Context LLM Serving via Lossless KV Cache Offloading；log-structured KV + 带宽感知调度 + 层流水预取；H100 NVL 1.30–2.79×、GH200 2.16–3.44×、比 SOTA 无损卸载高 23–48% | 标题与摘要把「自投机解码 + 分层 KV 协同」写成手段，不是标题；补上原先缺失的基准数字 |
+| #3 | HF 模型卡：`Text Generation model with 286B parameters.`；`license:apache`；285B/17B/1M 字样均在页内 | 参数量订正为 **286B**（日报写 285B，可能沿用 Preview 口径） |
+| #6 | GitHub API：`OraLLMCompress/ora-vllm` 33 stars，描述 `Third-party exact-wire GGUF and EXL3 CUDA kernel plugin for vLLM` | 确认是 CUDA 插件，Mac 不可用 |
+| 本机 | `brew info llama.cpp` → 已装 build 10520，可升级到 stable **1.2.0**，拿不到 v1.3.0；`~/dev/llama-b13070` 是二进制包无 git 源 | v1.3.0 要自建（clone 后 cmake build），先确认支持 `qwen4exp` |

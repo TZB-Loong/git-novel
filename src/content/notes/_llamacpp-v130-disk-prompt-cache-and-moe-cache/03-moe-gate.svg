@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500">
+  <defs>
+    <linearGradient id="bgM3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bgM3)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">
+    <text x="34" y="40" font-size="18" font-weight="700" fill="#eef2f6">MoE 缓存为什么没启用：三条路各自撞上的判定</text>
+    <text x="34" y="62" font-size="11.5" fill="#7c93aa">同一台机、同一个模型；解码速度是 120–200 token 输出的实测 tok/s</text>
+
+    <!-- 行 1 -->
+    <rect x="34" y="84" width="620" height="96" rx="14" fill="#0d1522" stroke="#22344d"/>
+    <text x="54" y="112" font-size="12.5" font-weight="700" fill="#eef2f6">① --moe-cache-fit（自动）</text>
+    <text x="54" y="136" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#9fb3c8">the model fits in the device memory (22249 of 38338 MiB free),</text>
+    <text x="54" y="156" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#9fb3c8">no experts are kept in the CPU and the MoE cache is not used</text>
+    <rect x="670" y="98" width="260" height="68" rx="12" fill="#0c1a24" stroke="#0c4a6e"/>
+    <text x="694" y="126" font-size="11" fill="#7c93aa">默认 45.9–46.0 tok/s</text>
+    <text x="694" y="150" font-size="15" font-weight="700" fill="#34d399">46.1–46.2（无变化）</text>
+
+    <!-- 行 2 -->
+    <rect x="34" y="190" width="620" height="96" rx="14" fill="#0d1522" stroke="#22344d"/>
+    <text x="54" y="218" font-size="12.5" font-weight="700" fill="#eef2f6">② --n-cpu-moe 10（前 10 层专家进 CPU）</text>
+    <text x="54" y="242" font-size="10.5" fill="#9fb3c8">不加缓存：40.0–40.3 tok/s（比默认慢约 13%）</text>
+    <text x="54" y="262" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#fdba74">+ --moe-cache-mib 2048 → no layer has all of its experts in CPU memory</text>
+    <rect x="670" y="204" width="260" height="68" rx="12" fill="#141a24" stroke="#6d3a2c"/>
+    <text x="694" y="232" font-size="11" fill="#7c93aa">加了 2 GiB 缓存</text>
+    <text x="694" y="256" font-size="15" font-weight="700" fill="#fdba74">40.0–40.3（仍 disabled）</text>
+
+    <!-- 行 3 -->
+    <rect x="34" y="296" width="620" height="96" rx="14" fill="#0d1522" stroke="#22344d"/>
+    <text x="54" y="324" font-size="12.5" font-weight="700" fill="#eef2f6">③ --cpu-moe（全部专家进 CPU）</text>
+    <text x="54" y="348" font-size="10.5" fill="#9fb3c8">不加缓存：20.9–22.1 tok/s</text>
+    <text x="54" y="368" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#fdba74">+ --moe-cache-mib 2048 / --load-mode none → 同一行 WARN，仍 disabled</text>
+    <rect x="670" y="310" width="260" height="68" rx="12" fill="#141a24" stroke="#6d3a2c"/>
+    <text x="694" y="338" font-size="11" fill="#7c93aa">加了 2 GiB 缓存</text>
+    <text x="694" y="362" font-size="15" font-weight="700" fill="#fdba74">23.0–23.2（噪声内）</text>
+
+    <!-- 结论 -->
+    <rect x="34" y="404" width="892" height="74" rx="12" fill="#0c131f" stroke="#1e2d42"/>
+    <text x="56" y="430" font-size="12" fill="#9fb3c8">引擎的启用条件（源码 llama-moe-cache.cpp）：某一层自己的<tspan font-weight="700" fill="#eef2f6">全部</tspan>专家张量都在主机缓冲里（ggml_backend_buffer_is_host）。</text>
+    <text x="56" y="454" font-size="12" fill="#9fb3c8">本机这套 <tspan font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#7dd3fc">qwen4exp</tspan> 权重，三种写法都没满足 → 日志明确写 MoE cache is disabled，不是「环境限制」四个字。</text>
+  </g>
+</svg>

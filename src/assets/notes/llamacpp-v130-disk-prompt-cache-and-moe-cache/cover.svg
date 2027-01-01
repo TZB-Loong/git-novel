@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bgV" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" rx="20" fill="url(#bgV)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">
+    <rect x="64" y="56" width="330" height="30" rx="15" fill="#0c1a24" stroke="#0c4a6e"/>
+    <text x="82" y="76" font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="12" letter-spacing="1.2" fill="#7dd3fc">LLAMA.CPP v1.3.0 · M4 PRO · QWEN4-35B-A3B</text>
+
+    <text x="64" y="164" font-size="52" font-weight="800" fill="#eef2f6">提示缓存跨重启，</text>
+    <text x="64" y="232" font-size="52" font-weight="800" fill="#38bdf8">MoE 缓存在 M4 Pro 上没开起来</text>
+
+    <text x="64" y="286" font-size="19" fill="#9fb3c8">--cache-disk：1,441 token 提示，冷启动 2.56 s → 重启后 0.27 s（prefill −97.3%）</text>
+    <text x="64" y="316" font-size="19" fill="#9fb3c8">--moe-cache-fit：模型装得下就跳过；强行拆专家又被分组条件拒掉</text>
+
+    <!-- 三块 -->
+    <g>
+      <rect x="64" y="366" width="330" height="118" rx="14" fill="#0d1522" stroke="#22344d"/>
+      <text x="84" y="400" font-size="12.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#7c93aa">冷启动</text>
+      <rect x="84" y="412" width="278" height="22" rx="6" fill="#1e3a52"/>
+      <text x="84" y="456" font-size="26" font-weight="800" fill="#eef2f6">2.56 s</text>
+      <text x="196" y="452" font-size="11" fill="#7c93aa">prefill 2388.6 ms</text>
+    </g>
+    <g>
+      <rect x="434" y="366" width="330" height="118" rx="14" fill="#0d1522" stroke="#22344d"/>
+      <text x="454" y="400" font-size="12.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#7c93aa">重启后（磁盘命中）</text>
+      <rect x="454" y="412" width="30" height="22" rx="6" fill="#34d399"/>
+      <text x="454" y="456" font-size="26" font-weight="800" fill="#34d399">0.27 s</text>
+      <text x="566" y="452" font-size="11" fill="#7c93aa">prefill 64.6 ms · 命中 1,437</text>
+    </g>
+    <g>
+      <rect x="804" y="366" width="332" height="118" rx="14" fill="#0d1522" stroke="#22344d"/>
+      <text x="824" y="400" font-size="12.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#7c93aa">MoE 缓存</text>
+      <text x="824" y="446" font-size="24" font-weight="800" fill="#fdba74">未启用</text>
+      <text x="824" y="470" font-size="10.5" fill="#7c93aa">no layer has all of its experts in CPU memory</text>
+    </g>
+
+    <text x="1136" y="592" text-anchor="end" font-size="12" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#4a5d72">v1.0 · 2027-01-01</text>
+  </g>
+</svg>

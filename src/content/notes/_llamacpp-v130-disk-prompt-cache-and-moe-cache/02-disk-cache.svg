@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500">
+  <defs>
+    <linearGradient id="bgD2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bgD2)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">
+    <text x="34" y="40" font-size="18" font-weight="700" fill="#eef2f6">--cache-disk：同一条 1,448 token 提示，跨进程仍命中 1,437 个 token</text>
+    <text x="34" y="62" font-size="11.5" fill="#7c93aa">v1.3.0 自建 · -c 4096 -np 1 · Qwen4-35B-A3B Q4_K_M · 端到端时间（秒）</text>
+
+    <!-- 行 1 -->
+    <text x="34" y="128" font-size="13" font-weight="700" fill="#eef2f6">冷启动</text>
+    <text x="34" y="148" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#7c93aa">命中 0 · prefill 2388.6 ms</text>
+    <rect x="240" y="114" width="360" height="34" rx="8" fill="#38bdf8" opacity="0.85"/>
+    <text x="612" y="136" font-size="14" font-weight="700" fill="#eef2f6">2.56 s</text>
+
+    <!-- 行 2 -->
+    <text x="34" y="200" font-size="13" font-weight="700" fill="#eef2f6">同进程再发</text>
+    <text x="34" y="220" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#7c93aa">命中 1,437 · prefill 42.1 ms</text>
+    <rect x="240" y="186" width="28" height="34" rx="8" fill="#1e3a52"/>
+    <text x="280" y="208" font-size="14" font-weight="700" fill="#7dd3fc">0.20 s</text>
+
+    <!-- 行 3 -->
+    <text x="34" y="272" font-size="13" font-weight="700" fill="#34d399">重启后再发</text>
+    <text x="34" y="292" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#7c93aa">命中 1,437 · prefill 64.6 ms</text>
+    <rect x="240" y="258" width="38" height="34" rx="8" fill="#34d399"/>
+    <text x="290" y="280" font-size="14" font-weight="700" fill="#34d399">0.27 s</text>
+
+    <!-- 落差标注 -->
+    <line x1="612" y1="122" x2="612" y2="146" stroke="#34d399" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <text x="640" y="150" font-size="11.5" fill="#34d399">端到端 −89.5% · prefill −97.3%</text>
+    <text x="640" y="170" font-size="10.5" fill="#7c93aa">（预热只省 prefill；重启后多 22 ms 是读 161.6 MiB 缓存文件）</text>
+
+    <!-- 左：流程 -->
+    <rect x="34" y="322" width="452" height="150" rx="14" fill="#0d1522" stroke="#22344d"/>
+    <text x="54" y="350" font-size="12.5" font-weight="700" fill="#7dd3fc">落盘/读回的条件</text>
+    <text x="54" y="376" font-size="10.5" fill="#9fb3c8">① 优雅退出（SIGTERM / Ctrl-C）→ destroy() 里 flush</text>
+    <text x="54" y="398" font-size="10.5" fill="#9fb3c8">② 提示 ≥ --cache-disk-min-tokens（默认 1024）</text>
+    <text x="54" y="420" font-size="10.5" fill="#9fb3c8">③ --cache-disk-max-size 默认 -1（无上限），自己设</text>
+    <text x="54" y="444" font-size="10.5" fill="#9fb3c8">④ 启动有 WARN：实验特性，文件格式可能变</text>
+    <text x="54" y="464" font-size="10" fill="#5f7891">日志原文：saved prompt with 1448 tokens to disk, 161.613 MiB</text>
+
+    <!-- 右：代价 -->
+    <rect x="506" y="322" width="420" height="150" rx="14" fill="#0d1522" stroke="#22344d"/>
+    <text x="526" y="350" font-size="12.5" font-weight="700" fill="#fdba74">磁盘代价（本机实测）</text>
+    <text x="526" y="378" font-size="10.5" fill="#9fb3c8">1 个提示 / 1,448 token → 161.6 MiB</text>
+    <text x="526" y="400" font-size="10.5" fill="#9fb3c8">≈ 114 KiB / token</text>
+    <text x="526" y="424" font-size="10.5" fill="#9fb3c8">按槽数 × 上下文长度估空间：</text>
+    <text x="526" y="446" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#7dd3fc">8 槽 × 32K ctx ≈ 30 GiB</text>
+    <text x="526" y="464" font-size="10" fill="#5f7891">（该估算按本机 35B-A3B Q4 的 KV 宽度外推，换模型要重算）</text>
+  </g>
+</svg>
