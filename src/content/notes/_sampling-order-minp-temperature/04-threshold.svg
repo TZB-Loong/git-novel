@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500">
+  <defs>
+    <linearGradient id="bgTh" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bgTh)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">
+    <text x="34" y="40" font-size="18" font-weight="700" fill="#eef2f6">阈值算在哪个分布上：同一组 min_p=0.25、T=3.0，结果一进一出</text>
+    <text x="34" y="62" font-size="11.5" fill="#7c93aa">P1 提示词原始概率：p(吉)=0.51845，p(凶)=0.11183；min_p 判定 = 保留 p ≥ min_p × p_max</text>
+
+    <!-- 左：温度最后 -->
+    <rect x="34" y="84" width="430" height="288" rx="14" fill="#0d1522" stroke="#22344d"/>
+    <text x="56" y="114" font-size="13" font-weight="700" fill="#eef2f6">顺序 A · 先截断，温度最后（llama.cpp 默认）</text>
+    <text x="56" y="136" font-size="10.5" fill="#9fb3c8">判定用原始概率，阈值 = 0.25 × p(吉)</text>
+
+    <!-- 柱：baseline 300，1 单位 = 212.2px（0.51845 → 110px） -->
+    <line x1="70" y1="300" x2="440" y2="300" stroke="#24425e" stroke-width="1"/>
+
+    <rect x="92" y="190" width="90" height="110" rx="8" fill="#38bdf8" opacity="0.85"/>
+    <text x="137" y="182" text-anchor="middle" font-size="12" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#eef2f6">0.51845</text>
+    <text x="137" y="320" text-anchor="middle" font-size="11" fill="#9fb3c8">p(吉)</text>
+
+    <rect x="252" y="276" width="90" height="24" rx="6" fill="#6d3a2c"/>
+    <text x="297" y="292" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#fbd5b5">0.11183</text>
+    <text x="297" y="320" text-anchor="middle" font-size="11" fill="#fdba74">p(凶)</text>
+
+    <!-- 阈值线 y = 300 - 27.5 = 272.5 -->
+    <line x1="70" y1="272" x2="440" y2="272" stroke="#f87171" stroke-width="1.6" stroke-dasharray="7 5"/>
+    <text x="440" y="264" text-anchor="end" font-size="10.5" fill="#f87171">阈值 0.12961</text>
+    <text x="56" y="346" font-size="11.5" font-weight="700" fill="#f87171">0.11183 &lt; 0.12961 → 「凶」在温度生效前被裁掉</text>
+    <text x="56" y="366" font-size="10.5" fill="#7c93aa">之后 T=3 只作用于存活 logits，被删的候选回不来（实测 0/300）</text>
+
+    <!-- 右：温度最先 -->
+    <rect x="496" y="84" width="430" height="288" rx="14" fill="#0d1522" stroke="#22344d"/>
+    <text x="518" y="114" font-size="13" font-weight="700" fill="#eef2f6">顺序 B · 先套温度，再截断（vLLM / Transformers）</text>
+    <text x="518" y="138" font-size="10.5" fill="#9fb3c8">logits ÷ 3 后比值：0.2157 ^ (1/3) = 0.5996（× max'）</text>
+
+    <line x1="520" y1="300" x2="910" y2="300" stroke="#24425e" stroke-width="1"/>
+    <rect x="560" y="190" width="90" height="110" rx="8" fill="#38bdf8" opacity="0.85"/>
+    <text x="605" y="182" text-anchor="middle" font-size="12" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#eef2f6">max'</text>
+    <text x="605" y="320" text-anchor="middle" font-size="11" fill="#9fb3c8">吉（归一）</text>
+
+    <rect x="740" y="234" width="90" height="66" rx="8" fill="#34d399" opacity="0.85"/>
+    <text x="785" y="226" text-anchor="middle" font-size="12" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#34d399">0.60 × max'</text>
+    <text x="785" y="320" text-anchor="middle" font-size="11" fill="#34d399">凶（归一）</text>
+
+    <!-- 阈值 0.25 → 27.5px，y=272 -->
+    <line x1="520" y1="272" x2="910" y2="272" stroke="#f87171" stroke-width="1.6" stroke-dasharray="7 5"/>
+    <text x="910" y="264" text-anchor="end" font-size="10.5" fill="#f87171">阈值 0.25</text>
+    <text x="518" y="346" font-size="11.5" font-weight="700" fill="#34d399">0.5996 ≥ 0.25 → 「凶」存活</text>
+    <text x="518" y="366" font-size="10.5" fill="#7c93aa">实测 300 次里抽到 53 次（17.7%），吉 91 次，其他 156 次</text>
+
+    <!-- 底部控制组 -->
+    <rect x="34" y="384" width="892" height="94" rx="14" fill="#0c131a" stroke="#1e2d42"/>
+    <text x="56" y="412" font-size="12" fill="#9fb3c8">控制组（min_p = 0，没有截断）：两种顺序逐 seed 完全一致（300/300）——说明差异不是温度本身，而是阈值读的是哪一份分布。</text>
+    <text x="56" y="434" font-size="11.5" fill="#7c93aa">· 温度是「把 logits 除以 T 再 softmax」，只改相对比值；它不会把被删除（-inf）的候选找回来。</text>
+    <text x="56" y="454" font-size="11.5" fill="#7c93aa">· 相对比值 p_i / p_max 经 T 缩放后变成 (p_i / p_max)^(1/T)：T&gt;1 会让它变大，T&lt;1 让它变小。</text>
+    <text x="56" y="472" font-size="11.5" fill="#7c93aa">· 所以「同一组参数、不同引擎」的差异是结构性的：截断先/后，决定了长尾候选是否存在。</text>
+  </g>
+</svg>

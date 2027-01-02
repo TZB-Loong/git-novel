@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500">
+  <defs>
+    <linearGradient id="bgSw" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bgSw)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">
+    <text x="34" y="40" font-size="18" font-weight="700" fill="#eef2f6">300 个 seed 的采样结果：换顺序，长尾候选从 0 次变 53 次</text>
+    <text x="34" y="62" font-size="11.5" fill="#7c93aa">Qwen4-35B-A3B Q4_K_M · v1.3.0 · T=3.0 · min_p=0.25 · top_k=0 · top_p=1.0 · n_predict=1 · seed 0..299</text>
+
+    <!-- 图例 -->
+    <rect x="34" y="78" width="14" height="14" rx="4" fill="#0ea5e9"/>
+    <text x="54" y="90" font-size="11" fill="#9fb3c8">吉</text>
+    <rect x="110" y="78" width="14" height="14" rx="4" fill="#34d399"/>
+    <text x="130" y="90" font-size="11" fill="#9fb3c8">凶</text>
+    <rect x="190" y="78" width="14" height="14" rx="4" fill="#475569"/>
+    <text x="210" y="90" font-size="11" fill="#9fb3c8">其他 token（空格/换行/括号等）</text>
+
+    <!-- 行 1 -->
+    <text x="34" y="136" font-size="12.5" font-weight="700" fill="#eef2f6">P1 · 默认链</text>
+    <text x="34" y="154" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#7c93aa">temperature 最后</text>
+    <rect x="200" y="120" width="620" height="36" rx="8" fill="#0ea5e9" opacity="0.85"/>
+    <text x="510" y="143" text-anchor="middle" font-size="12" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#04212f">吉 300</text>
+    <text x="832" y="143" font-size="11" fill="#7c93aa">凶 0</text>
+
+    <!-- 行 2 -->
+    <text x="34" y="216" font-size="12.5" font-weight="700" fill="#eef2f6">P1 · temperature 最先</text>
+    <text x="34" y="234" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#7c93aa">samplers 改序</text>
+    <rect x="200" y="200" width="188" height="36" rx="8" fill="#0ea5e9" opacity="0.85"/>
+    <rect x="388" y="200" width="110" height="36" fill="#34d399"/>
+    <rect x="498" y="200" width="322" height="36" rx="8" fill="#475569"/>
+    <text x="294" y="223" text-anchor="middle" font-size="11.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#04212f">吉 91</text>
+    <text x="443" y="223" text-anchor="middle" font-size="11.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#052e20">凶 53</text>
+    <text x="659" y="223" text-anchor="middle" font-size="11.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#e2e8f0">其他 156</text>
+
+    <!-- 行 3 -->
+    <text x="34" y="296" font-size="12.5" font-weight="700" fill="#eef2f6">P2 · 温度最后</text>
+    <text x="34" y="314" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#7c93aa">中性提示词</text>
+    <rect x="200" y="280" width="343" height="36" rx="8" fill="#0ea5e9" opacity="0.85"/>
+    <rect x="543" y="280" width="277" height="36" rx="8" fill="#34d399"/>
+    <text x="371" y="303" text-anchor="middle" font-size="11.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#04212f">吉 166</text>
+    <text x="681" y="303" text-anchor="middle" font-size="11.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#052e20">凶 134</text>
+
+    <!-- 行 4 -->
+    <text x="34" y="376" font-size="12.5" font-weight="700" fill="#eef2f6">P2 · temperature 最先</text>
+    <text x="34" y="394" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#7c93aa">中性提示词</text>
+    <rect x="200" y="360" width="161" height="36" rx="8" fill="#0ea5e9" opacity="0.85"/>
+    <rect x="361" y="360" width="120" height="36" fill="#34d399"/>
+    <rect x="481" y="360" width="339" height="36" rx="8" fill="#475569"/>
+    <text x="280" y="383" text-anchor="middle" font-size="11.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#04212f">吉 78</text>
+    <text x="421" y="383" text-anchor="middle" font-size="11.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#052e20">凶 58</text>
+    <text x="650" y="383" text-anchor="middle" font-size="11.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#e2e8f0">其他 164</text>
+
+    <!-- 底部 -->
+    <rect x="34" y="418" width="892" height="58" rx="12" fill="#0c131a" stroke="#1e2d42"/>
+    <text x="56" y="442" font-size="11.5" fill="#9fb3c8">控制组：min_p=0（没有截断）时，两种顺序逐 seed 完全一致（300/300 位相同）；</text>
+    <text x="56" y="462" font-size="11.5" fill="#7c93aa">默认链与显式「温度最后」也逐 seed 完全一致 → 差异只来自「截断读哪一份分布」。</text>
+  </g>
+</svg>

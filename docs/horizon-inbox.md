@@ -87,3 +87,31 @@ prefill 时间 **1251.7 ms → 45 ms（−96.4%）**，与条目宣称的「TTFT
 | #3 | HF 模型卡：`Text Generation model with 286B parameters.`；`license:apache`；285B/17B/1M 字样均在页内 | 参数量订正为 **286B**（日报写 285B，可能沿用 Preview 口径） |
 | #6 | GitHub API：`OraLLMCompress/ora-vllm` 33 stars，描述 `Third-party exact-wire GGUF and EXL3 CUDA kernel plugin for vLLM` | 确认是 CUDA 插件，Mac 不可用 |
 | 本机 | `brew info llama.cpp` → 已装 build 10520，可升级到 stable **1.2.0**，拿不到 v1.3.0；`~/dev/llama-b13070` 是二进制包无 git 源 | v1.3.0 要自建（clone 后 cmake build），先确认支持 `qwen4exp` |
+
+## 2027-01-02 批（9 条，01-02 收到）
+
+| # | 条目 | 判定 | 原因 |
+|---|---|---|---|
+| 1 | llama.cpp b13894 CUDA/HIP 的 MXFP4 内核调优 ⭐7.0 | 不采 | 纯 CUDA/HIP 内核（对齐 32 位加载、RDNA3/4、CDNA1、Vega 20）；M4 Pro 走 Metal 无对应路径；发布说明无基准 |
+| 2 | LLM 的「随机」为何有偏：min_p 与温度顺序（llama.cpp / Ollama / vLLM / Transformers）⭐7.0 | **首选** | 原文已读（Zenn `yellowback`，2027-01-02）；本机可复测，且正好接站内本地推理系列 |
+| 3 | Erlang/OTP + OpenAI Erlang SDK 0.2.0 的 42 项兼容性测试 ⭐7.0 | 不采 | Erlang 栈，本机无 Erlang；条目是二手转述；与站内主线弱 |
+| 4 | llama.cpp b13886 Q4_K/Q5_K MoE 专家 CUDA MMQ 内核 ⭐6.0 | 不采 | CUDA 内核；Metal 无此路径；无基准 |
+| 5 | llama.cpp b13884 Vulkan 移除 RMS_NORM 手写融合 ⭐6.0 | 不采 | Vulkan 路径；原文自述 RTX 5090 上未见明显速度变化，只是后端简化 |
+| 6 | llama.cpp b13882 非 MMA CUDA 设备 Q8_1 tile scale 的 F16 精度修复 ⭐6.0 | 不采 | 只影响无 MMA 的 CUDA 设备 MUL_MAT 路径；Metal 不受影响 |
+| 7 | CACM/arXiv：LLM 推理能耗、水耗与碳足迹基准（How Hungry is AI?）⭐6.0 | 备选（数字硬，可做能耗账） | arXiv 2505.09598 / CACM 10.1145/3830021：30 个模型、最耗能的单条长提示 >29 Wh、最省与最费差 >65×、0.42 Wh 短查询 × 7 亿次/天 ≈ 35,000 户美国家庭用电；本机可测面有限（需 powermetrics 权限），先记备选 |
+| 8 | arXiv 2612.51084《Understanding the Principles and Techniques of Efficient LLM Inference》⭐6.0 | 备选（教学/方法论向） | 摘要已核：给了 CPU/GPU 切换的 handoff 阈值；20 组 model-device 里 19 组名义下为正，±5% 吞吐波动后 16 组仍为正；覆盖 KV 压缩、chunked prefill、投机解码；可接站内 chunked prefill / TTFT 两篇 |
+| 9 | arXiv 2612.49167《Beyond the Kernel：滑动窗口注意力缺陷实证研究》⭐6.0 | 备选（解读价值高，无法本机复测） | 摘要已核：3,171 个 issue/PR × 7 个推理栈 → 636 个确认缺陷；45% 在 KV cache 管理、27% 在 glue、9% 在注意力 kernel；39% 是「静默」缺陷（窗口约定 77% 静默、attention sink 74%，缓存管理只有 20%）；窗口约定 W 与 W−1 各库理解不同，SGLang Triton 后端被差分测试证实 decode 少看一个 key |
+
+**本批建议**：做 #2——原文有反直觉结论、本机有 v1.3.0 和权重可以复测（改 `samplers` 顺序对比分布），能把「同一组参数在四个引擎里语义不同」讲实；#7 / #8 / #9 留备选，其中 #9 可写成纯解读稿；#1 #3 #4 #5 #6 不采（四条 kernel 改动可在下一期 llama.cpp 周报里各一行带过）。
+
+数据来源：admin ~/dev/Horizon/data/summaries/horizon-2027-01-02-zh.md 第 173–332 行「## git-novel · LLM 推理与 Agent」节。
+
+### 原文核验（01-02 二次，自查）
+
+| 条目 | 核到的原始口径 | 与初判的差异 |
+|---|---|---|
+| #2 | 从 Bluesky 帖的 embed 取到原文 https://zenn.dev/yellowback/articles/llm-random-sampling-engines ；作者在 llama.cpp 上用 30B 4bit 模型抽签 500+ 次，凶/大凶 0 次；计算概率：凶平均只有 0.06%；结论是 llama.cpp 与 Ollama 默认把温度放在最后（min_p/top_k/top_p 先按原始分布截断，升温救不回被截掉的候选），vLLM 与 Transformers 温度在前；文里还换了 llama.cpp 的 `samplers` 顺序做了对照实验（`["temperature","top_k","top_p","min_p"]`） | 日报说「仅标题与链接」；实际有全文与实验。本机 v1.3.0 `common/common.h` 的默认链是 penalties → dry → top_n_sigma → top_k → typical_p → top_p → min_p → xtc → **temperature**，与文章结论一致 |
+| #7 | arXiv 2505.09598 摘要：30 个商用数据中心模型；最耗能 >29 Wh/长提示，最省与最费 >65×；0.42 Wh 短查询 × 7 亿次/天 ≈ 35,000 美国家庭年用电 | 日报未给数字；原文数字可直接引 |
+| #8 | arXiv 2612.51084 摘要：handoff 阈值分析；20 组 model-device 中 19 组名义正、±5% 波动后 16 组仍正；提到 KV 压缩收益依赖 kernel 设计、chunked prefill 平衡 TTFT 与 ITL | 从「无摘要」补到可引结论 |
+| #9 | arXiv 2612.49167 摘要：3,171 issues/PR → 636 确认缺陷；45% KV cache、27% glue、9% kernel；39% 静默；窗口约定 77%/74% 静默 vs 缓存管理 20%；SGLang 差分测试确认 decode 少看一个 key，两次旧修复因噪声被弃，作者在上游给了修复建议 | 补到可写解读的颗粒度 |
+| 环境 | 本机 `~/dev/llama-v130`（tag v1.3.0, f1abd29）源码在，`llama-server` 已建好；采样链默认顺序可在 `common/common.h:274` 直接引用 | #2 可在本机复测（改 `samplers` 顺序 + `--min-p`），无需再建环境 |
