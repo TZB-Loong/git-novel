@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bgSp" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" rx="20" fill="url(#bgSp)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">
+    <rect x="64" y="56" width="330" height="30" rx="15" fill="#0c1a24" stroke="#0c4a6e"/>
+    <text x="82" y="76" font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="12" letter-spacing="1.2" fill="#7dd3fc">MIN_P · TEMPERATURE · LLAMA.CPP v1.3.0</text>
+
+    <text x="64" y="164" font-size="54" font-weight="800" fill="#eef2f6">同一组参数，</text>
+    <text x="64" y="232" font-size="54" font-weight="800" fill="#38bdf8">四个引擎给出两种分布</text>
+
+    <text x="64" y="286" font-size="19" fill="#9fb3c8">llama.cpp / Ollama：先截断，温度最后 —— 被裁掉的长尾，升温也救不回</text>
+    <text x="64" y="316" font-size="19" fill="#9fb3c8">vLLM / Transformers：先温度，再截断 —— 门槛被温度重新算过</text>
+
+    <!-- 三块数据 -->
+    <g>
+      <rect x="64" y="366" width="330" height="118" rx="14" fill="#0d1522" stroke="#22344d"/>
+      <text x="84" y="400" font-size="12.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#7c93aa">默认链 · temperature 最后</text>
+      <text x="84" y="446" font-size="30" font-weight="800" fill="#eef2f6">吉 300 / 凶 0</text>
+      <text x="84" y="470" font-size="10.5" fill="#7c93aa">P1 · 300 seed · min_p 0.25 · T 3.0</text>
+    </g>
+    <g>
+      <rect x="434" y="366" width="330" height="118" rx="14" fill="#0d1522" stroke="#22344d"/>
+      <text x="454" y="400" font-size="12.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#7c93aa">温度最先 · samplers 改序</text>
+      <text x="454" y="446" font-size="30" font-weight="800" fill="#34d399">凶 53 / 300</text>
+      <text x="454" y="470" font-size="10.5" fill="#7c93aa">吉 91 · 其他 156 · 同一批 seed</text>
+    </g>
+    <g>
+      <rect x="804" y="366" width="332" height="118" rx="14" fill="#0d1522" stroke="#22344d"/>
+      <text x="824" y="400" font-size="12.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#7c93aa">控制组 · min_p = 0</text>
+      <text x="824" y="446" font-size="24" font-weight="800" fill="#fdba74">逐 seed 完全一致</text>
+      <text x="824" y="470" font-size="10.5" fill="#7c93aa">差异只来自「截断读哪个分布」</text>
+    </g>
+
+    <text x="1136" y="592" text-anchor="end" font-size="12" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#4a5d72">v1.0 · 2027-01-02</text>
+  </g>
+</svg>

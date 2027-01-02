@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500">
+  <defs>
+    <linearGradient id="bgLc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="100%" stop-color="#0c1522"/>
+    </linearGradient>
+    <marker id="arL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5f7891"/>
+    </marker>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bgLc)" stroke="#1e2d42" stroke-width="1.5"/>
+
+  <g font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif">
+    <text x="34" y="40" font-size="18" font-weight="700" fill="#eef2f6">本机 v1.3.0 默认采样链：temperature 排在最后一位</text>
+    <text x="34" y="62" font-size="11.5" fill="#7c93aa">源码 common/common.h:274（tag v1.3.0，commit f1abd29）· 服务端 generation_settings.samplers 返回同一串</text>
+
+    <!-- 9 个采样器 -->
+    <g font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="10.5">
+      <rect x="34" y="92" width="92" height="34" rx="8" fill="#10243a"/>
+      <text x="80" y="113" text-anchor="middle" fill="#b9dcf7">penalties</text>
+      <line x1="130" y1="109" x2="140" y2="109" stroke="#5f7891" stroke-width="1.5" marker-end="url(#arL)"/>
+
+      <rect x="144" y="92" width="46" height="34" rx="8" fill="#10243a"/>
+      <text x="167" y="113" text-anchor="middle" fill="#b9dcf7">dry</text>
+      <line x1="194" y1="109" x2="204" y2="109" stroke="#5f7891" stroke-width="1.5" marker-end="url(#arL)"/>
+
+      <rect x="208" y="92" width="110" height="34" rx="8" fill="#10243a"/>
+      <text x="263" y="113" text-anchor="middle" fill="#b9dcf7">top_n_sigma</text>
+      <line x1="322" y1="109" x2="332" y2="109" stroke="#5f7891" stroke-width="1.5" marker-end="url(#arL)"/>
+
+      <rect x="336" y="92" width="62" height="34" rx="8" fill="#10243a"/>
+      <text x="367" y="113" text-anchor="middle" fill="#b9dcf7">top_k</text>
+      <line x1="402" y1="109" x2="412" y2="109" stroke="#5f7891" stroke-width="1.5" marker-end="url(#arL)"/>
+
+      <rect x="416" y="92" width="62" height="34" rx="8" fill="#10243a"/>
+      <text x="447" y="113" text-anchor="middle" fill="#b9dcf7">typ_p</text>
+      <line x1="482" y1="109" x2="492" y2="109" stroke="#5f7891" stroke-width="1.5" marker-end="url(#arL)"/>
+
+      <rect x="496" y="92" width="62" height="34" rx="8" fill="#10243a"/>
+      <text x="527" y="113" text-anchor="middle" fill="#b9dcf7">top_p</text>
+      <line x1="562" y1="109" x2="572" y2="109" stroke="#5f7891" stroke-width="1.5" marker-end="url(#arL)"/>
+
+      <rect x="576" y="92" width="62" height="34" rx="8" fill="#10243a"/>
+      <text x="607" y="113" text-anchor="middle" fill="#b9dcf7">min_p</text>
+      <line x1="642" y1="109" x2="652" y2="109" stroke="#5f7891" stroke-width="1.5" marker-end="url(#arL)"/>
+
+      <rect x="656" y="92" width="46" height="34" rx="8" fill="#10243a"/>
+      <text x="679" y="113" text-anchor="middle" fill="#b9dcf7">xtc</text>
+      <line x1="706" y1="109" x2="716" y2="109" stroke="#5f7891" stroke-width="1.5" marker-end="url(#arL)"/>
+
+      <rect x="720" y="92" width="104" height="34" rx="8" fill="#3a2317" stroke="#8a4b22"/>
+      <text x="772" y="113" text-anchor="middle" fill="#fdba74">temperature</text>
+      <line x1="828" y1="109" x2="838" y2="109" stroke="#5f7891" stroke-width="1.5" marker-end="url(#arL)"/>
+
+      <rect x="842" y="92" width="84" height="34" rx="8" fill="#123126"/>
+      <text x="884" y="113" text-anchor="middle" fill="#a7f3d0">抽样</text>
+    </g>
+
+    <!-- 代表源码片段 -->
+    <rect x="34" y="148" width="892" height="110" rx="12" fill="#0b121c" stroke="#1e2d42"/>
+    <text x="54" y="176" font-size="11" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#5f7891">common/common.h:274</text>
+    <text x="54" y="200" font-size="11.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#9fb3c8">  COMMON_SAMPLER_TYPE_MIN_P,  COMMON_SAMPLER_TYPE_XTC,</text>
+    <text x="54" y="222" font-size="11.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#fdba74">  COMMON_SAMPLER_TYPE_TEMPERATURE,   // 最后一位</text>
+    <text x="54" y="246" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#5f7891">};  // penalties, dry, top_n_sigma, top_k, typical_p, top_p, min_p, xtc, temperature</text>
+
+    <!-- 可改顺序 -->
+    <rect x="34" y="276" width="430" height="190" rx="14" fill="#0d1522" stroke="#22344d"/>
+    <text x="54" y="304" font-size="12.5" font-weight="700" fill="#7dd3fc">/completion 可以改顺序</text>
+    <text x="54" y="328" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#9fb3c8">"samplers": ["temperature", "top_k",</text>
+    <text x="54" y="348" font-size="10.5" font-family="JetBrains Mono, SF Mono, Menlo, monospace" fill="#9fb3c8">             "top_p", "min_p"]</text>
+    <text x="54" y="376" font-size="10.5" fill="#7c93aa">请求里显式给 samplers 数组，</text>
+    <text x="54" y="396" font-size="10.5" fill="#7c93aa">服务端就按这个顺序铺采样器；</text>
+    <text x="54" y="416" font-size="10.5" fill="#7c93aa">返回的 generation_settings.samplers</text>
+    <text x="54" y="436" font-size="10.5" fill="#7c93aa">会把你实际生效的顺序打出来。</text>
+
+    <!-- 右侧结论 -->
+    <rect x="484" y="276" width="442" height="190" rx="14" fill="#0c1a24" stroke="#0c4a6e"/>
+    <text x="504" y="304" font-size="12.5" font-weight="700" fill="#7dd3fc">这意味着什么</text>
+    <text x="504" y="332" font-size="11" fill="#9fb3c8">默认链里，min_p / top_p / top_k 全部在</text>
+    <text x="504" y="352" font-size="11" fill="#9fb3c8">temperature <tspan fill="#fdba74" font-weight="700">之前</tspan>执行 ——</text>
+    <text x="504" y="378" font-size="11" fill="#9fb3c8">阈值算在原始分布上，被裁掉的候选</text>
+    <text x="504" y="398" font-size="11" fill="#9fb3c8">之后不会因为温度变化回来。</text>
+    <text x="504" y="428" font-size="11" fill="#34d399">把 temperature 提到数组第一位，</text>
+    <text x="504" y="448" font-size="11" fill="#34d399">阈值就改成按压平后的分布来算。</text>
+  </g>
+</svg>
